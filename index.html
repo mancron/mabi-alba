@@ -25,7 +25,6 @@ section{break-inside:avoid;margin-bottom:8px}
 h2{font-size:13px;color:var(--sub);margin:0;padding:3px 0;border-bottom:1px solid var(--line)}
 .r{display:grid;grid-template-columns:22px 82px minmax(0,1fr) auto 46px;gap:8px;align-items:center;padding:4px 6px;border-bottom:1px solid var(--line)}
 .r.hi{background:var(--hi)}
-.r.w{color:var(--sub)}.r.w b{font-weight:400}
 .r i{font-style:normal;color:var(--sub);font-size:13px}
 .r b{font-weight:700}
 .r{word-break:keep-all;overflow-wrap:anywhere}
@@ -60,7 +59,7 @@ p{margin:6px 0;max-width:80ch}
 <p><b>웹후크</b>는 둘이 같은 URL을 넣어요. 둘 다 들어가 있는 디스코드 채널의 채널 편집 → 연동 → 웹후크에서 이 보상표 전용으로 하나 만들고 URL을 복사하세요. URL을 아는 사람은 그 채널에 글을 올릴 수 있으니 둘만 알고 있어야 해요.</p>
 <p><b>API 키</b>는 시세를 새로고침할 사람만 넣으면 돼요. <a href="https://openapi.nexon.com/" target="_blank" rel="noopener">넥슨 Open API</a>에서 마비노기 애플리케이션을 등록하면 나와요. 개발 단계 키는 하루 1,000회까지 쓸 수 있고, 새로고침 한 번에 약 80회를 써요.</p>
 <p>입력한 값은 이 브라우저에만 저장돼요. 키는 넥슨으로만, 웹후크는 디스코드로만 보내요. 다른 브라우저를 쓰거나 인터넷 사용 기록을 지우면 다시 넣어야 해요.</p></details>
-<p>금액은 재료비와 경매장 수수료를 빼기 전이에요. 줄 오른쪽의 초·중·고를 누르면 그 알바만 등급이 바뀌어요. 도서관과 은행은 항상 초급 포인트예요. 노란 줄은 지금 가장 많이 버는 4곳이에요. 새 동선의 시각은 에린 시간이고, 9시의 두갈드 아일과 목축지는 같은 알바라 비싼 쪽 하나만 나와요. 시세는 새로고침 버튼을 누를 때만 갱신돼요.</p>
+<p>금액은 재료비와 경매장 수수료를 빼기 전이에요. 줄 오른쪽의 초·중·고를 누르면 그 알바만 등급이 바뀌어요. 도서관과 은행은 항상 초급 포인트예요. 노란 줄은 지금 가장 많이 버는 4곳이에요. 새 동선의 시각은 에린 시간이에요. 알바는 한 번에 하나만 받을 수 있어서, 도착해서 받고 바로 보고할 수 있는 순서로 놓았어요. 받는 시간이 일찍 끝나는 곳은 힐러집 15시, 모험가조합·꽃집·거리의 화가 16시, 의류점 19시예요. 9시의 두갈드 아일과 목축지는 같은 알바라 비싼 쪽 하나만 나와요. 시세는 새로고침 버튼을 누를 때만 갱신돼요.</p>
 <p>Data based on NEXON Open API</p></footer>
 <script>{
 const $=i=>document.getElementById(i),T0='2026-12-27 14:52';
@@ -88,10 +87,10 @@ wood:['두갈드 아일',[['악마의 나무 장작',3,180],['고급 나무장�
 smith:['대장간',[['금봉',1,150],['은봉',1,130],['미스릴봉',1,180],['철봉',1,90],['미스릴판',4,180],['금판',4,140],['은판',4,120],['동판',4,100],['철판',4,80]]],
 paint:['거리의 화가',[['흑색 염료',1,120],['황색 염료',1,120],['청색 염료',1,120],['밀랍',4,60]]],
 bank:['은행',[['팔리아스의 조각',1,80,2]]]};
-// [시각, 마을, 알바]. 알바에 '>17'이 붙으면 접수만 하고 17시에 보고한다. 'farm|wood'는 비싼 쪽 하나만 한다.
+// [시각, 마을, 알바]. 알바는 한 번에 하나만 받을 수 있으니, 받은 자리에서 바로 보고할 수 있는 시각 순서로 둔다. 'farm|wood'는 비싼 쪽 하나만 한다.
 const R=[[
 ['','티르코네일',['inn','farm']],['','던바튼',['heal','adv','misc','lib','cloth']],['','이멘마하',['music','flower']],['','탈틴',['alch']],['','타라',['pope']],['','이멘마하',['doll']],['','던바튼',['book','food','church','weapon']],['','카브항구',['light']]],[
-['9시','티르코네일',['inn','farm|wood']],['10시','던바튼',['heal','adv','cloth>17']],['11시','이멘마하',['flower','doll>16']],['13시','티르코네일',['smith']],['14시','탈틴',['alch']],['16시 전','타라',['paint','bank']],['16시','이멘마하',['doll']],['17시','던바튼',['book','food','weapon','cloth']]]];
+['9시','티르코네일',['inn','farm|wood']],['10시','던바튼',['heal','adv']],['11시','이멘마하',['flower']],['13시','티르코네일',['smith']],['14시','탈틴',['alch']],['16시 전','타라',['paint','bank']],['16시','이멘마하',['doll']],['17시','던바튼',['cloth','book','food','weapon']]]];
 // 항상 초급 포인트인 알바, 등급을 같이 쓰는 알바
 const LOW=['lib','bank'],GK={wood:'farm'},IDS=Object.keys(J).filter(k=>!LOW.includes(k)&&!GK[k]);
 // 순서가 곧 디스코드 저장 형식이다. 새 아이템은 맨 뒤에만 붙이고, 지우거나 순서를 바꾸지 않는다.
@@ -118,15 +117,14 @@ const lv=k=>LOW.includes(k)?0:S.g[GK[k]||k];
 function job(k){const [n,L]=J[k],B=Math.floor(PT[lv(k)]*mul()/10);
  if(!L){const c=Math.floor(B/180),r=B-c*180>=120?1:0;return{k,n,g:null,x:[c?`악보 스크롤(2000) ${c}개`:'',r?`악보 스크롤(1000) ${r}개`:''].filter(Boolean).join(' + ')}}
  const o=best(L,B);return{k,n,g:o.g,x:o.c.sort((a,b)=>price(b[0])*b[1]-price(a[0])*a[1]).map(([a,c])=>`${a.replace('의 농장 씨앗',' 씨앗')} ${c}개`).join(' + ')||'팔 만한 보상 없음'}}
-const calc=r=>R[r].map(([h,t,L])=>({h,t,L:L.filter(k=>k!=='bank'||S.bank).map(k=>{const [a,w]=k.split('>');return w?{k:a,n:J[a][0],w}:a.split('|').map(job).sort((x,y)=>y.g-x.g)[0]})}));
+const calc=r=>R[r].map(([h,t,L])=>({h,t,L:L.filter(k=>k!=='bank'||S.bank).map(k=>k.split('|').map(job).sort((x,y)=>y.g-x.g)[0])}));
 const flat=r=>r.flatMap(s=>s.L),total=r=>flat(r).reduce((a,x)=>a+(x.g||0),0);
 const RN=['기존 동선','새 동선'];
 function draw(){const all=[calc(0),calc(1)];rows=all[S.route];
  const top=flat(rows).sort((a,b)=>(b.g||0)-(a.g||0)).slice(0,4);let h='',i=0;
  for(const s of rows){h+=`<section><h2>${s.h?s.h+' ':''}${s.t}</h2>`;
   for(const r of s.L){i++;
-   h+=r.w?`<div class="r w"><i>${i}</i><b>${r.n}</b><span>접수만, 보고는 ${r.w}시</span><span></span><span></span></div>`:
-   `<div class="r${top.includes(r)?' hi':''}"><i>${i}</i><b>${r.n}</b><span>${r.x}</span><span class="g">${r.g==null?'<i>경매장 불가</i>':won(r.g)}</span>${LOW.includes(r.k)?'<i style="text-align:center">초</i>':`<button data-i="${GK[r.k]||r.k}" aria-label="${r.n} 등급 바꾸기, 지금 ${GF[lv(r.k)]}">${GN[lv(r.k)]}</button>`}</div>`}
+   h+=`<div class="r${top.includes(r)?' hi':''}"><i>${i}</i><b>${r.n}</b><span>${r.x}</span><span class="g">${r.g==null?'<i>경매장 불가</i>':won(r.g)}</span>${LOW.includes(r.k)?'<i style="text-align:center">초</i>':`<button data-i="${GK[r.k]||r.k}" aria-label="${r.n} 등급 바꾸기, 지금 ${GF[lv(r.k)]}">${GN[lv(r.k)]}</button>`}</div>`}
   h+='</section>'}
  $('list').innerHTML=h;
  $('sum').innerHTML=won(total(rows))+' <small>골드 / 한 바퀴</small>';
@@ -186,9 +184,9 @@ async function refresh(){if(busy)return;if(!key){$('kd').open=true;$('key').focu
  let bad='';if(!stop){live={t:Math.max(Date.now(),(live?.t||0)+1),p,miss,who:me};save('alba.p',live);draw();mark();
   if(hook){say('디스코드에 기록하는 중');try{await push(live)}catch(e){bad='시세는 갱신했지만 상대에게는 안 보여요. '+why(e)}}}
  busy=false;$('re').disabled=false;stop?say(stop):bad?say(bad):base()}
-function text(){const u=[...new Set(flat(rows).filter(r=>!r.w&&!LOW.includes(r.k)).map(r=>lv(r.k)))];let i=0;
+function text(){const u=[...new Set(flat(rows).filter(r=>!LOW.includes(r.k)).map(r=>lv(r.k)))];let i=0;
  let o=`# 알바 ${RN[S.route]} (${u.length===1?GF[u[0]]:'등급 혼합'})\n-# ${live?stamp(live.t):T0} 시세 · 한 바퀴 ${won(total(rows))}`;
- for(const s of rows){o+=`\n**${s.h?s.h+' ':''}${s.t}**`;for(const r of s.L){i++;o+=`\n${i}. ${r.n} → `+(r.w?`접수만 (${r.w}시 보고)`:`${r.x} \`${r.g==null?'경매장 불가':won(r.g)}\``)}}
+ for(const s of rows){o+=`\n**${s.h?s.h+' ':''}${s.t}**`;for(const r of s.L){i++;o+=`\n${i}. ${r.n} → ${r.x} \`${r.g==null?'경매장 불가':won(r.g)}\``}}
  return o}
 $('rt').onclick=e=>{const k=e.target.closest('button')?.id;if(!k)return;if(k==='bk')S.bank=!S.bank;else S.route=+k[1];draw()};
 $('gr').onclick=e=>{const k=e.target.id;if(/^g\d$/.test(k)){for(const x of IDS)S.g[x]=+k[1];draw()}};
