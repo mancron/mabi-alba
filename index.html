@@ -21,19 +21,46 @@ button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid #ffffff66;
 button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #f3b61f;outline-offset:2px}
 button[aria-pressed=true]{background:#fff;color:#12483b;font-weight:700}
 button:disabled{opacity:.6;cursor:default}
-#list,#ml,#bt{columns:2;column-gap:28px}
-#list,#bt{padding:8px 18px}
-#bt .r{align-items:start}
-#bt .q{grid-template-columns:14px 156px minmax(0,1fr) auto 46px}
-#bt .w{grid-template-columns:132px minmax(0,1fr) auto;break-inside:avoid}
-#bt small{display:block;font-size:13px;font-weight:400;color:var(--sub)}
+#list,#ml,#bt.mats{columns:2;column-gap:28px}
+#list,#bt,#rf{padding:8px 18px}
+#bt.goods,#rf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start;padding-top:14px}
+#rf{grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
+.card{--c:light-dark(#3f5a51,#35524a);background:var(--t,transparent);border:1px solid var(--c);border-radius:10px;overflow:hidden;margin:0 0 14px}
+/* 교역소마다 다른 색: --c 진한 색, --t 옅은 바탕 */
+.p0{--c:#bf4128;--t:light-dark(#fdeee9,#361b14)}
+.p1{--c:#1f6cad;--t:light-dark(#e8f2fb,#13283b)}
+.p2{--c:#2c7a3d;--t:light-dark(#e9f6ec,#152e1b)}
+.p3{--c:#99610a;--t:light-dark(#fdf3dd,#33260c)}
+.p4{--c:#6848ad;--t:light-dark(#f1ecfb,#261d3f)}
+.goods .card,#rf .card{margin:0}
+.card h2{background:var(--c);color:#fff;font-size:17px;padding:6px 12px;border:0;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.card h2 span{font-size:14px;font-weight:400}
+.card .r{border-color:color-mix(in srgb,var(--c) 25%,transparent);padding:6px 10px}
+.card .r:last-child{border-bottom:0}
+#bt .r{align-items:center}
+#bt .q{grid-template-columns:24px 150px minmax(0,1fr) auto 44px}
+#bt .q>i{background:var(--c);color:#fff;font-weight:700;text-align:center;border-radius:6px;line-height:24px}
+#bt .w{grid-template-columns:140px minmax(0,1fr) auto;break-inside:avoid}
+#bt small,#rf small{display:block;font-size:13px;font-weight:400;color:var(--sub)}
+.m{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 7px;margin:2px 1px}
+.m b{color:light-dark(#0b6b52,#7fe0c2)}
+#bt u{display:inline-block;text-decoration:none;background:var(--c);color:#fff;font-size:12px;font-weight:400;border-radius:5px;padding:0 6px;margin:2px 3px 0 0}
 #bt em{display:block;font-style:normal;font-weight:400;padding:0 5px;border-radius:5px}
 #bt em.hi{background:var(--hi);font-weight:700}
-#bt .off>:not(button){opacity:.45}
-#bt select{font:inherit;width:100%;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px;font-size:14px}
+#bt .q button{background:var(--bg)}
+#bt .off>:not(button){opacity:.4}
+#bt select{font:inherit;font-size:14px;width:100%;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px}
+#ps button:not([data-c="전체"])::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);border:1px solid #fff;margin-right:6px}
+#ps button[aria-pressed=true]:not([data-c="전체"]){background:var(--c);color:#fff}
+#rf ul{list-style:none;margin:0;padding:4px 0}
+#rf li{display:flex;justify-content:space-between;gap:8px;padding:5px 12px;word-break:keep-all}
+#rf li.hi{background:var(--hi);font-weight:700}
+#rf li i{font-style:normal;color:var(--sub);font-weight:400}
+#bt .no{grid-column:1/-1}
 #bt .no,.raw{column-span:all}
-.no{background:var(--hi);padding:8px 12px;border-radius:8px;max-width:none}
-.raw p{max-width:none;word-break:keep-all}
+.no{background:var(--hi);padding:8px 12px;border-radius:8px;max-width:none;margin:0}
+.raw{margin-top:14px!important}
+.raw p{max-width:none;padding:0 10px}
 #mt{padding:0 18px 12px}
 #mt h2{font-size:16px;color:var(--ink);border:0;padding:6px 0 2px}
 #mt .r{grid-template-columns:82px minmax(0,1fr);break-inside:avoid}
@@ -59,27 +86,31 @@ p{margin:6px 0;max-width:80ch}
 #rt button small{font-weight:400;opacity:.85}
 #ok{background:var(--top);color:#fff}
 [hidden]{display:none!important}
-@media(max-width:820px){#list,#ml,#bt{columns:1}#sum{margin-left:0}}
-@media(max-width:480px){.r{grid-template-columns:20px 76px minmax(0,1fr) auto 42px;gap:6px}#list,#bt,#mt,header,footer{padding-inline:12px}#bt .q{grid-template-columns:12px 98px minmax(0,1fr) auto 42px}#bt .w{grid-template-columns:104px minmax(0,1fr) auto}#mt .r{grid-template-columns:76px minmax(0,1fr)}}
+@media(max-width:820px){#list,#ml,#bt.mats{columns:1}#bt.goods{grid-template-columns:minmax(0,1fr)}#rf{grid-template-columns:repeat(2,minmax(0,1fr))}#sum{margin-left:0}}
+@media(max-width:480px){.r{grid-template-columns:20px 76px minmax(0,1fr) auto 42px;gap:6px}#list,#bt,#rf,#mt,header,footer{padding-inline:12px}#bt .q{grid-template-columns:24px minmax(0,1fr) auto 42px}#bt .q>span:nth-child(3){grid-column:2/-1;grid-row:2}#bt .w{grid-template-columns:minmax(0,1fr) auto}#bt .w>span:nth-child(2){grid-column:1/-1;grid-row:2}#rf{gap:10px}#rf li{padding-inline:9px}#mt .r{grid-template-columns:76px minmax(0,1fr)}}
 </style></head><body>
-<header><h1 class="set" id="tb"><button id="t0">알바</button><button id="t1">물물교역</button></h1>
+<header><h1 class="set" id="tb"><button id="t0">알바</button><button id="t1">물물교역</button><button id="t2">유효세공</button></h1>
 <div class="set" id="ps" data-t="1"></div>
 <div class="set" id="vw" data-t="1"><button id="v0">교역품별</button><button id="v1">재료·만들기</button></div>
+<div class="set" id="rw" data-t="2"><button id="w0">아르카나별</button><button id="w1">부위별</button></div>
+<div class="set" id="rc" data-t="2"></div>
 <div class="set" id="rt" data-t="0"><button id="r0"></button><button id="r1"></button><button id="bk">은행 넣기</button></div>
 <div class="set" id="gr" data-t="0"><button id="g0">초급</button><button id="g1">중급</button><button id="g2">고급</button></div>
 <div class="set" id="bf" data-t="0"><button id="b0">생활 재능 +10%</button><button id="b1">금요일 +10%</button><button id="b2">파에아 +20%</button></div>
-<div class="bar"><button id="re">시세 새로고침</button><b id="last"></b><span id="st" role="status"></span><span id="us"></span><div id="sum"></div></div></header>
+<div class="bar"><button id="re" data-t="01">시세 새로고침</button><b id="last" data-t="01"></b><span id="st" role="status"></span><span id="us" data-t="01"></span><div id="sum" data-t="01"></div></div></header>
 <main id="list" data-t="0"></main>
 <div id="mt" data-t="0"></div>
 <main id="bt" data-t="1"></main>
+<main id="rf" data-t="2"></main>
 <footer><button id="cp">디스코드용 복사</button>
-<details id="kd"><summary>처음 한 번 설정</summary>
+<div id="rn" data-t="2"></div>
+<details id="kd" data-t="01"><summary>처음 한 번 설정</summary>
 <div class="f"><label for="who">내 이름</label><input id="who" maxlength="12" autocomplete="off">
 <label for="hook">디스코드 웹후크</label><input id="hook" type="password" autocomplete="off">
 <label for="key">넥슨 API 키 (선택)</label><input id="key" type="password" autocomplete="off"></div>
 <p><button id="ok">저장</button><button id="rm">이 컴퓨터에서 설정 지우기</button></p>
 <p><b>웹후크</b>는 둘이 같은 URL을 넣어요. 둘 다 들어가 있는 디스코드 채널의 채널 편집 → 연동 → 웹후크에서 이 보상표 전용으로 하나 만들고 URL을 복사하세요. URL을 아는 사람은 그 채널에 글을 올릴 수 있으니 둘만 알고 있어야 해요.</p>
-<p><b>API 키</b>는 시세를 새로고침할 사람만 넣으면 돼요. <a href="https://openapi.nexon.com/" target="_blank" rel="noopener">넥슨 Open API</a>에서 마비노기 애플리케이션을 등록하면 나와요. 개발 단계 키는 하루 1,000회까지 쓸 수 있고, 알바 탭은 새로고침 한 번에 80회, 물물교역 탭은 130회쯤 써요. 둘이 같은 키를 쓰면 1,000회를 나눠 써요. 웹후크로 연결돼 있으면 위쪽 사용량에 둘이 쓴 횟수가 합쳐져 나오고, 상대 횟수는 1분쯤 늦게 보일 수 있어요.</p>
+<p><b>API 키</b>는 시세를 새로고침할 사람만 넣으면 돼요. <a href="https://openapi.nexon.com/" target="_blank" rel="noopener">넥슨 Open API</a>에서 마비노기 애플리케이션을 등록하면 나와요. 개발 단계 키는 하루 1,000회까지 쓸 수 있고, 새로고침은 탭마다 따로예요. 알바는 한 번에 80회, 물물교역은 130회쯤 써요. 둘이 같은 키를 쓰면 1,000회를 나눠 써요. 웹후크로 연결돼 있으면 위쪽 사용량에 둘이 쓴 횟수가 합쳐져 나오고, 상대 횟수는 1분쯤 늦게 보일 수 있어요.</p>
 <p>입력한 값은 이 브라우저에만 저장돼요. 키는 넥슨으로만, 웹후크는 디스코드로만 보내요. 다른 브라우저를 쓰거나 인터넷 사용 기록을 지우면 다시 넣어야 해요.</p></details>
 <div data-t="0"><p>필요한 재료는 의뢰에 따라 적힌 것 중 하나만 나와요. 채널마다 의뢰가 다를 수 있고, 개수는 확인된 곳만 적었어요.</p>
 <p>금액은 재료비와 경매장 수수료를 빼기 전이에요. 줄 오른쪽의 초·중·고를 누르면 그 알바만 등급이 바뀌어요. 도서관과 은행은 항상 초급 포인트예요. 노란 줄은 지금 가장 많이 버는 4곳이에요. 새 동선의 시각은 에린 시간이에요. 알바는 한 번에 하나만 받을 수 있어서, 도착해서 받고 바로 보고할 수 있는 순서로 놓았어요. 받는 시간이 일찍 끝나는 곳은 힐러집 15시, 모험가조합·꽃집·거리의 화가 16시, 의류점 19시예요. 9시의 두갈드 아일과 목축지는 같은 알바라 비싼 쪽 하나만 나와요. 시세는 새로고침 버튼을 누를 때만 갱신돼요.</p></div>
@@ -87,7 +118,10 @@ p{margin:6px 0;max-width:80ch}
 <p>만드는 값은 한 번도 실패하지 않았을 때의 재료값이에요. +가 붙으면 시세를 모르는 재료 값이 빠져 있어요. 사는 값은 가장 싼 매물 기준이라 많이 사면 더 들 수 있어요.</p>
 <p>시즌 교역 등급이 실버 5 이상이어야 하고, 주간 한도는 목요일 오전 7시에 초기화돼요. 6티어는 매달 첫 목요일 오전 7시에 바뀌어서, 바뀌면 이름을 눌러 새 품목을 골라 주세요. 교역품을 팔 때 받는 두카트는 넥슨 API에 없어서 나오지 않아요.</p>
 <p>교역품과 만드는 법 참고: <a href="https://mabi-life.com/barter/" target="_blank" rel="noopener">mabi-life</a>, <a href="https://namu.wiki/w/%EB%A7%88%EB%B9%84%EB%85%B8%EA%B8%B0/%EA%B5%90%EC%97%AD" target="_blank" rel="noopener">나무위키</a>, <a href="https://wiki.mabinogiworld.com/view/Bartering/Commodity_List" target="_blank" rel="noopener">Mabinogi World Wiki</a> (2026년 12월 27일 확인)</p></div>
-<p>Data based on NEXON Open API</p></footer>
+<div data-t="2"><p>노란 옵션은 출처에서 필수로 꼽은 것이고, 숫자는 최대 레벨이에요. 액세서리는 대부분 3까지예요. 유저 공략을 모은 것이라 스펙과 취향에 따라 다를 수 있어요.</p>
+<p>같은 스킬 옵션이 여러 부위에 붙으면 가장 높은 것 하나만 적용돼요. 액세서리만 따로 더해져요. 그래서 에코스톤에는 장비에 없는 옵션을 넣는 게 좋아요. (<a href="https://arca.live/b/mabi/182809006" target="_blank" rel="noopener">부위별 중첩 정리</a>, 2026-10-04)</p>
+<p>최대 레벨은 <a href="https://namu.wiki/w/%EB%A7%88%EB%B9%84%EB%85%B8%EA%B8%B0/%EC%84%B8%EA%B3%B5" target="_blank" rel="noopener">나무위키 세공 문서</a>(2026-12-10)와 각 공략을 따랐어요. 모두 2026년 12월 27일에 확인했어요.</p></div>
+<p data-t="01">Data based on NEXON Open API</p></footer>
 <script>{
 const $=i=>document.getElementById(i),T0='2026-12-27 14:52';
 // 보상: [이름, 묶음 수량, 포인트, 선택 제한]
@@ -209,13 +243,39 @@ const parse=t=>t.split(', ').map(x=>[x.replace(/ \d+$/,''),+x.match(/\d+$/)[0]])
 for(const L of Object.values(G))for(const x of L)x[3]=parse(x[3]);
 const REC={};for(const [k,o] of Object.entries(W))for(const n in o)REC[n]={k,c:parse(o[n])};
 const BN=[...new Set([...POSTS.flatMap(p=>G[p].flatMap(x=>x[3].map(m=>m[0]))),...Object.values(REC).flatMap(r=>r.c.map(m=>m[0]))])];
+// 유효세공. 옵션은 |로 나눈다. 앞의 *는 출처에서 필수로 꼽은 것, 뒤 숫자는 최대 레벨(모르면 비움), 괄호는 조건
+const SLOT=['무기','보조무기','모자','갑옷','장갑','신발','액세서리','에코스톤'];
+const RF={
+'세이크리드 가드':{o:['윈드밀 대미지 10|최대 공격력 10|돌진 대미지 10','*보호 5|근접 자동 방어 5','*매직 실드 지속 시간 20|보호 5|근접 자동 방어 5','*보호 5|근접 자동 방어 5','*쓰는 무기 마스터리 최대 대미지 20 (도끼면 액스)|*컴뱃 마스터리 최대 대미지 20|보호 5','*돌진 최대 거리 20|*돌진 최소 사용 거리 3|보호 5','*윈드밀 대미지 3|최대 공격력 3|돌진 대미지 3|보호 2','레이지 임팩트 쿨타임 감소 20 (레드)|장갑에 없는 마스터리 최대 대미지 20 (레드)|매직 실드 지속 시간 20 (블루)|최대 공격력 3 (블랙)|보호 3 (블랙)'],
+ n:'무기는 한손 도끼 기준이에요.',s:[['나무위키','https://namu.wiki/w/%EC%84%B8%EC%9D%B4%ED%81%AC%EB%A6%AC%EB%93%9C%20%EA%B0%80%EB%93%9C','2026-12-20'],['아카라이브 공략','https://arca.live/b/mabi/172781969','2026-12-13']]},
+'엘레멘탈 나이트':{o:['스매시 대미지 20|최대 공격력 20','','*보호 5|스탬피드 쿨타임 감소 20 (자이언트)','*다운 어택 대미지 20|보호 5','*컴뱃 마스터리 최대 대미지 20|*소드 마스터리 최대 대미지 20|블런트 마스터리 최대 대미지 20 (둔기 두 개 들 때)','*다운 어택 공격 거리 20','*스매시 대미지 3|최대 공격력 3','장갑에 없는 마스터리 최대 대미지 20|레이지 임팩트 쿨타임 감소 20 (검이나 둔기 두 개 들 때)'],
+ n:'한손 무기의 스매시와 최대 공격력은 10까지예요.',s:[['나무위키','https://namu.wiki/w/%EC%97%98%EB%A0%88%EB%A9%98%ED%83%88%20%EB%82%98%EC%9D%B4%ED%8A%B8','2026-12-21']]},
+'다크 메이지 (스태프)':{o:['마법 공격력 20|캐스팅 속도 20|썬더 최대 대미지 20 (캐스팅 속도를 안 쓸 때)','','라이트닝 마스터리 대미지 20|파이어 마스터리 대미지 20','투아림 익스플로전 대미지 20','마법 공격력 (실크 방직 장갑)|아이스 스피어 폭발 범위 20 (블리안 글러브)','','마법 공격력 3|라이트닝 마스터리 대미지 3|파이어 마스터리 대미지 3','모자에 없는 라이트닝·파이어 마스터리 대미지 20|썬더 최대 대미지 20|파이어볼 최대 대미지 20'],
+ n:'',s:[['나무위키','https://namu.wiki/w/%EB%8B%A4%ED%81%AC%20%EB%A9%94%EC%9D%B4%EC%A7%80%28%EB%A7%88%EB%B9%84%EB%85%B8%EA%B8%B0%29','2026-10-19']]},
+'다크 메이지 (원드)':{o:['캐스팅 속도 20|마법 공격력 20|파이어볼트 최대 대미지 20','마법 공격력 5','볼트 마법 조합 대미지 20|볼트 마스터리 대미지 20','','마법 공격력 (실크 방직 장갑)|아이스 스피어 폭발 범위 20 (블리안 글러브)','','마법 공격력 3|볼트 마법 조합 대미지 3|볼트 마스터리 대미지 3','파이어볼트 최대 대미지 20|모자에 없는 볼트 조합·마스터리 대미지 20|파이어 마스터리 대미지 20'],
+ n:'모자에 볼트 조합과 볼트 마스터리를 같이 붙이고 에코스톤은 파이어볼트로 가는 경우가 많아요.',s:[['나무위키','https://namu.wiki/w/%EB%8B%A4%ED%81%AC%20%EB%A9%94%EC%9D%B4%EC%A7%80%28%EB%A7%88%EB%B9%84%EB%85%B8%EA%B8%B0%29','2026-10-19']]},
+'알케믹 스팅어':{o:['유효 사거리 20|최대 공격력 20','','크래시 샷 최대 파편 범위 20|파이널 샷 쿨타임 감소 20 (엘프)','크래시 샷 최대 파편 수 5|레인지 컴뱃 마스터리 최대 대미지 20|파이널 샷 지속 시간 20 (엘프)','매그넘 샷 대미지 20|크래시 샷 파편 대미지 20','물 연금술 마스터리 효율 20|불 연금술 마스터리 효율 20|레인지 컴뱃 마스터리 최대 대미지 20','매그넘 샷 대미지 3|크래시 샷 파편 대미지 3','장갑·액세서리에 없는 매그넘·크래시 샷 대미지 20|신발에 없는 물·불 연금술 효율 20'],
+ n:'활은 밸런스가 낮아서 대미지 밸런스(최대 20)도 어느 부위든 챙기면 좋아요. 레인지 컴뱃 마스터리는 갑옷과 신발 중 한 곳만 적용돼요.',s:[['나무위키','https://namu.wiki/w/%EC%95%8C%EC%BC%80%EB%AF%B9%20%EC%8A%A4%ED%8C%85%EC%96%B4','2026-08-18']]},
+'블래스트 랜서':{o:['랜스 차지 마상 돌진 대미지 20|랜스 차지 주 목표물 대미지 20','','*랜스 차지 쿨타임 감소 5','크로스 버스터 대미지 20|클로저 대미지 20','랜스 차지 대미지 20','랜스 차지 마상 추가 돌진 거리 20','랜스 차지 대미지 3','무기에 없는 랜스 차지 대미지 20 (레드)|갑옷에 없는 크로스 버스터·클로저 대미지 20 (블루)'],
+ n:'모자는 최대 레벨을 넘긴 한계 돌파 쿨타임 감소를 가장 중요하게 봐요. 대미지 밸런스는 있으면 좋은 정도예요.',s:[['나무위키','https://namu.wiki/w/%EB%B8%94%EB%9E%98%EC%8A%A4%ED%8A%B8%20%EB%9E%9C%EC%84%9C','2026-08-28']]},
+'포비든 알케미스트':{o:['*워터 캐논 최대 대미지 20|워터 캐논 최소 대미지 20|플레이머 최대 대미지 20','','*플레이머 지속 시간 15','레인 캐스팅 워터 캐논 대미지 20 (천옷)','*히트 버스터 최대 대미지 20|히트 버스터 최소 대미지 20|워터 캐논 사정거리 20|플레이머 공격 범위 20','*물 연금술 마스터리 효율 20|*불 연금술 마스터리 효율 20','워터 캐논 최대 대미지 3|히트 버스터 최대 대미지 3','*하이드라 연성 마법 보호 감소|워터 캐논 사정거리 20|플레이머 공격 범위 20|신발에 없는 물·불 연금술 효율 20'],
+ n:'',s:[['나무위키','https://namu.wiki/w/%ED%8F%AC%EB%B9%84%EB%93%A0%20%EC%95%8C%EC%BC%80%EB%AF%B8%EC%8A%A4%ED%8A%B8','2026-12-02']]},
+'배리어블 거너':{o:['듀얼건 최대 대미지 20|불릿 스톰 최대 대미지 증가 20|최대 공격력 20','','프렌지 지속 시간 20','파 어웨이 대미지 20|크로스 버스터 대미지 20','불릿 스톰 1발당 대미지 20','슈팅 러시 대미지 20|슈팅 러시 공격 폭 20','듀얼건 최대 대미지 3|최대 공격력 3','불릿 스톰 최대 대미지 증가 20|갑옷에 없는 파 어웨이·크로스 버스터 대미지 20'],
+ n:'이 아르카나는 2025년 8~9월 자료뿐이라 그 뒤에 달라졌을 수 있어요.',s:[['나무위키','https://namu.wiki/w/%EB%B0%B0%EB%A6%AC%EC%96%B4%EB%B8%94%20%EA%B1%B0%EB%84%88?uuid=5a14dea0-01f7-4ac7-b4c8-8b802df66b21','2025-08-16'],['아카라이브 댓글','https://arca.live/b/mabi/147961948','2025-09-15']]},
+'멜로딕 퍼피티어':{o:['광란의 질주 대미지 20|질투의 화신 대미지 20|솟구치는 분노 대미지 20','','광란의 질주 돌진 폭 20|질투의 화신 스킬 범위 20','마리오네트 최대 대미지 20 (천옷)','마리오네트 연결 시 최대 대미지','*광란의 질주 시전 시간 10|멜로디 쇼크 지속 시간','광란의 질주 시전 시간|1·2·4·7막 대미지','광란의 질주·질투의 화신·솟구치는 분노 대미지 20 (옐로)|컴뱃 마스터리 최대 대미지 20 (레드)|멜로디 쇼크 순간 대미지 (블루)'],
+ n:'광란의 질주 시전 시간은 신발과 액세서리 중 한쪽만 챙기는 경우가 많아요.',s:[['나무위키','https://namu.wiki/w/%EB%A9%9C%EB%A1%9C%EB%94%95%20%ED%8D%BC%ED%94%BC%ED%8B%B0%EC%96%B4','2026-11-11']]},
+'퓨리 파이터':{o:['*최대 공격력 20|파운딩 대미지 20','','*대시 펀치 쿨타임 감소 5|스크류 어퍼 쿨타임 감소 5','*스크류 어퍼 대미지 20|스크류 어퍼 방어·보호 파괴 성공률 20 (혼자 돌 때)|차징 피스트 대미지 20','*연속기 마스터리 대미지 10|너클 마스터리 최대 대미지 20|스크류 어퍼 보호 파괴 5 (혼자 돌 때)','섬머솔트 대미지 20|드롭킥 대미지 20','최대 공격력 3','차징 피스트·연속기 마스터리 대미지 (실버)|드롭킥·섬머솔트 대미지 20 (실버)|컴뱃 마스터리 최대 대미지 20 (레드)'],
+ n:'',s:[['나무위키','https://namu.wiki/w/%ED%93%A8%EB%A6%AC%20%ED%8C%8C%EC%9D%B4%ED%84%B0','2026-11-29']]},
+'세인트 바드':{o:['신들린 연주 효과 10 (악기)|신들린 연주 비율 6 (악기)|캐스팅 속도 20 (힐링 원드)|파티 힐링 생명력 회복 20 (힐링 원드)','','행진곡 작용 반경 5 (없어도 됨)','전장의 서곡 지속 시간 5|비바체 지속 시간 5','','비바체 마법 시전 속도 3|행진곡 도보 이동 속도 3 (행진곡용)','신들린 연주 효과 3|신들린 연주 비율 3|비바체 마법 시전 속도 3|행진곡 도보 이동 속도 3 (행진곡용)','악기 연주 효과 20 (블루)|신들린 연주 비율 6 (블루)'],
+ n:'음악 버프는 노래마다 장비를 바꿔 끼는 방식이라 부위마다 하나씩 따로 준비해요.',s:[['디시 류트 갤러리','https://gall.dcinside.com/mgallery/board/view/?id=morianmabi&no=281937','2026-06-24'],['아카라이브 공략','https://arca.live/b/mabi/145866428','2025-08-22'],['힐링 원드 자료','https://arca.live/b/mabi/142675391','2025-07-18']]}};
+const ARC=Object.keys(RF);
 const NAMES=Object.keys(SNAP),PT=[240,360,600],GN=['초','중','고'],GF=['초급','중급','고급'];
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 let S=load('alba.s',null)||{},live=load('alba.p',null),bl=load('alba.b',null),key=load('alba.k',''),friO=null,busy=false,rows=[];
 {// 예전 파일은 등급을 알바 순서대로 배열에 저장했다
  const o=S.g||{},old=Object.keys(J),g={};for(const k of IDS){const v=Array.isArray(o)?o[old.indexOf(k)]:o[k];g[k]=[0,1,2].includes(v)?v:0}
- S={g,life:!!S.life,pa:!!S.pa,route:S.route===1?1:0,bank:!!S.bank,tab:S.tab===1?1:0,post:BP.includes(S.post)?S.post:'전체',view:S.view===1?1:0,off:Array.isArray(S.off)?S.off:[],t6:S.t6&&typeof S.t6==='object'?S.t6:{}}}
+ S={g,life:!!S.life,pa:!!S.pa,route:S.route===1?1:0,bank:!!S.bank,tab:[1,2].includes(S.tab)?S.tab:0,arc:ARC.includes(S.arc)?S.arc:ARC[0],slot:SLOT.includes(S.slot)?S.slot:'모자',rv:S.rv===1?1:0,post:BP.includes(S.post)?S.post:'전체',view:S.view===1?1:0,off:Array.isArray(S.off)?S.off:[],t6:S.t6&&typeof S.t6==='object'?S.t6:{}}}
 let me=load('alba.n',''),hook=load('alba.h',''),mid='';
 // 금요일 효과는 한국 시간 오전 7시에 바뀐다
 const fri=()=>friO??(new Date(Date.now()+2*36e5).getUTCDay()===5);
@@ -239,8 +299,8 @@ const SEEN6=Date.UTC(2026,11,2,22),change6=()=>{const k=new Date(Date.now()+2*36
 const pick6=p=>G[p].find(x=>x[0]===6&&x[1]===(S.t6[p]?.n||DEF6[p]))||G[p].find(x=>x[1]===DEF6[p]);
 const old6=p=>Math.max(SEEN6,S.t6[p]?.t||0)<change6();
 const goods=p=>G[p].filter(x=>x[0]!==6||x===pick6(p));
-// 물물교역 시세: 더 최근에 불러온 쪽을 먼저 본다. 0은 매물 없음, undefined는 아직 안 불러옴
-const bp=n=>{for(const v of newer(live,bl)?[live,bl]:[bl,live])if(v&&n in v.p)return v.p[n];return SNAP[n]};
+// 물물교역 시세: 이 탭에서 불러온 값을 쓰고, 아직 없으면 알바 시세를 빌린다. 0은 매물 없음, undefined는 아직 안 불러옴
+const bp=n=>{for(const v of [bl,live])if(v&&n in v.p)return v.p[n];return SNAP[n]};
 let memo={};
 // b: 사는 값, m: 만들 때 재료값(시세를 아는 재료만), lack: 시세를 모르는 재료, v: 싼 쪽(모르면 0)
 const cost=n=>memo[n]??=(()=>{const b=bp(n),lack=[];let m=0;for(const [a,q] of REC[n]?.c||[]){const v=cost(a).v;v?m+=v*q:lack.push(a)}
@@ -254,28 +314,42 @@ const sumMats=()=>{const o={};for(const p of shown())for(const x of goods(p))if(
 const groups=()=>{const m=sumMats(),o={};for(const n of [...Object.keys(REC),...BN.filter(n=>!REC[n])])if(m[n]){const k=REC[n]?.k||(DROP[n]?'잡거나 낚아서 얻기':'탈틴 농장');(o[k]??=[]).push([n,m[n]])}return o};
 const unit=c=>c.reduce((a,[n,q])=>({v:a.v+cost(n).v*q,ok:a.ok&&!!cost(n).v}),{v:0,ok:true});
 const gold=(o,q=1)=>o.v?won(o.v*q)+(o.ok?'':'+'):'-';
+const pills=c=>c.map(([n,q])=>`<span class="m">${n} <b>${q.toLocaleString()}</b></span>`).join(' ');
+const pc=p=>'p'+POSTS.indexOf(p);
+const total1=p=>goods(p).filter(x=>!S.off.includes(x[1])).reduce((a,x)=>{const u=unit(x[3]);return{v:a.v+u.v*x[2],ok:a.ok&&u.ok}},{v:0,ok:true});
 function drawB(){memo={};let h='';const late=shown().filter(p=>G[p].some(x=>x[0]===6)&&old6(p));
  if(late.length)h+=`<p class="no">6티어 교역품이 바뀌었어요. 게임에서 보고 새 품목을 골라 주세요: ${late.join(', ')}</p>`;
- if(!S.view)for(const p of shown()){h+=`<section><h2>${p}</h2>`;
+ if(!S.view)for(const p of shown()){h+=`<section class="card ${pc(p)}"><h2>${p}<span>한 주 재료값 ${gold(total1(p))}</span></h2>`;
   for(const x of goods(p)){const [t,n,q,c]=x,u=unit(c),off=S.off.includes(n);
-   h+=`<div class="r q${off?' off':''}"><i>${t||''}</i><b>${t===6?`<select data-p="${p}" aria-label="${p} 6티어 교역품">${G[p].filter(y=>y[0]===6).map(y=>`<option${y===x?' selected':''}>${y[1]}</option>`).join('')}</select>`:n}<small>주 ${q}개</small></b><span>${list(c)}</span><span class="g">${gold(u,q)}<small>${u.v?`개당 ${gold(u)}`:'시세 없음'}</small></span><button data-n="${n}" aria-label="${n} ${off?'넣기':'빼기'}">${off?'넣기':'빼기'}</button></div>`}
+   h+=`<div class="r q${off?' off':''}"><i>${t||'·'}</i><b>${t===6?`<select data-p="${p}" aria-label="${p} 6티어 교역품">${G[p].filter(y=>y[0]===6).map(y=>`<option${y===x?' selected':''}>${y[1]}</option>`).join('')}</select>`:n}<small>주 ${q}개</small></b><span>${pills(c)}</span><span class="g">${gold(u,q)}<small>${u.v?`개당 ${gold(u)}`:'시세 없음'}</small></span><button data-n="${n}" aria-label="${n} ${off?'넣기':'빼기'}">${off?'넣기':'빼기'}</button></div>`}
   h+='</section>'}
- else{for(const [k,L] of Object.entries(groups())){h+=`<section><h2>${k}</h2>`;
+ else{const from={};for(const p of shown())for(const x of goods(p))if(!S.off.includes(x[1]))for(const [n] of x[3])(from[n]??=new Set()).add(p);
+  for(const [k,L] of Object.entries(groups())){h+=`<section class="card"><h2>${k}</h2>`;
    for(const [n,q] of L){const o=cost(n),r=REC[n],buy=o.b?won(o.b):o.b===0?'매물 없음':'-',mk=!r?'':o.m?won(o.m)+(o.lack.length?'+':''):'-',cheap=o.b&&o.c?(o.c<o.b?2:1):0;
-    h+=`<div class="r w"><b>${n}<small>${q.toLocaleString()}개${o.v?' · '+won(o.v*q):''}</small></b><span>${r?list(r.c):DROP[n]||'탈틴 농장에서 만들기'}${o.m&&o.lack.length?`<small>시세 없는 재료: ${o.lack.join(', ')}</small>`:''}</span><span class="g"><em${cheap===1?' class="hi"':''}>사기 ${buy}</em>${r?`<em${cheap===2?' class="hi"':''}>만들기 ${mk}</em>`:''}</span></div>`}
+    h+=`<div class="r w"><b>${n}<small>${q.toLocaleString()}개${o.v?' · '+won(o.v*q):''}</small>${[...from[n]].map(p=>`<u class="${pc(p)}">${p}</u>`).join('')}</b><span>${r?pills(r.c):DROP[n]||'탈틴 농장에서 만들기'}${o.m&&o.lack.length?`<small>시세 없는 재료: ${o.lack.join(', ')}</small>`:''}</span><span class="g"><em${cheap===1?' class="hi"':''}>사기 ${buy}</em>${r?`<em${cheap===2?' class="hi"':''}>만들기 ${mk}</em>`:''}</span></div>`}
    h+='</section>'}
   const raw={},add=(n,q)=>{const r=REC[n];if(r)r.c.forEach(([a,k])=>add(a,k*q));else if(!DROP[n]&&!n.startsWith('탈틴 농장'))raw[n]=(raw[n]||0)+q};
   for(const [n,q] of Object.entries(sumMats()))add(n,q);
   const L=Object.entries(raw).sort((a,b)=>a[0].localeCompare(b[0],'ko'));
-  if(L.length)h+=`<section class="raw"><h2>전부 직접 만들 때 필요한 기본 재료</h2><p>${list(L)}</p></section>`}
- $('bt').innerHTML=h;
+  if(L.length)h+=`<section class="card raw"><h2>전부 직접 만들 때 필요한 기본 재료</h2><p>${pills(L)}</p></section>`}
+ $('bt').className=S.view?'mats':'goods';$('bt').innerHTML=h;
  const T=Object.entries(sumMats()),miss=T.filter(x=>!cost(x[0]).v).length,v=T.reduce((a,[n,q])=>a+cost(n).v*q,0);
  $('sum').innerHTML=(v?won(v):'-')+` <small>골드 / 한 주 재료값${miss?` (시세 없는 재료 ${miss}개 빼고)`:''}</small>`;
- for(const e of $('ps').children)e.setAttribute('aria-pressed',e.textContent===S.post);
+ for(const e of $('ps').children)e.setAttribute('aria-pressed',e.dataset.c===S.post);
  [0,1].forEach(k=>$('v'+k).setAttribute('aria-pressed',S.view===k))}
-function draw(){for(const e of document.querySelectorAll('[data-t]'))e.hidden=+e.dataset.t!==S.tab;
- [0,1].forEach(k=>$('t'+k).setAttribute('aria-pressed',S.tab===k));document.title=S.tab?'물물교역 재료':'알바 보상표';
- if(S.tab){drawB();save('alba.s',S);return}
+const opts=t=>t?t.split('|').map(x=>{const m=x.match(/^(\*?)(.+?)(?: (\d+))?(?: \((.+)\))?$/);return{must:!!m[1],n:m[2],lv:m[3],c:m[4]}}):[];
+// 지금 보기의 [묶음 이름들, 묶음 이름 -> 옵션 목록]
+const refs=()=>S.rv?[ARC,k=>opts(RF[k].o[SLOT.indexOf(S.slot)])]:[SLOT,k=>opts(RF[S.arc].o[SLOT.indexOf(k)])];
+function drawR(){const [L,f]=refs();
+ $('rc').innerHTML=(S.rv?SLOT:ARC).map(k=>`<button data-c="${k}" aria-pressed="${k===(S.rv?S.slot:S.arc)}">${k}</button>`).join('');
+ [0,1].forEach(k=>$('w'+k).setAttribute('aria-pressed',S.rv===k));
+ const no=L.filter(k=>!f(k).length&&k!=='보조무기'),A=RF[S.arc];
+ $('rf').innerHTML=L.filter(k=>f(k).length).map(k=>`<section class="card"><h2>${k}</h2><ul>${f(k).map(x=>`<li${x.must?' class="hi"':''}><span>${x.n}${x.c?`<small>${x.c}</small>`:''}</span>${x.lv?`<i>${x.lv}</i>`:''}</li>`).join('')}</ul></section>`).join('');
+ $('rn').innerHTML=(no.length?`<p>${no.join(', ')}: 챙길 만한 세공이 없거나 정리된 자료가 없어요.</p>`:'')+(S.rv?'':(A.n?`<p>${A.n}</p>`:'')+`<p>출처: ${A.s.map(([n,u,d])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a> (${d})`).join(', ')}</p>`)}
+function draw(){for(const e of document.querySelectorAll('[data-t]'))e.hidden=!e.dataset.t.includes(S.tab);
+ [0,1,2].forEach(k=>$('t'+k).setAttribute('aria-pressed',S.tab===k));document.title=['알바 보상표','물물교역 재료','유효세공'][S.tab];
+ $('re').textContent=(S.tab?'물물교역':'알바')+' 시세 새로고침';
+ if(S.tab){S.tab===1?drawB():drawR();save('alba.s',S);return}
  const all=[calc(0),calc(1)];rows=all[S.route];
  const top=flat(rows).sort((a,b)=>(b.g||0)-(a.g||0)).slice(0,4);let h='',i=0;
  for(const s of rows){h+=`<section><h2>${s.h?s.h+' ':''}${s.t}</h2>`;
@@ -295,9 +369,9 @@ function draw(){for(const e of document.querySelectorAll('[data-t]'))e.hidden=+e
 const stamp=t=>new Date(t).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
 const say=m=>$('st').textContent=m;
 const ago=t=>{const m=Math.floor((Date.now()-t)/6e4);return m<1?'방금':m<60?m+'분 전':m<1440?Math.floor(m/60)+'시간 전':Math.floor(m/1440)+'일 전'};
-const now=()=>S.tab?bl:live;
-const mark=()=>{const v=now();$('last').textContent=v?`마지막 갱신: ${v.who||me||'이 컴퓨터'} · ${stamp(v.t)} (${ago(v.t)})`:S.tab?'재료 시세를 아직 안 불러왔어요':`저장된 시세 · ${T0}`};
-const base=()=>{const v=now();mark();usage();say([v?.miss?`${v.miss}개는 ${S.tab?'경매장에 매물 없음':'매물이 없어 저장된 시세'}`:'',S.tab&&!v&&key?'지금은 알바와 겹치는 재료 값만 보여요. 새로고침하면 다 나와요':'',hook?'':v?'이 컴퓨터에만 저장됨':'아래 "처음 한 번 설정"에서 연결하면 실시간 시세가 나와요'].filter(Boolean).join(' · '))};
+const now=()=>S.tab===1?bl:live;
+const mark=()=>{const v=now();$('last').textContent=v?`${S.tab?'물물교역':'알바'} 마지막 갱신: ${v.who||me||'이 컴퓨터'} · ${stamp(v.t)} (${ago(v.t)})`:S.tab?'재료 시세를 아직 안 불러왔어요':`저장된 시세 · ${T0}`};
+const base=()=>{const v=now();mark();usage();say(S.tab===2?'':[v?.miss?`${v.miss}개는 ${S.tab?'경매장에 매물 없음':'매물이 없어 저장된 시세'}`:'',S.tab&&!v&&key?'지금은 알바와 겹치는 재료 값만 보여요. 새로고침하면 다 나와요':'',hook?'':v?'이 컴퓨터에만 저장됨':'아래 "처음 한 번 설정"에서 연결하면 실시간 시세가 나와요'].filter(Boolean).join(' · '))};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 // 오늘(한국 시간) 부른 넥슨 API 횟수. 개발 단계 키 한도는 하루 1,000회이고 같은 키를 쓰는 사람끼리 나눠 쓴다.
 // 내 횟수는 alba.u {i: 브라우저 구분값, d: 날짜, n: 횟수, c와 b: 알바와 물물교역 새로고침 한 번의 횟수}, 다른 브라우저의 횟수는 alba.t에 둔다.
@@ -312,7 +386,7 @@ const unhex=h=>new TextDecoder().decode(new Uint8Array((h.match(/../g)||[]).map(
 function usage(){if(!key){$('us').textContent='';return}
  const u=used(),h=keyTag(key),by={[me||'나']:u.n};for(const x of others())if(x.h===h)by[x.w]=(by[x.w]||0)+x.n;
  const n=Object.values(by).reduce((a,b)=>a+b,0),who=Object.entries(by).filter(x=>x[1]);
- $('us').textContent=`오늘 API ${n.toLocaleString()} / ${MAX.toLocaleString()}회`+(who.length>1?` (${who.map(x=>x.join(' ')).join(', ')})`:'')+` · 새로고침 약 ${Math.floor(Math.max(0,MAX-n)/(S.tab?u.b||need().length:u.c||NAMES.length))}번 남음`}
+ $('us').textContent=`오늘 API ${n.toLocaleString()} / ${MAX.toLocaleString()}회`+(who.length>1?` (${who.map(x=>x.join(' ')).join(', ')})`:'')+` · ${S.tab?'물물교역':'알바'} 새로고침 약 ${Math.floor(Math.max(0,MAX-n)/(S.tab===1?u.b||need().length:u.c||NAMES.length))}번 남음`}
 const count=()=>{const u=used();u.n++;save('alba.u',u);usage()};
 const packU=()=>{const u=used(),L=others().slice(-9);if(key&&u.n)L.push({i:u.i,h:keyTag(key),n:u.n,w:me});return L.length?`?u=${today()}-`+L.map(x=>[x.i,x.h,x.n,hex(x.w)].join('.')).join('-'):''};
 function takeU(url){sent=0;const m=url?.match(/[?&]u=(\d{8})((?:-[a-z0-9.]+)+)/);if(m?.[1]!==today())return;
@@ -364,7 +438,7 @@ async function sync(){if(!hook||busy)return;try{const v=await pull();if(busy)ret
 async function refresh(){if(busy)return;if(!key){$('kd').open=true;$('key').focus();say('새로고침하려면 넥슨 API 키를 넣고 저장해 주세요.');return}
  busy=true;$('re').disabled=true;
  // 물물교역은 30분 안에 불러온 알바 시세와 겹치는 재료를 다시 부르지 않는다. 매물이 없던 재료는 0으로 남긴다
- const B=S.tab,near=B&&live&&Date.now()-live.t<18e5?live.p:{},all=B?need():NAMES,L=all.filter(n=>!near[n]),p={},n0=used().n;let miss=0,got=0,stop='';
+ const B=S.tab===1,near=B&&live&&Date.now()-live.t<18e5?live.p:{},all=B?need():NAMES,L=all.filter(n=>!near[n]),p={},n0=used().n;let miss=0,got=0,stop='';
  for(const n of all)if(near[n])p[n]=near[n];
  for(let i=0;i<L.length&&!stop;i++){say(`시세 불러오는 중 ${i+1}/${L.length}`);
   try{const v=await one(L[i]);if(v){p[L[i]]=v;got++}else{miss++;if(B)p[L[i]]=0}}
@@ -379,7 +453,8 @@ function textB(){let o=`# 물물교역 ${S.post==='전체'?'':S.post+' '}${S.vie
  if(S.view)for(const [k,L] of Object.entries(groups()))o+=`\n**${k}**\n${list(L)}`;
  else for(const p of shown()){o+=`\n**${p}**`;for(const [,n,q,c] of goods(p))if(!S.off.includes(n))o+=`\n${n} ${q}개 → ${list(c.map(([a,k])=>[a,k*q]))}`}
  return o}
-function text(){if(S.tab)return textB();const u=[...new Set(flat(rows).filter(r=>!LOW.includes(r.k)).map(r=>lv(r.k)))];let i=0;
+function textR(){const [L,f]=refs();return `# 유효세공 ${S.rv?S.slot:S.arc}\n-# 굵은 글씨는 필수, 숫자는 최대 레벨`+L.map(k=>[k,f(k)]).filter(x=>x[1].length).map(([k,o])=>`\n**${k}**: `+o.map(x=>(x.must?`**${x.n}**`:x.n)+(x.lv?' '+x.lv:'')+(x.c?` (${x.c})`:'')).join(', ')).join('')}
+function text(){if(S.tab)return S.tab===1?textB():textR();const u=[...new Set(flat(rows).filter(r=>!LOW.includes(r.k)).map(r=>lv(r.k)))];let i=0;
  let o=`# 알바 ${RN[S.route]} (${u.length===1?GF[u[0]]:'등급 혼합'})\n-# ${live?stamp(live.t):T0} 시세 · 한 바퀴 ${won(total(rows))}`;
  for(const s of rows){o+=`\n**${s.h?s.h+' ':''}${s.t}**`;for(const r of s.L){i++;o+=`\n${i}. ${r.n} → ${r.x} \`${r.g==null?'경매장 불가':won(r.g)}\``}}
  return o}
@@ -388,8 +463,10 @@ $('gr').onclick=e=>{const k=e.target.id;if(/^g\d$/.test(k)){for(const x of IDS)S
 $('bf').onclick=e=>{const k=e.target.id;if(k==='b0')S.life=!S.life;if(k==='b1')friO=!fri();if(k==='b2')S.pa=!S.pa;draw()};
 $('list').onclick=e=>{const i=e.target.dataset?.i;if(i){S.g[i]=(S.g[i]+1)%3;draw();document.querySelector(`[data-i="${i}"]`).focus()}};
 $('tb').onclick=e=>{const k=e.target.id;if(/^t\d$/.test(k)){S.tab=+k[1];draw();mark();usage();if(!busy)base();scrollTo(0,0)}};
-$('ps').innerHTML=BP.map(p=>`<button>${p}</button>`).join('');
-$('ps').onclick=e=>{if(BP.includes(e.target.textContent)){S.post=e.target.textContent;draw()}};
+$('ps').innerHTML=BP.map(p=>`<button data-c="${p}"${p==='전체'?'':` class="${pc(p)}"`}>${p}</button>`).join('');
+$('ps').onclick=e=>{const p=e.target.closest('button')?.dataset.c;if(p){S.post=p;draw()}};
+$('rw').onclick=e=>{const k=e.target.id;if(/^w\d$/.test(k)){S.rv=+k[1];draw()}};
+$('rc').onclick=e=>{const c=e.target.closest('button')?.dataset.c;if(c){S[S.rv?'slot':'arc']=c;draw();document.querySelector(`#rc [data-c="${c}"]`).focus()}};
 $('vw').onclick=e=>{const k=e.target.id;if(/^v\d$/.test(k)){S.view=+k[1];draw()}};
 $('bt').onclick=e=>{const n=e.target.dataset?.n;if(n){S.off=S.off.includes(n)?S.off.filter(x=>x!==n):[...S.off,n];draw();document.querySelector(`[data-n="${n}"]`).focus()}};
 $('bt').onchange=e=>{const p=e.target.dataset?.p;if(p){S.t6[p]={n:e.target.value,t:Date.now()};draw();usage();document.querySelector(`[data-p="${p}"]`).focus()}};
