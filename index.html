@@ -20,7 +20,11 @@ button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid #ffffff66;
 button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #f3b61f;outline-offset:2px}
 button[aria-pressed=true]{background:#fff;color:#12483b;font-weight:700}
 button:disabled{opacity:.6;cursor:default}
-#list{padding:8px 18px;columns:2;column-gap:28px}
+#list,#ml{columns:2;column-gap:28px}
+#list{padding:8px 18px}
+#mt{padding:0 18px 12px}
+#mt h2{font-size:16px;color:var(--ink);border:0;padding:6px 0 2px}
+#mt .r{grid-template-columns:82px minmax(0,1fr);break-inside:avoid}
 section{break-inside:avoid;margin-bottom:8px}
 h2{font-size:13px;color:var(--sub);margin:0;padding:3px 0;border-bottom:1px solid var(--line)}
 .r{display:grid;grid-template-columns:22px 82px minmax(0,1fr) auto 46px;gap:8px;align-items:center;padding:4px 6px;border-bottom:1px solid var(--line)}
@@ -41,8 +45,8 @@ p{margin:6px 0;max-width:80ch}
 #rt button small{font-weight:400;opacity:.85}
 #ok{background:var(--top);color:#fff}
 [hidden]{display:none!important}
-@media(max-width:820px){#list{columns:1}#sum{margin-left:0}}
-@media(max-width:480px){.r{grid-template-columns:20px 76px minmax(0,1fr) auto 42px;gap:6px}#list,header,footer{padding-inline:12px}}
+@media(max-width:820px){#list,#ml{columns:1}#sum{margin-left:0}}
+@media(max-width:480px){.r{grid-template-columns:20px 76px minmax(0,1fr) auto 42px;gap:6px}#list,#mt,header,footer{padding-inline:12px}#mt .r{grid-template-columns:76px minmax(0,1fr)}}
 </style></head><body>
 <header><h1>알바 보상표</h1>
 <div class="set" id="rt"><button id="r0"></button><button id="r1"></button><button id="bk">은행 넣기</button></div>
@@ -50,6 +54,7 @@ p{margin:6px 0;max-width:80ch}
 <div class="set" id="bf"><button id="b0">생활 재능 +10%</button><button id="b1">금요일 +10%</button><button id="b2">파에아 +20%</button></div>
 <div class="bar"><button id="re">시세 새로고침</button><b id="last"></b><span id="st" role="status"></span><div id="sum"></div></div></header>
 <main id="list"></main>
+<div id="mt"></div>
 <footer><button id="cp">디스코드용 복사</button>
 <details id="kd"><summary>처음 한 번 설정</summary>
 <div class="f"><label for="who">내 이름</label><input id="who" maxlength="12" autocomplete="off">
@@ -59,6 +64,7 @@ p{margin:6px 0;max-width:80ch}
 <p><b>웹후크</b>는 둘이 같은 URL을 넣어요. 둘 다 들어가 있는 디스코드 채널의 채널 편집 → 연동 → 웹후크에서 이 보상표 전용으로 하나 만들고 URL을 복사하세요. URL을 아는 사람은 그 채널에 글을 올릴 수 있으니 둘만 알고 있어야 해요.</p>
 <p><b>API 키</b>는 시세를 새로고침할 사람만 넣으면 돼요. <a href="https://openapi.nexon.com/" target="_blank" rel="noopener">넥슨 Open API</a>에서 마비노기 애플리케이션을 등록하면 나와요. 개발 단계 키는 하루 1,000회까지 쓸 수 있고, 새로고침 한 번에 약 80회를 써요.</p>
 <p>입력한 값은 이 브라우저에만 저장돼요. 키는 넥슨으로만, 웹후크는 디스코드로만 보내요. 다른 브라우저를 쓰거나 인터넷 사용 기록을 지우면 다시 넣어야 해요.</p></details>
+<p>필요한 재료는 의뢰에 따라 적힌 것 중 하나만 나와요. 채널마다 의뢰가 다를 수 있고, 개수는 확인된 곳만 적었어요.</p>
 <p>금액은 재료비와 경매장 수수료를 빼기 전이에요. 줄 오른쪽의 초·중·고를 누르면 그 알바만 등급이 바뀌어요. 도서관과 은행은 항상 초급 포인트예요. 노란 줄은 지금 가장 많이 버는 4곳이에요. 새 동선의 시각은 에린 시간이에요. 알바는 한 번에 하나만 받을 수 있어서, 도착해서 받고 바로 보고할 수 있는 순서로 놓았어요. 받는 시간이 일찍 끝나는 곳은 힐러집 15시, 모험가조합·꽃집·거리의 화가 16시, 의류점 19시예요. 9시의 두갈드 아일과 목축지는 같은 알바라 비싼 쪽 하나만 나와요. 시세는 새로고침 버튼을 누를 때만 갱신돼요.</p>
 <p>Data based on NEXON Open API</p></footer>
 <script>{
@@ -91,6 +97,22 @@ bank:['은행',[['팔리아스의 조각',1,80,2]]]};
 const R=[[
 ['','티르코네일',['inn','farm']],['','던바튼',['heal','adv','misc','lib','cloth']],['','이멘마하',['music','flower']],['','탈틴',['alch']],['','타라',['pope']],['','이멘마하',['doll']],['','던바튼',['book','food','church','weapon']],['','카브항구',['light']]],[
 ['9시','티르코네일',['inn','farm|wood']],['10시','던바튼',['heal','adv']],['11시','이멘마하',['flower']],['13시','티르코네일',['smith']],['14시','탈틴',['alch']],['16시 전','타라',['paint','bank']],['16시','이멘마하',['doll']],['17시','던바튼',['cloth','book','food','weapon']]]];
+// 의뢰에 필요한 것: g(0~2 등급)를 받아 [납품 재료, 그 밖의 의뢰]. 납품 재료가 없고 배달·심부름뿐인 알바는 적지 않는다
+const M={
+inn:()=>[['나뭇가지','대못','나무장작'],'가죽끈·매듭끈 만들기, 배달'],
+farm:()=>[['대못','양털','나무장작']],
+wood:g=>[[g?'나무장작':'나무장작 10개']],
+heal:()=>[['달걀','양털','나무열매'],'배달'],
+misc:()=>[[],'가죽끈·매듭끈 만들기, 배달'],
+cloth:()=>[[],'천옷 만들기, 배달'],
+flower:()=>[['꽃뭉치'],'배달'],
+alch:g=>[[`작은 녹색구슬 ${[10,15,20][g]}개`,'나무장작']],
+pope:g=>[['나무장작','감자','옥수수','보리',...(g?['포도','벌집','로열 젤리']:[])],'배달'],
+doll:()=>[[],'금속 변환 또는 목공으로 만들기'],
+food:()=>[['나무열매','우유'],'배달'],
+church:()=>[['감자','달걀','사과']],
+light:()=>[[],'핸디크래프트로 만들기'],
+paint:g=>[[],['꼬리 모자(빈티지 제외)','몬거 아처 캡 또는 견습 연금술사 정장','시크 수트'][g]+' 입고 가기']};
 // 항상 초급 포인트인 알바, 등급을 같이 쓰는 알바
 const LOW=['lib','bank'],GK={wood:'farm'},IDS=Object.keys(J).filter(k=>!LOW.includes(k)&&!GK[k]);
 // 순서가 곧 디스코드 저장 형식이다. 새 아이템은 맨 뒤에만 붙이고, 지우거나 순서를 바꾸지 않는다.
@@ -127,6 +149,9 @@ function draw(){const all=[calc(0),calc(1)];rows=all[S.route];
    h+=`<div class="r${top.includes(r)?' hi':''}"><i>${i}</i><b>${r.n}</b><span>${r.x}</span><span class="g">${r.g==null?'<i>경매장 불가</i>':won(r.g)}</span>${LOW.includes(r.k)?'<i style="text-align:center">초</i>':`<button data-i="${GK[r.k]||r.k}" aria-label="${r.n} 등급 바꾸기, 지금 ${GF[lv(r.k)]}">${GN[lv(r.k)]}</button>`}</div>`}
   h+='</section>'}
  $('list').innerHTML=h;
+ const need=flat(rows).map(r=>({r,m:M[r.k]?.(lv(r.k))})),bag=[...new Set(need.flatMap(x=>x.m?.[0]||[]).map(x=>x.replace(/ \d+개$/,'')))];
+ $('mt').innerHTML=`<h2>필요한 재료</h2><p>미리 챙길 것: <b>${bag.join(', ')}</b></p><div id="ml">`+need.filter(x=>x.m).map(({r,m})=>`<div class="r"><b>${r.n}</b><span>${[m[0].join(', ')+(m[0].length>1?' 중 하나':''),m[1]].filter(Boolean).join(' / ')}</span></div>`).join('')+
+  `<div class="r"><b>재료 없음</b><span>${need.filter(x=>!x.m).map(x=>x.r.n).join(', ')}</span></div></div>`;
  $('sum').innerHTML=won(total(rows))+' <small>골드 / 한 바퀴</small>';
  [0,1].forEach(k=>{$('r'+k).innerHTML=`${RN[k]} <small>${won(total(all[k]))}</small>`;$('r'+k).setAttribute('aria-pressed',S.route===k)});
  $('bk').hidden=!S.route;$('bk').setAttribute('aria-pressed',S.bank);
