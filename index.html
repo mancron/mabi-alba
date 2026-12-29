@@ -47,6 +47,7 @@ button:disabled{opacity:.6;cursor:default}
 #bt u{display:inline-block;text-decoration:none;background:var(--c);color:#fff;font-size:12px;font-weight:400;border-radius:5px;padding:0 6px;margin:2px 3px 0 0}
 #bt em{display:block;font-style:normal;font-weight:400;padding:0 5px;border-radius:5px}
 #bt em.hi{background:var(--hi);font-weight:700}
+#bt .tr{display:inline-block;font-style:normal;font-size:12px;color:var(--c);border:1px solid var(--c);border-radius:5px;padding:0 4px;margin-right:4px}
 #bt .q button{background:var(--bg)}
 #bt .off>:not(button){opacity:.4}
 #bt select{font:inherit;font-size:14px;width:100%;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px}
@@ -76,7 +77,7 @@ th,td{padding:5px 10px;text-align:right;white-space:nowrap;border-bottom:1px sol
 th:first-child,td:first-child{text-align:left}tr[data-lt]{cursor:pointer}tr.hi{background:var(--hi)}tr.on td:first-child{box-shadow:inset 4px 0 var(--top)}
 .tw em{font-style:normal;font-size:12px;font-weight:700}
 #bt .ld{grid-template-columns:78px minmax(0,1fr) auto}#bt .ld .g{white-space:normal;max-width:170px}
-#bt .y{grid-template-columns:24px 128px minmax(0,1fr) auto 44px}
+#bt .y{grid-template-columns:24px 172px minmax(0,1fr) auto 44px}
 #bt .no,.raw{column-span:all}
 .no{background:var(--hi);padding:8px 12px;border-radius:8px;max-width:none;margin:0}
 .raw{margin-top:14px!important}
@@ -134,7 +135,7 @@ p{margin:6px 0;max-width:80ch}
 <p>입력한 값은 이 브라우저에만 저장돼요. 키는 넥슨으로만, 웹후크는 디스코드로만 보내요. 다른 브라우저를 쓰거나 인터넷 사용 기록을 지우면 다시 넣어야 해요.</p></details>
 <div data-t="0"><p>필요한 재료는 의뢰에 따라 적힌 것 중 하나만 나와요. 채널마다 의뢰가 다를 수 있고, 개수는 확인된 곳만 적었어요.</p>
 <p>금액은 재료비와 경매장 수수료를 빼기 전이에요. 줄 오른쪽의 초·중·고를 누르면 그 알바만 등급이 바뀌어요. 도서관과 은행은 항상 초급 포인트예요. 노란 줄은 지금 가장 많이 버는 4곳이에요. 새 동선의 시각은 에린 시간이에요. 알바는 한 번에 하나만 받을 수 있어서, 도착해서 받고 바로 보고할 수 있는 순서로 놓았어요. 받는 시간이 일찍 끝나는 곳은 힐러집 15시, 모험가조합·꽃집·거리의 화가 16시, 의류점 19시예요. 9시의 두갈드 아일과 목축지는 같은 알바라 비싼 쪽 하나만 나와요. 시세는 새로고침 버튼을 누를 때만 갱신돼요.</p></div>
-<div data-t="1"><p>교역품별 금액은 주간 한도만큼 바꿀 때 드는 재료값이고, 사는 값과 만드는 값 중 싼 쪽으로 계산해요. 안 할 교역품은 빼기를 누르면 합계와 재료에서 빠져요. 노란 칸이 더 싼 쪽이에요.</p>
+<div data-t="1"><p>교역품은 교역소마다 1개 판매가가 비싼 것부터 1번이에요. 이익 보기에서 판매가를 고치면 순서도 따라 바뀌어요. 판매가를 모르는 6티어는 맨 위에 둬요. 교역품별 금액은 주간 한도만큼 바꿀 때 드는 재료값이고, 사는 값과 만드는 값 중 싼 쪽으로 계산해요. 안 할 교역품은 빼기를 누르면 합계와 재료에서 빠져요. 노란 칸이 더 싼 쪽이에요.</p>
 <p>만드는 값은 한 번도 실패하지 않았을 때의 재료값이에요. +가 붙으면 시세를 모르는 재료 값이 빠져 있어요. 사는 값은 가장 싼 매물 기준이라 많이 사면 더 들 수 있어요.</p>
 <p>시즌 교역 등급이 실버 5 이상이어야 하고, 주간 한도는 목요일 오전 7시에 초기화돼요. 6티어는 매달 첫 목요일 오전 7시에 바뀌어서, 바뀌면 이름을 눌러 새 품목을 골라 주세요. </p>
 <p><b>이익</b>은 이렇게 계산해요. 1~5티어와 스카하는 팔면 두카트와 같은 금액의 골드를 받고, 6티어는 골드가 두카트의 절반이에요. 보증서는 한 번 팔 때 1개씩 써서 두카트와 골드를 늘려 줘요. 여러 번 나눠 팔면 비싼 짐부터 써요. 이루샤의 보증서는 두카트만 늘려 줘요. 교역 마스터리 보너스와 경매장 수수료는 넣지 않았어요.</p>
@@ -360,6 +361,10 @@ const plus=n=>(n<0?'-':'+')+won(Math.abs(n));
 const sell=(t,n)=>S.sp[n]??(SELL[n]?Math.round(SELL[n][0]+(SELL[n][1]-SELL[n][0])*S.lv/2):0);
 // 두카트 1개를 골드로 치는 값: 직접 넣은 값, 없으면 4,000두카트에 사는 아라트의 결정 시세로 잡는다
 const rate=()=>S.rate??(bp(ARAT)?Math.round(bp(ARAT)/400)/10:1.5);
+// 화면에서만 비싼 교역품부터 보여 준다(G의 순서는 저장 형식이라 그대로 둔다). 판매가를 모르는 6티어는 5티어보다 비싸다고 보고 맨 앞에 둔다
+const worth=([t,n])=>sell(t,n)||(t===6?1/0:0);
+const ranked=p=>goods(p).map(x=>[worth(x),x]).sort((a,b)=>b[0]===a[0]?0:b[0]-a[0]).map(x=>x[1]);
+const tier=t=>t?`<i class="tr">${t}티어</i>`:'';
 const lprice=n=>S.lp[n]??(bp(n)||null);
 // 비싼 묶음부터 마차에 실어 한 번에 팔 짐으로 나눈다
 function loads(L,rt){const [C,W]=S.cap,T=[];let st=[];
@@ -368,7 +373,7 @@ function loads(L,rt){const [C,W]=S.cap,T=[];let st=[];
  while(st.length){let w=0;const a=[],z=[];for(const e of st)a.length<C&&w+e.w<=W?(a.push(e),w+=e.w):z.push(e);
   if(!a.length)break;const o={s:a.length,w,g:0,d:0,L:new Map()};for(const e of a){o.d+=e.c*e.g.v;o.g+=e.c*e.g.v*e.g.gr;o.L.set(e.g,(o.L.get(e.g)||0)+e.c)}T.push(o);st=z}
  return T.sort((a,b)=>b.g+b.d*rt-a.g-a.d*rt)}
-function plan(){const rt=rate(),all=shown().flatMap(p=>goods(p).map(([t,n,q,c])=>{const u=unit(c),v=sell(t,n);return{p,t,n,q,v,gr:t===6?.5:1,c:u.v,ok:u.ok,off:S.off.includes(n),in:!!bl&&u.ok&&v>0&&!S.off.includes(n)}}));
+function plan(){const rt=rate(),all=shown().flatMap(p=>ranked(p).map(([t,n,q,c])=>{const u=unit(c),v=sell(t,n);return{p,t,n,q,v,gr:t===6?.5:1,c:u.v,ok:u.ok,off:S.off.includes(n),in:!!bl&&u.ok&&v>0&&!S.off.includes(n)}}));
  const L=all.filter(g=>g.in),T=loads(L,rt),add=f=>L.reduce((a,g)=>a+f(g),0),mat=add(g=>g.c*g.q),g0=add(g=>g.v*g.q*g.gr),d0=add(g=>g.v*g.q);
  // 보증서는 비싼 짐부터 한 장씩 쓴다. 장수를 정하지 않으면 가장 이득인 장수를 고른다
  const R=LT.map(([n,pct])=>{const pr=lprice(n),m=pct/100,mg=n.startsWith('이루샤')?0:m;let best=null;
@@ -396,16 +401,16 @@ function drawP(){const P=plan(),{rt,T,use}=P,net=P.net(use),D=P.d0+use.d,L=v=>v.
 <section class="card wide"><h2>짐 나누기<span>비싼 것부터 실어요</span></h2>${T.map((o,i)=>`<div class="r ld"><b>${i+1}번째<small>${o.s}칸 · ${L(o.w)}</small></b><span>${[...o.L].map(([g,c])=>`<u class="${pc(g.p)}">${g.n} ${c}</u>`).join('')}</span><span class="g">${i<use.k?`<em class="hi">${use.n}</em>`:'보증서 없이'}</span></div>`).join('')}</section>`}
  for(const p of shown()){const A=P.all.filter(g=>g.p===p),I=A.filter(g=>g.in),sum=I.reduce((a,g)=>a+g.G-g.c*g.q,0),ds=I.reduce((a,g)=>a+g.D,0);
   h+=`<section class="card ${pc(p)}"><h2>${p}<span>${I.length?`골드 ${plus(sum)} · 두카트 ${won(ds)}`:''}</span></h2>`;
-  for(const g of A){const m=g.c*g.q,e=g.G-m,bad=g.in&&e+g.D*rt<0;
-   h+=`<div class="r q y${g.off?' off':''}"><i>${g.t||'·'}</i><b>${g.n}<small>주 ${g.q}개${g.cov?` · 보증서 ${g.cov}개`:''}</small></b><span>${inp('sp-'+g.n,S.sp[g.n]==null?null:L(S.sp[g.n]),g.v?L(sell(g.t,g.n)):'판매가',g.n+' 1개 판매가(두카트)',84)}<small>${g.v?`재료 ${g.ok?won(m):'시세 모름'} · 파는 골드 ${won(g.G)}`:g.ok?`골드 본전: 개당 ${L(Math.ceil(g.c/g.gr))}두카트`:'재료 시세도 몰라요'}</small></span><span class="g">${g.in?`<b class="${e<0?'neg':'pos'}">${plus(e)}</b><small>${bad?'빼는 게 이득':'두카트 '+won(g.D)}</small>`:'-'}</span><button data-n="${g.n}" aria-label="${g.n} ${g.off?'넣기':'빼기'}">${g.off?'넣기':'빼기'}</button></div>`}
+  A.forEach((g,i)=>{const m=g.c*g.q,e=g.G-m,bad=g.in&&e+g.D*rt<0;
+   h+=`<div class="r q y${g.off?' off':''}"><i>${i+1}</i><b>${g.n}<small>${tier(g.t)}주 ${g.q}개${g.cov?` · 보증서 ${g.cov}개`:''}</small></b><span>${inp('sp-'+g.n,S.sp[g.n]==null?null:L(S.sp[g.n]),g.v?L(sell(g.t,g.n)):'판매가',g.n+' 1개 판매가(두카트)',84)}<small>${g.v?`재료 ${g.ok?won(m):'시세 모름'} · 파는 골드 ${won(g.G)}`:g.ok?`골드 본전: 개당 ${L(Math.ceil(g.c/g.gr))}두카트`:'재료 시세도 몰라요'}</small></span><span class="g">${g.in?`<b class="${e<0?'neg':'pos'}">${plus(e)}</b><small>${bad?'빼는 게 이득':'두카트 '+won(g.D)}</small>`:'-'}</span><button data-n="${g.n}" aria-label="${g.n} ${g.off?'넣기':'빼기'}">${g.off?'넣기':'빼기'}</button></div>`})
   h+='</section>'}
  $('sum').innerHTML=T.length?`${plus(net)} <small>골드 / 한 주 남는 돈 · 두카트 ${won(D)}</small>`:'- <small>골드 / 한 주 남는 돈</small>';
  return h}
 function drawB(){memo={};let h='';const act=document.activeElement,av=act?.value,aid=act?.id?'#'+CSS.escape(act.id):act?.dataset?.n?`#bt [data-n="${act.dataset.n}"]`:'';const late=shown().filter(p=>G[p].some(x=>x[0]===6)&&old6(p));
  if(late.length)h+=`<p class="no">6티어 교역품이 바뀌었어요. 게임에서 보고 새 품목을 골라 주세요: ${late.join(', ')}</p>`;
  if(!S.view)for(const p of shown()){h+=`<section class="card ${pc(p)}"><h2>${p}<span>한 주 재료값 ${gold(total1(p))}</span></h2>`;
-  for(const x of goods(p)){const [t,n,q,c]=x,u=unit(c),off=S.off.includes(n);
-   h+=`<div class="r q${off?' off':''}"><i>${t||'·'}</i><b>${t===6?`<select data-p="${p}" aria-label="${p} 6티어 교역품">${G[p].filter(y=>y[0]===6).map(y=>`<option${y===x?' selected':''}>${y[1]}</option>`).join('')}</select>`:n}<small>주 ${q}개</small></b><span>${pills(c)}</span><span class="g">${gold(u,q)}<small>${u.v?`개당 ${gold(u)}`:'시세 없음'}</small></span><button data-n="${n}" aria-label="${n} ${off?'넣기':'빼기'}">${off?'넣기':'빼기'}</button></div>`}
+  let i=0;for(const x of ranked(p)){i++;const [t,n,q,c]=x,u=unit(c),off=S.off.includes(n),v=sell(t,n);
+   h+=`<div class="r q${off?' off':''}"><i>${i}</i><b>${t===6?`<select data-p="${p}" aria-label="${p} 6티어 교역품">${G[p].filter(y=>y[0]===6).map(y=>`<option${y===x?' selected':''}>${y[1]}</option>`).join('')}</select>`:n}<small>${tier(t)}주 ${q}개</small><small>${v?`판매 ${v>=1e4?'약 '+won(v):v.toLocaleString()} 두카트`:'판매가 모름'}</small></b><span>${pills(c)}</span><span class="g">${gold(u,q)}<small>${u.v?`개당 ${gold(u)}`:'시세 없음'}</small></span><button data-n="${n}" aria-label="${n} ${off?'넣기':'빼기'}">${off?'넣기':'빼기'}</button></div>`}
   h+='</section>'}
  else if(S.view===2)h+=drawP();
  else{const from={};for(const p of shown())for(const x of goods(p))if(!S.off.includes(x[1]))for(const [n] of x[3])(from[n]??=new Set()).add(p);
@@ -552,7 +557,7 @@ function textP(){const P=plan(),{use,T}=P,net=P.net(use),D=P.d0+use.d;let o=`# �
  return o}
 function textB(){if(S.view===2)return memo={},textP();let o=`# 물물교역 ${S.post==='전체'?'':S.post+' '}${S.view?'재료':'교역품'}\n-# ${bl?stamp(bl.t)+' 시세 · ':''}한 주 재료값 ${$('sum').textContent.split(' ')[0]}`;
  if(S.view)for(const [k,L] of Object.entries(groups()))o+=`\n**${k}**\n${list(L)}`;
- else for(const p of shown()){o+=`\n**${p}**`;for(const [,n,q,c] of goods(p))if(!S.off.includes(n))o+=`\n${n} ${q}개 → ${list(c.map(([a,k])=>[a,k*q]))}`}
+ else for(const p of shown()){o+=`\n**${p}**`;for(const [,n,q,c] of ranked(p))if(!S.off.includes(n))o+=`\n${n} ${q}개 → ${list(c.map(([a,k])=>[a,k*q]))}`}
  return o}
 function textR(){const [L,f]=refs();return `# 유효세공 ${S.rv?S.slot:S.arc}\n-# 왼쪽일수록 중요, 숫자는 최대 레벨`+L.map(k=>[k,f(k)]).filter(x=>x[1].length).map(([k,o])=>`\n**${k}**: `+o.map((x,i)=>(!i?'':x.nw?' / ':x.r===o[i-1].r?', ':' > ')+x.n+(x.lv?' '+x.lv:'')+(x.c?` (${x.c})`:'')).join('')).join('')}
 function text(){if(S.tab)return S.tab===1?textB():textR();const u=[...new Set(flat(rows).filter(r=>!LOW.includes(r.k)).map(r=>lv(r.k)))];let i=0;
