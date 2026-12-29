@@ -238,7 +238,7 @@ p{margin:6px 0;max-width:80ch}
 <p>재료는 그걸로 바꾸는 교역품끼리 묶었고, 교역품은 비싼 것부터 나와요. 개수는 주간 한도만큼 바꿀 때 한 사람에게 필요한 양에 인원수를 곱한 거예요. 두 교역소에서 같이 쓰는 재료는 교역품마다 따로 표시해요. 물물교역 탭에서 뺀 교역품은 여기서도 빠지고, 6티어도 거기서 고른 품목을 따라요. 이 두 가지는 컴퓨터마다 따로 저장돼요.</p>
 <p>교역을 끝내고 다시 만들기 시작할 때 "모두 비우기"를 누르세요. 저절로 지워지지는 않아요. 현황은 디스코드에도 글 하나로 남고, 표시가 바뀌면 그 글만 고쳐져요.</p></div>
 <div data-t="6"><p>교역소의 교역 상인에게 두카트로 산 물건을 경매장에 팔 때를 계산해요. 이득은 경매장 시세에서 수수료를 빼고, 거기서 쓴 두카트를 뺀 값이에요. 두카트 1개를 1골드로 치는 건 교역품을 팔 때 두카트와 골드를 보통 같은 액수로 받기 때문이에요. 다르게 치고 싶으면 숫자를 바꾸세요.</p>
-<p>시세는 지금 올라온 매물 가운데 싼 것부터 3개째 가격이에요. 그 값에 바로 팔린다는 뜻은 아니니 "자주 팔림" 표시도 같이 보세요. 이 표시는 2026년 12월 29일에 본 최근 거래 기준이에요. 보름에 100개쯤 넘게 팔리면 자주, 20개쯤 넘으면 가끔이고, 표시가 없으면 확인하지 못한 거예요. 주머니는 색에 따라 값이 크게 달라서, 여기 나오는 건 색을 안 따진 싼 값이에요.</p>
+<p>시세는 지금 올라온 매물 가운데 싼 것부터 3개째 가격이에요(3개가 안 되면 가장 싼 값). 세공, 인챈트, 개조, 에르그가 붙은 매물은 상점에서 산 것과 값이 달라서 빼고 계산해요. 그 값에 바로 팔린다는 뜻은 아니니 "자주 팔림" 표시도 같이 보세요. 이 표시는 2026년 12월 29일에 본 최근 거래 기준이에요. 보름에 100개쯤 넘게 팔리면 자주, 20개쯤 넘으면 가끔이고, 표시가 없으면 확인하지 못한 거예요. 주머니는 색에 따라 값이 크게 달라서, 여기 나오는 건 색을 안 따진 싼 값이에요.</p>
 <p>경매장 수수료는 5%, 프리미엄 라이프나 콤비네이션 멤버십이면 4%예요(<a href="https://mabinogi.nexon.com/page/archive/guide_view.asp?id=4888135&num=39" target="_blank" rel="noopener">공식 경매장 가이드</a>, 2023-12-12 기준). 두카트 가격과 최근 거래는 <a href="https://mabinogi.shimplace.com/infocenter/npc/detail.php?n=55" target="_blank" rel="noopener">쉼플레이스 교역 상인</a>(2026-12-29 확인)을 따랐고, 새로고침할 때 게임 상점 값과 다르면 상점 값으로 바꿔요.</p>
 <p>거래 불가 물건, 이름만으로 시세를 찾을 수 없는 인챈트 스크롤, 마족표 무기, 운송 수단 외형 티켓, 켈라 항구 사이브의 시즌 상점은 뺐어요.</p></div>
 <div data-t="2"><p>숫자는 최대 레벨이에요. 빨간 글씨는 먼저 챙길 옵션이고, 노란 칸은 그중에서도 그 부위의 1순위예요. 흐린 숫자는 급하지 않은 곳, ○는 최대 레벨을 확인하지 못한 곳, 빈칸은 안 붙거나 확인하지 못한 곳이에요.</p><p>부위별 보기에서는 왼쪽 번호가 작을수록 중요하고, 같은 번호는 비슷하게 중요해요. 에코스톤은 색마다 따로 순위를 매겼어요.</p>
@@ -391,7 +391,10 @@ const DG={'이데아 유물':'마법의 곤봉(이데아) 10000 h|파리니스(�
 '주머니':['달걀 h','감자 m','옥수수 m','밀 m','보리 m','양털 h','거미줄 h','가는 실뭉치 m','굵은 실뭉치 m','저가형 가죽 m','일반 가죽 m','고급 가죽 m','최고급 가죽 m','저가형 옷감 l','일반 옷감 l','고급 옷감 m','최고급 옷감 m','저가형 실크 l','일반 실크 m','고급 실크 m','최고급 실크 m','꽃바구니 m'].map(x=>{const [,n,v]=x.match(/(.+) (.)$/);return`튼튼한 ${n}${n==='꽃바구니'?'':' 주머니'} 500000 ${v}`}).concat(...[['튼튼한',500000,'mmmmmmmmmm'],['더 튼튼한',1500000,'mmmmmmlmmm']].map(([a,d,V])=>['블러디 허브','마나 허브','선라이트 허브','베이스 허브','만드레이크','골드 허브','못쓰게 된 허브','화이트 허브','해독초','포이즌 허브'].map((n,i)=>`${a} ${n} 주머니 ${d} ${V[i]}`))).join('|')};
 const DL=Object.entries(DG).flatMap(([g,t])=>t.split('|').map(x=>{const m=x.match(/^(.+?) (\d+)(?: ([hmln]))?$/);return{g,n:m[1],d:+m[2],v:m[3]||''}})),DN=DL.map(x=>x.n),DGN=Object.keys(DG);
 // 새로고침하기 전에 보여 줄 2026-12-29 거래가 (쉼플레이스)
-const DS={'마법의 곤봉(이데아)':60000,'파도의 진정(이데아)':360000,'아라트의 결정':4990,'악기 도색 스프레이':50000,'키 높이 깔창(7일) 상자':110980,'팔리아스의 이슬':950000,'팔리아스의 빗방울':880000,'팔리아스의 폭풍':1390000,'고대의 마법가루':24200,'하프':2800000,'낚시통 교환권':1800000,'화이트윙 스태프':15000,...Object.fromEntries(Object.entries({'구름 방석':[90000,260000,630000,1140000],'중형펫 잔디밭':[74995,450000,650000,1289998],'대형펫 잔디밭':[750000,900000],'캣타워':[279000,550000,1220000,1140000],'마구간':[260000,680000,1420000,1100000]}).flatMap(([n,L])=>L.map((v,i)=>[`${n}(${i+1}단계) 설계도`,v]))),'은행 한도 확장 기간 이용권(5억)(30일)':13000000};
+const DS={'마법의 곤봉(이데아)':60000,'파도의 진정(이데아)':360000,'아라트의 결정':4990,'악기 도색 스프레이':50000,'키 높이 깔창(7일) 상자':110980,'팔리아스의 이슬':950000,'팔리아스의 빗방울':880000,'팔리아스의 폭풍':1390000,'고대의 마법가루':24200,'낚시통 교환권':1800000,...Object.fromEntries(Object.entries({'구름 방석':[90000,260000,630000,1140000],'중형펫 잔디밭':[74995,450000,650000,1289998],'대형펫 잔디밭':[750000,900000],'캣타워':[279000,550000,1220000,1140000],'마구간':[260000,680000,1420000,1100000]}).flatMap(([n,L])=>L.map((v,i)=>[`${n}(${i+1}단계) 설계도`,v]))),'은행 한도 확장 기간 이용권(5억)(30일)':13000000};
+// 2026-12-29 밤까지 불러온 장비 시세에는 세공 붙은 매물이 섞여 있어서 버린다
+const CUT=Date.UTC(2026,11,29,14,13);
+function clean(v){if(v?.g['장비·악기']?.[0]<CUT){delete v.g['장비·악기'];for(const x of DL)if(x.g==='장비·악기'){delete v.p[x.n];delete v.c[x.n]}}return v}
 // 교역품 1개를 팔 때 받는 두카트 [낮을 때, 높을 때]. 6티어는 공개된 값이 없어 직접 넣는다
 const SELL={'화산 머드팩':[3473,4047],'마그마 스톤':[7712,8947],'익시온의 뿔':[13940,16402],'화산 도마뱀의 알':[27687,39858],'라스파 흑표범의 가죽':[119257,156916],
 '맥반석 계란':[3313,4229],'칼리다 연어':[5631,7152],'온천 입욕제':[12872,15858],'대형 캠핑 텐트':[26084,33533],'핑크 솔트':[107892,149675],
@@ -542,7 +545,7 @@ const TINT=[[/^검붉은/,'#7c1f33'],[/^검푸른/,'#27406f'],[/^(붉은|레드)
 const NAMES=Object.keys(SNAP),PT=[240,360,600],GN=['초','중','고'],GF=['초급','중급','고급'];
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-let S=load('alba.s',null)||{},live=load('alba.p',null),bl=load('alba.b',null),dl=load('alba.d',null),key=load('alba.k',''),friO=null,busy=false,rows=[];
+let S=load('alba.s',null)||{},live=load('alba.p',null),bl=load('alba.b',null),dl=clean(load('alba.d',null)),key=load('alba.k',''),friO=null,busy=false,rows=[];
 {// 예전 파일은 등급을 알바 순서대로 배열에 저장했다
  const o=S.g||{},old=Object.keys(J),g={};for(const k of IDS){const v=Array.isArray(o)?o[old.indexOf(k)]:o[k];g[k]=[0,1,2].includes(v)?v:0}
  S={g,life:!!S.life,pa:!!S.pa,route:S.route===1?1:0,bank:!!S.bank,tab:[1,2,3,4,5,6].includes(S.tab)?S.tab:0,grp:DGN.includes(S.grp)?S.grp:'전체',fee:S.fee===4?4:5,dv:S.dv>0?S.dv:null,rest:!!S.rest,fm:[1,2,3,4].includes(S.fm)?S.fm:0,arc:ARC.includes(S.arc)?S.arc:ARC[0],slot:SLOT.includes(S.slot)?S.slot:'모자',rv:S.rv===1?1:0,uv:S.uv===1?1:0,post:BP.includes(S.post)?S.post:'전체',view:[1,2].includes(S.view)?S.view:0,lv:[0,1,2].includes(S.lv)?S.lv:2,sp:S.sp||{},lp:S.lp||{},rate:S.rate>=0?S.rate:null,cap:S.cap?.[0]>0&&S.cap[1]>0?S.cap:[12,1300],lt:S.lt||'',ln:S.ln>0?S.ln:0,off:Array.isArray(S.off)?S.off:[],t6:S.t6&&typeof S.t6==='object'?S.t6:{}}}
@@ -721,7 +724,7 @@ const say=m=>$('st').textContent=m;
 const ago=t=>{const m=Math.floor((Date.now()-t)/6e4);return m<1?'방금':m<60?m+'분 전':m<1440?Math.floor(m/60)+'시간 전':Math.floor(m/1440)+'일 전'};
 const now=()=>S.tab===1?bl:S.tab===6?dNow():live,TN=()=>({1:'물물교역',6:'두카트'})[S.tab]||'알바';
 const mark=()=>{if(S.tab===5){const L=marks(made()).sort((a,b)=>b[1]-a[1])[0];$('last').textContent=L?`마지막 표시: ${L[0]} · ${ago(L[1])}`:'아직 만든 표시가 없어요';return}const v=now();$('last').textContent=v?`${TN()} 마지막 갱신: ${v.who||me||'이 컴퓨터'} · ${stamp(v.t)} (${ago(v.t)})`:S.tab===6?'저장된 시세 · 2026-12-29':S.tab?'재료 시세를 아직 안 불러왔어요':`저장된 시세 · ${T0}`};
-const base=()=>{const v=now();mark();usage();if(S.tab===5){say(hook?q.length?'기록하는 중':'':'지금은 이 컴퓨터에만 저장돼요. 둘이 같이 보려면 아래 "처음 한 번 설정"에서 이름과 웹후크를 넣어 주세요');return}say(S.tab>1&&S.tab<6?'':[v?.miss?`${v.miss}개는 ${S.tab?'경매장에 매물 없음':'매물이 없어 저장된 시세'}`:'',S.tab===1&&!v&&key?'지금은 알바와 겹치는 재료 값만 보여요. 새로고침하면 다 나와요':'',hook?'':v?'이 컴퓨터에만 저장됨':'아래 "처음 한 번 설정"에서 연결하면 실시간 시세가 나와요',S.tab===6&&key&&dGr().some(g=>!dl?.g[g])?`아직 안 불러온 묶음: ${dGr().filter(g=>!dl?.g[g]).join(', ')}`:''].filter(Boolean).join(' · '))};
+const base=()=>{const v=now();mark();usage();if(S.tab===5){say(hook?q.length?'기록하는 중':'':'지금은 이 컴퓨터에만 저장돼요. 둘이 같이 보려면 아래 "처음 한 번 설정"에서 이름과 웹후크를 넣어 주세요');return}say(S.tab>1&&S.tab<6?'':[v?.miss?`${v.miss}개는 ${S.tab===6?'시세를 알 수 없음':S.tab?'경매장에 매물 없음':'매물이 없어 저장된 시세'}`:'',S.tab===1&&!v&&key?'지금은 알바와 겹치는 재료 값만 보여요. 새로고침하면 다 나와요':'',hook?'':v?'이 컴퓨터에만 저장됨':'아래 "처음 한 번 설정"에서 연결하면 실시간 시세가 나와요',S.tab===6&&key&&dGr().some(g=>!dl?.g[g])?`아직 안 불러온 묶음: ${dGr().filter(g=>!dl?.g[g]).join(', ')}`:''].filter(Boolean).join(' · '))};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 // 오늘(한국 시간) 부른 넥슨 API 횟수. 개발 단계 키 한도는 하루 1,000회이고 같은 키를 쓰는 사람끼리 나눠 쓴다.
 // 내 횟수는 alba.u {i: 브라우저 구분값, d: 날짜, n: 횟수, c와 b: 알바와 물물교역 새로고침 한 번의 횟수}, 다른 브라우저의 횟수는 alba.t에 둔다.
@@ -754,7 +757,10 @@ async function find1(path,max){let L=[],c='';
 function low(L){L.sort((a,b)=>a.auction_price_per_unit-b.auction_price_per_unit);let k=0;
  for(const x of L){k+=x.item_count;if(k>=3)return x.auction_price_per_unit}
  return L.at(-1)?.auction_price_per_unit}
-const one=async(n,o={})=>{const L=(await find1('list?item_name='+encodeURIComponent(n),3)).filter(x=>x.item_name===n);o.c=L.reduce((a,x)=>a+(+x.item_count||1),0);return low(L)};
+// 세공, 인챈트, 개조, 에르그가 붙은 매물은 상점에서 산 것과 값이 다르다. 두카트 장사(o.f)에서는 아무것도 안 붙은 매물만 본다
+const plain=x=>!(x.item_option||[]).some(({option_type:t,option_sub_type:s,option_value:v})=>t==='세공 옵션'||t==='에르그'||t==='인챈트'&&s!=='인챈트 불가능'||/^(일반|보석|장인|특별) 개조$/.test(t)&&(s||!/^0?$/.test(v??'')));
+const one=async(n,o={})=>{const A=(await find1('list?item_name='+encodeURIComponent(n),3)).filter(x=>x.item_name===n),L=o.f?A.filter(plain):A,sum=L=>L.reduce((a,x)=>a+(+x.item_count||1),0);
+ o.c=sum(L.length?L:A);const v=low(L);return o.f&&o.c<3?L[0]?.auction_price_per_unit:v};// 매물이 3개가 안 되면 가장 싼 값
 // 교역 상인의 지금 두카트 가격. 응답 모양이 달라도 아이템 이름과 값이 함께 있는 곳만 찾아 읽고, 못 읽으면 적어 둔 값을 그대로 쓴다
 async function shop(){const r=await fetch('https://open.api.nexon.com/mabinogi/v1/npcshop/list?'+new URLSearchParams({npc_name:'상인 라누',server_name:'류트',channel:1}),{headers:{'x-nxopen-api-key':key}}),o={};count();if(!r.ok)return o;
  const go=x=>{if(!x||typeof x!=='object')return;const n=x.item_display_name||x.item_name,c=Array.isArray(x.price)&&x.price.find(y=>/두카트/.test(y.price_type)),d=c&&+c.price_value/(+x.item_count||1);if(d>0&&DN.includes(n))o[n]=d;Object.values(x).forEach(go)};
@@ -780,7 +786,7 @@ const both=m=>{const at=id=>m.embeds?.find(e=>e.url?.includes('#'+id+'_'))?.url;
 const packD=v=>'#'+['d1',DGN.map(g=>v.g[g]?v.g[g][0].toString(36)+'~'+hex(v.g[g][1]):'').join('.'),DN.map(n=>[v.p[n],v.c[n],v.y[n]].map(x=>x==null?'':Math.round(x).toString(36)).join('.').replace(/\.+$/,'')).join('-')].join('_');
 function unpackD(u){const a=(u||'').split('#')[1]?.split('_');if(a?.[0]!=='d1'||a.length!==3)return null;const v={g:{},p:{},c:{},y:{}};
  a[1].split('.').forEach((x,i)=>{const [t,w]=x.split('~');if(DGN[i]&&parseInt(t,36)>0)v.g[DGN[i]]=[parseInt(t,36),unhex(w||'')]});
- a[2].split('-').forEach((x,i)=>x.split('.').forEach((y,k)=>{const q=parseInt(y,36);if(DN[i]&&k<3&&q>=0)v['pcy'[k]][DN[i]]=q}));return v}
+ a[2].split('-').forEach((x,i)=>x.split('.').forEach((y,k)=>{const q=parseInt(y,36);if(DN[i]&&k<3&&q>=0)v['pcy'[k]][DN[i]]=q}));return clean(v)}
 const newD=(a,b)=>a?DGN.filter(g=>(a.g[g]?.[0]||0)>(b?.g[g]?.[0]||0)):[];
 function takeD(v){const N=newD(v,dl);if(!N.length)return false;const w=dl||{g:{},p:{},c:{},y:{}};dl={g:{...w.g},p:{...w.p},c:{...w.c},y:{...w.y}};
  for(const g of N){dl.g[g]=v.g[g];for(const x of DL)if(x.g===g)for(const k of 'pcy')if(v[k][x.n]!=null)dl[k][x.n]=v[k][x.n];else delete dl[k][x.n]}
@@ -811,7 +817,7 @@ async function refresh(){if(busy)return;if(!key){$('kd').open=true;$('key').focu
  const B=S.tab===1,D=S.tab===6,G6=dGr(),cn={},near=B&&live&&Date.now()-live.t<18e5?live.p:{},all=B?need():D?dIt().map(x=>x.n):NAMES,L=all.filter(n=>!near[n]),p={},n0=used().n;let miss=0,got=0,stop='';
  for(const n of all)if(near[n])p[n]=near[n];
  for(let i=0;i<L.length&&!stop;i++){say(`시세 불러오는 중 ${i+1}/${L.length}`);
-  try{const o={},v=await one(L[i],o);cn[L[i]]=o.c;if(v){p[L[i]]=v;got++}else{miss++;if(B||D)p[L[i]]=0}}
+  try{const o={f:D},v=await one(L[i],o);cn[L[i]]=o.c;if(v){p[L[i]]=v;got++}else{miss++;if(B||D)p[L[i]]=0}}
   catch(e){if(e.status===429)stop='오늘 호출 한도를 넘었거나 요청이 너무 빨라요. 잠시 뒤 다시 눌러 주세요.';else if(/0000[56]/.test(e.code)||e.status===403)stop='API 키가 맞지 않아요. 마비노기용 키인지 확인해 주세요.';else miss++}
   await wait(260)}
  if(B&&!stop&&got){say('보증서 시세 불러오는 중');try{Object.assign(p,await letters())}catch{}}
@@ -900,7 +906,7 @@ function drawD(){memo={};const L=deals(),up=L.filter(x=>x.p&&x.gain>0),lo=L.filt
  const tb=(L,c,t)=>`<section class="card ${c}"><h2>${t}<span>${L.length}가지</span></h2><table><thead><tr><th>물건</th><th class="wd">두카트 가격</th><th>경매장 시세</th><th class="wd">수수료 빼면</th><th class="wd">두카트 1개당</th><th>이득</th></tr></thead><tbody>${L.map(x=>`<tr><td><b>${x.n}</b>${x.v?`<i class="${x.v}">${VT[x.v]}</i>`:''}<small class="ph">${won(x.d)} 두카트</small>${x.g==='시즌 한정'?'<small>시즌에 1개만 살 수 있어요</small>':''}</td><td class="wd">${won(x.d)}${x.new?'<small>상점 값 바뀜</small>':''}</td><td>${won(x.p)}<small>${x.got?`매물 ${x.cnt?.toLocaleString()??'?'}개`:'12/29 거래가'}</small></td><td class="wd">${won(x.net)}</td><td class="wd">${(x.net/x.d).toFixed(2)}골드</td><td class="pc">${pct(x.pct)}<small>${plus(x.gain)}</small></td></tr>`).join('')}</tbody></table></section>`;
  $('dk').innerHTML=`<div class="opt"><span>경매장 수수료 ${[5,4].map(k=>`<button data-fe="${k}" aria-pressed="${S.fee===k}">${k}%${k===4?' (멤버십)':''}</button>`).join('')}</span><span>두카트 1개를 ${inp('dv',S.dv,1,'두카트 1개를 골드로 치는 값',64)} 골드로 계산</span><span>참고: 아라트의 결정으로 바꾸면 두카트 1개에 약 ${ah.toFixed(2)}골드</span></div>`+
   (up.length?tb(up,'','사서 팔면 이득'):'')+(lo.length?`<details class="dlo"${op[0]?' open':''}><summary>사서 팔면 손해인 것 ${lo.length}가지</summary>${tb(lo,'lo','사서 팔면 손해')}</details>`:'')+
-  (no.length?`<details class="dno"${op[1]?' open':''}><summary>${no.every(x=>x.got)?'지금 매물이 없는 것':'아직 시세가 없는 것'} ${no.length}가지</summary><p>${no.map(x=>`${x.n} <small>${won(x.d)} 두카트${x.got?', 매물 없음':''}</small>`).join(' · ')}</p></details>`:'');
+  (no.length?`<details class="dno"${op[1]?' open':''}><summary>${no.every(x=>x.got)?'팔 때 시세를 알 수 없는 것':'아직 시세가 없는 것'} ${no.length}가지</summary><p>${no.map(x=>`${x.n} <small>${won(x.d)} 두카트${!x.got?'':x.cnt?`, 세공이나 인챈트 붙은 매물만 ${x.cnt}개`:', 매물 없음'}</small>`).join(' · ')}</p></details>`:'');
  if(act&&!act.isConnected){const e=$('dv');e.focus();if(act.dataset.d!=='1')e.value=av}
  $('sum').innerHTML=up.length?`${pct(up[0].pct)} <small>가장 이득: ${up[0].n}</small>`:'- <small>이득 나는 물건 없음</small>';
  for(const e of $('ds').children)e.setAttribute('aria-pressed',e.dataset.c===S.grp)}
