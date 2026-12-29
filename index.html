@@ -82,6 +82,19 @@ button:disabled{opacity:.6;cursor:default}
 .p2{--c:#2c7a3d;--t:light-dark(#e9f6ec,#152e1b)}
 .p3{--c:#99610a;--t:light-dark(#fdf3dd,#33260c)}
 .p4{--c:#6848ad;--t:light-dark(#f1ecfb,#261d3f)}
+/* 아르카나마다 다른 색 */
+.a0{--c:#c62828}
+.a1{--c:#1b66c2}
+.a2{--c:#7436b8}
+.a3{--c:#2b7a34}
+.a4{--c:#bd4b06}
+.a5{--c:#0b7780}
+.a6{--c:#3d434f}
+.a7{--c:#bf2a78}
+.a8{--c:#74452b}
+.a9{--c:#876400}
+.ar{--t:light-dark(color-mix(in srgb,var(--c) 9%,#fff),color-mix(in srgb,var(--c) 24%,#10201c));--v:light-dark(var(--c),color-mix(in srgb,var(--c) 50%,#fff))}
+.dd .ar .ic{color:var(--v)}.dd button.ar[aria-pressed=true]{background:var(--c)}.dd button.ar[aria-pressed=true] .ic{color:#fff}
 .goods .card,#rf .card{margin:0}
 .card h2{background:var(--c);color:#fff;font-size:17px;padding:6px 12px;border:0;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .card h2 span{font-size:14px;font-weight:400}
@@ -114,13 +127,13 @@ button:disabled{opacity:.6;cursor:default}
 #rf li.hi .k{background:#f3b61f;border-color:#f3b61f;color:#10201c;font-weight:700}
 #rf.ut{display:block;columns:3;column-gap:14px}#rf.ut .card{margin-bottom:14px}
 #rf.gx{display:block}
-.mx{overflow-x:auto;border:1px solid var(--line);border-radius:10px;max-width:1080px}
+.mx{overflow-x:auto;border:2px solid var(--c);border-radius:10px;max-width:1080px}
 .mx table{border-collapse:separate;border-spacing:0}
-.mx caption{text-align:left;font-weight:700;font-size:17px;padding:8px 12px;background:var(--top);color:#fff}
+.mx caption{text-align:left;font-weight:700;font-size:17px;padding:8px 12px;background:var(--c);color:#fff}
 .mx th,.mx td{padding:6px 8px;text-align:center;border-left:1px solid var(--line);font-size:15px;color:var(--ink)}
-.mx thead th{font-weight:700;font-size:14px;background:light-dark(#eef4f0,#1a302a)}
+.mx thead th{font-weight:700;font-size:14px;background:var(--t)}.mx thead .ic{color:var(--v)}.mx .ic.sk{color:var(--v);background:var(--t)}
 .mx tr>th:first-child{position:sticky;left:0;border-left:0;text-align:left;white-space:normal;word-break:keep-all;min-width:150px;background:var(--bg)}
-.mx thead tr>th:first-child{background:light-dark(#eef4f0,#1a302a)}
+.mx thead tr>th:first-child{background:var(--t)}
 .mx .top{color:light-dark(#c62828,#ff8f86)!important;font-weight:700}
 .mx td.hi{background:var(--hi);font-weight:700}.mx td.lo{color:var(--sub);opacity:.75}
 .mx tbody tr:last-child>*{border-bottom:0}
@@ -212,7 +225,7 @@ p{margin:6px 0;max-width:80ch}
 <p>두카트를 골드로 치는 값은 4,000두카트에 살 수 있는 아라트의 결정(2024년 2월 글 기준) 시세로 잡고, 시세가 없으면 1.5로 봐요. 원하는 값으로 바꿀 수 있어요. 마차는 알파카 마차에 상인과 확장 덮개를 더한 12칸, 무게 1,300이 기본이에요.</p>
 <p>이익 계산 참고: <a href="https://mabinogi.nexon.com/page/archive/guide_view.asp?id=4887746" target="_blank" rel="noopener">보증서 효과(공식)</a>, <a href="https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893919" target="_blank" rel="noopener">6티어 골드 50%(공식, 2026-11-12 패치)</a>, <a href="https://wiki.mabinogiworld.com/view/Letter_of_Guarantee" target="_blank" rel="noopener">보증서와 골드</a>, <a href="https://arca.live/b/mabi/122116707" target="_blank" rel="noopener">판매 후기 (2024-11-24)</a>, <a href="https://gall.dcinside.com/board/view/?id=game_mabinogi1&amp;no=7419195" target="_blank" rel="noopener">임프 특별 보증서 후기 (2024-11-01)</a></p>
 <p>교역품과 만드는 법 참고: <a href="https://mabi-life.com/barter/" target="_blank" rel="noopener">mabi-life</a>, <a href="https://namu.wiki/w/%EB%A7%88%EB%B9%84%EB%85%B8%EA%B8%B0/%EA%B5%90%EC%97%AD" target="_blank" rel="noopener">나무위키</a>, <a href="https://wiki.mabinogiworld.com/view/Bartering/Commodity_List" target="_blank" rel="noopener">Mabinogi World Wiki</a> (2026년 12월 27일 확인)</p></div>
-<div data-t="5"><p>만들었으면 빈 칸을 누르세요. 누른 사람 이름과 시각이 적히고, 웹후크로 연결된 상대가 이 탭을 열어 두면 5초쯤 뒤에 보여요. 둘이 같은 칸을 거의 동시에 누르면 한 사람 것만 남고, 다른 사람 화면에는 빨간 글씨로 알려 줘요. 잘못 눌렀으면 이름이 적힌 칸을 다시 누르면 지워져요. 상대가 표시한 칸은 두 번 눌러야 지워져요.</p>
+<div data-t="5"><p>만들었으면 빈 칸을 누르세요. 2인분을 누르면 비어 있는 1인분 칸까지 한 번에 표시돼요. 누른 사람 이름과 시각이 적히고, 웹후크로 연결된 상대가 이 탭을 열어 두면 5초쯤 뒤에 보여요. 둘이 같은 칸을 거의 동시에 누르면 한 사람 것만 남고, 다른 사람 화면에는 빨간 글씨로 알려 줘요. 잘못 눌렀으면 이름이 적힌 칸을 다시 누르면 지워져요. 상대가 표시한 칸은 두 번 눌러야 지워져요.</p>
 <p>재료는 그걸로 바꾸는 교역품끼리 묶었고, 교역품은 비싼 것부터 나와요. 개수는 주간 한도만큼 바꿀 때 한 사람에게 필요한 양에 인원수를 곱한 거예요. 두 교역소에서 같이 쓰는 재료는 교역품마다 따로 표시해요. 물물교역 탭에서 뺀 교역품은 여기서도 빠지고, 6티어도 거기서 고른 품목을 따라요. 이 두 가지는 컴퓨터마다 따로 저장돼요.</p>
 <p>교역을 끝내고 다시 만들기 시작할 때 "모두 비우기"를 누르세요. 저절로 지워지지는 않아요. 현황은 디스코드에도 글 하나로 남고, 표시가 바뀌면 그 글만 고쳐져요.</p></div>
 <div data-t="2"><p>숫자는 최대 레벨이에요. 빨간 글씨는 먼저 챙길 옵션이고, 노란 칸은 그중에서도 그 부위의 1순위예요. 흐린 숫자는 급하지 않은 곳, ○는 최대 레벨을 확인하지 못한 곳, 빈칸은 안 붙거나 확인하지 못한 곳이에요.</p><p>부위별 보기에서는 왼쪽 번호가 작을수록 중요하고, 같은 번호는 비슷하게 중요해요. 에코스톤은 색마다 따로 순위를 매겼어요.</p>
@@ -393,6 +406,8 @@ const RF={
 '세인트 바드 (힐링 원드)':{o:['파티 힐링 생명력 회복 20|캐스팅 속도 20','~보호 5|=근접 자동 방어 5|마법 공격력 5 (마도서를 들 때만)','~보호 5|=이클립스 오브 윙스 쿨타임 감소 20','힐링 생명력 회복 20','~보호 5','~보호 5','힐링 생명력 회복 3|=파티 힐링 생명력 회복 3|+보호 2','힐링 생명력 회복 20 (블루, 장비에 없는 것)|=파티 힐링 생명력 회복 20 (블루, 장비에 없는 것)'],
  n:'보조무기는 방패가 기본이에요. 나이트브링어 뱅가드나 페러시우스 센티널 쉴드를 많이 쓰고, 빛구에서 나온 방패도 괜찮다고 해요. 마도서는 마나 소모를 줄여 주지만, 피해를 줄여 주는 방패를 권하는 답이 더 많아요. 갑옷의 힐링 회복이 가장 중요해요. 힐링과 파티 힐링을 장비 20에 액세서리 3씩 두 개를 더해 각각 26으로 맞추는 게 목표예요. 2025년 글에는 무기에 캐스팅 속도를 먼저 꼽은 의견도 있어요.',s:[['힐 세팅','https://gall.dcinside.com/mgallery/board/view/?id=morianmabi&no=281871','2026-06-24'],['힐 세팅 댓글','https://arca.live/b/mabi/183361133','2026-09-18'],['방패와 마도서 비교','https://arca.live/b/mabi/122158520','2024-11-24'],['나무위키 방패','https://namu.wiki/w/%EB%A7%88%EB%B9%84%EB%85%B8%EA%B8%B0/%EC%9E%A5%EB%B9%84/%EB%B0%A9%ED%8C%A8','2026-09-25']]}};
 const ARC=Object.keys(RF);
+// 아르카나 색: 순서가 CSS의 .a0~.a9
+const ACO=['세이크리드 가드','엘레멘탈 나이트','다크 메이지','알케믹 스팅어','블래스트 랜서','포비든 알케미스트','배리어블 거너','멜로딕 퍼피티어','퓨리 파이터','세인트 바드'],ac=k=>{const i=ACO.indexOf(k.replace(/ \(.*/,''));return i<0?'':`ar a${i}`};
 // 빛나는 구슬 던전에서 나오면 남길 유틸 세공. 부위: [중요도(1 꼭 남기기, 2 있으면 좋음, 3 쓰는 사람만), 재능, 옵션, 최대 레벨, 남길 레벨, 설명, 무기 종류]
 const UT={
 '모자':[[1,'공통','빛의 각성 쿨타임 감소',20,'16 이상','최대 5분 감소. 빛의 각성이 1랭크면 16에서 쿨타임이 프라가라흐와 같은 10분이 돼요'],
@@ -632,8 +647,8 @@ const refs=()=>S.rv?[ARC,k=>opts(RF[k].o[SLOT.indexOf(S.slot)])]:[SLOT,k=>opts(R
 function drawR(){const [L,f]=refs();
  const no=L.filter(k=>!f(k).length&&k!=='보조무기'),A=RF[S.arc];
  if(!S.rv){const c=SLOT.map((_,i)=>i).filter(i=>i!==1||OFF[S.arc]),CO='레블옐블실';
-  $('rf').innerHTML=`<div class="mx"><table><caption>${ic(ICA[S.arc])}${S.arc}</caption><thead><tr><th scope="col">옵션</th>${c.map(i=>`<th scope="col">${ic(i===1&&OFF[S.arc]==='마도서'?ICS.마도서:i?ICS[SLOT[i]]:ICA[S.arc])}${['무기','보조무기','모자','갑옷','장갑','신발','악세','에코스톤'][i]}${i<2?`<small>${i?OFF[S.arc]:WEP[S.arc]}</small>`:''}</th>`).join('')}</tr></thead><tbody>${grid(S.arc).map(([n,C,q])=>`<tr><th scope="row"${Object.values(C).some(x=>x.hi)?' class="top"':''}><div>${ic(skill(n),'sk')}<span>${n}${q.size?`<small>${[...q].join(', ')}</small>`:''}</span></div></th>${c.map(i=>{const x=C[i];return x?`<td class="${x.hi?'hi':x.lo?'lo':''}">${x.col?`<em class="e${CO.indexOf(x.col[0])+(x.col==='블랙'?2:0)}">${x.col}</em> `:''}${x.lv||'○'}</td>`:'<td></td>'}).join('')}</tr>`).join('')}</tbody></table></div>`}
- else $('rf').innerHTML=L.filter(k=>f(k).length).map(k=>`<section class="card"><h2><b>${ic(ICA[k]||ICS[k])}${k}${offH(k)}</b></h2><ul>${f(k).map(x=>`${x.nw&&x.col?`<li class="e e${'레블옐블실'.indexOf(x.col[0])+(x.col==='블랙'?2:0)}">${x.col} 에코스톤</li>`:''}<li${x.hi?' class="hi"':''}><i class="k">${x.r}</i><span>${x.n}${x.c?`<small>${x.c}</small>`:''}</span>${x.lv?`<i>${x.lv}</i>`:''}</li>`).join('')}</ul></section>`).join('');
+  $('rf').innerHTML=`<div class="mx ${ac(S.arc)}"><table><caption>${ic(ICA[S.arc])}${S.arc}</caption><thead><tr><th scope="col">옵션</th>${c.map(i=>`<th scope="col">${ic(i===1&&OFF[S.arc]==='마도서'?ICS.마도서:i?ICS[SLOT[i]]:ICA[S.arc])}${['무기','보조무기','모자','갑옷','장갑','신발','악세','에코스톤'][i]}${i<2?`<small>${i?OFF[S.arc]:WEP[S.arc]}</small>`:''}</th>`).join('')}</tr></thead><tbody>${grid(S.arc).map(([n,C,q])=>`<tr><th scope="row"${Object.values(C).some(x=>x.hi)?' class="top"':''}><div>${ic(skill(n),'sk')}<span>${n}${q.size?`<small>${[...q].join(', ')}</small>`:''}</span></div></th>${c.map(i=>{const x=C[i];return x?`<td class="${x.hi?'hi':x.lo?'lo':''}">${x.col?`<em class="e${CO.indexOf(x.col[0])+(x.col==='블랙'?2:0)}">${x.col}</em> `:''}${x.lv||'○'}</td>`:'<td></td>'}).join('')}</tr>`).join('')}</tbody></table></div>`}
+ else $('rf').innerHTML=L.filter(k=>f(k).length).map(k=>`<section class="card ${ac(k)}"><h2><b>${ic(ICA[k]||ICS[k])}${k}${offH(k)}</b></h2><ul>${f(k).map(x=>`${x.nw&&x.col?`<li class="e e${'레블옐블실'.indexOf(x.col[0])+(x.col==='블랙'?2:0)}">${x.col} 에코스톤</li>`:''}<li${x.hi?' class="hi"':''}><i class="k">${x.r}</i><span>${x.n}${x.c?`<small>${x.c}</small>`:''}</span>${x.lv?`<i>${x.lv}</i>`:''}</li>`).join('')}</ul></section>`).join('');
  $('rn').innerHTML=(no.length?`<p>${no.join(', ')}: 챙길 만한 세공이 없거나 정리된 자료가 없어요.</p>`:'')+(S.rv?'':(A.n?`<p>${A.n}</p>`:'')+`<p>출처: ${A.s.map(([n,u,d])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a> (${d})`).join(', ')}</p>`)}
 // 빛구 세공: 부위별이면 부위마다, 재능별이면 재능마다 묶어 중요한 순서로
 const util=()=>{const all=Object.entries(UT).flatMap(([p,L])=>L.map(([i,t,n,lv,min,d,w])=>({i,t,n,lv,min,d,p:w||p,at:p})));
@@ -655,7 +670,7 @@ function textF(){const L=fos();return `# 마족 스크롤 ${LOC[S.fm]}\n-# 10장
 function nav(){[0,1,2,3,4,5].forEach(k=>$('t'+k).setAttribute('aria-pressed',S.tab===k));[0,1,2,3,4].forEach(k=>$('f'+k).setAttribute('aria-pressed',S.fm===k));
  for(const e of $('rc').querySelectorAll('button'))e.setAttribute('aria-pressed',S.rv?e.dataset.c===S.slot:e.dataset.c===S.arc);
  $('cur').textContent=['알바','물물교역','유효세공','빛구 세공','마족 스크롤','교역 만들기'][S.tab]+' · '+[RN[S.route],['교역품별','재료·만들기','이익'][S.view],S.rv?S.slot:S.arc,['부위별','재능별'][S.uv],LOC[S.fm],S.post][S.tab]}
-$('rc').innerHTML=[['아르카나별',ARC,ICA],['부위별',SLOT,ICS]].map(([t,L,I])=>`<div><h2>${t}</h2><div>${L.map(k=>`<button data-c="${k}">${ic(I[k])}${k}</button>`).join('')}</div></div>`).join('');
+$('rc').innerHTML=[['아르카나별',ARC,ICA],['부위별',SLOT,ICS]].map(([t,L,I])=>`<div><h2>${t}</h2><div>${L.map(k=>`<button data-c="${k}" class="${ac(k)}">${ic(I[k])}${k}</button>`).join('')}</div></div>`).join('');
 function draw(){for(const e of document.querySelectorAll('[data-t]'))e.hidden=!e.dataset.t.includes(S.tab);
  nav();document.title=['알바 보상표','물물교역 재료','유효세공','빛구 세공','마족 스크롤','교역 만들기'][S.tab];$('rf').className=S.tab===3?'ut':S.tab===2&&!S.rv?'gx':'';
  $('re').textContent=(S.tab?'물물교역':'알바')+' 시세 새로고침';
@@ -800,7 +815,7 @@ function drawM(){memo={};const v=made(),J=jobs(shown()),all=J.flatMap(x=>x[1]),o
   for(const [j,no,M] of V){const ok=full(v,j),d=j.m.filter(([k])=>has(v,k)>=v.p).length;
    h+=`<div class="gd${ok?' ok':''}"><h3><i>${no}</i><b>${j.g}</b>${tier(j.t)}<small>주 ${j.k}개${v.p>1?` · ${v.p}인분 ${j.k*v.p}개`:''}</small><span>${ok?'준비 끝 ✓':`재료 ${d} / ${j.m.length}`}</span></h3>`;
    for(const [key,n,k] of M){const s=v.x[key]||[];h+=`<div class="mr${has(v,key)>=v.p?' ok':''}"><div><b>${n}</b><small>${v.p}인분 <strong>${(k*v.p).toLocaleString()}개</strong>${v.p>1?` (1인분 ${k.toLocaleString()}개)`:''}</small><small>${how(n,k*v.p)}</small>${note.k===key&&Date.now()<note.t?`<em role="status">${esc(note.m)}</em>`:''}</div><div class="ms">`+
-    Array.from({length:Math.max(v.p,s.length)},(_,i)=>{const id=`${key}|${i}`;if(!s[i])return i<v.p?`<button data-f="${id}" aria-label="${n} ${i+1}인분 만들었어요">${i+1}인분</button>`:'';const [w,t]=s[i];
+    Array.from({length:Math.max(v.p,s.length)},(_,i)=>{const id=`${key}|${i}`;if(!s[i])return i<v.p?`<button data-f="${id}" aria-label="${n} ${i+1}인분${i?'까지':''} 만들었어요">${i+1}인분</button>`:'';const [w,t]=s[i];
      return`<button class="on${ask===id?' ask':''}" data-f="${id}" data-w="${esc(w)}" aria-label="${n} ${i+1}인분, ${esc(w)} 표시함, 누르면 지우기">${ask===id?'지울까요?':esc(w)}<small>${ago(t)}</small></button>`}).join('')+'</div></div>'}
    h+='</div>'}
   h+='</section>'}
@@ -812,9 +827,9 @@ function drawM(){memo={};const v=made(),J=jobs(shown()),all=J.flatMap(x=>x[1]),o
 const esc=t=>t.replace(/[&<>"]/g,c=>`&#${c.charCodeAt()};`),week=t=>Math.floor((t+72e5)/6048e5);
 const left=(v,P)=>jobs(P).map(([p,L])=>`**${p}** 교역품 ${cnt(v,L)}/${L.length} 준비됨`+L.filter(j=>!full(v,j)).map(j=>`\n${j.g}: ${j.m.filter(([k])=>has(v,k)<v.p).map(([k,n,a])=>`${n} ${(a*(v.p-has(v,k))).toLocaleString()}`).join(', ')}`).join('')).join('\n');
 function textM(){memo={};const v=made();return`# 교역 만들기 (${v.p}인분)\n-# 아래는 아직 만들어야 할 재료\n${left(v,shown())}`}
-function add(o){const t=Date.now();o={i:Math.random().toString(36).slice(2,7).padEnd(5,'0'),t,...o};if(o.k==='r')q=q.filter(x=>x.s&&hook);
+function add(...O){const t=Date.now();for(let o of O){o={i:Math.random().toString(36).slice(2,7).padEnd(5,'0'),t,...o};if(o.k==='r')q=q.filter(x=>x.s&&hook);
  // 연결 전의 비우기와 인원수는 이 컴퓨터에만 반영한다. 나중에 연결할 때 상대 기록을 지우지 않게
- if(!hook&&/[rp]/.test(o.k)){mk=act(mk,o);save('alba.m',mk)}else q.push(o);save('alba.q',q);draw();base();flush()}
+ if(!hook&&/[rp]/.test(o.k)){mk=act(mk,o);save('alba.m',mk)}else q.push(o)}save('alba.q',q);draw();base();flush()}
 let seen=0,rest=0;
 async function pullM(re){if(re||q.length||!mm||Date.now()-seen>6e4){await find();seen=Date.now();re=true}const id=mm||mk.id;if(!id)return null;
  let m;try{m=await dc('GET','/messages/'+id)}catch(e){if(!gone(e))throw e;mm='';return re?null:pullM(true)}// 상대가 새 글을 만들었는지 이름을 다시 본다
@@ -834,7 +849,7 @@ $('mk').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=b.
  if(/^p\d$/.test(f)){if(+f[1]!==made().p)add({k:'p',n:+f[1]})}
  else if(f==='rest'){S.rest=!S.rest;keep.clear();draw()}
  else if(f==='reset'){if(!sure())return;keep.clear();add({k:'r'})}
- else{const n=f.slice(0,f.lastIndexOf('|')),w=b.dataset.w,z=+f.slice(f.lastIndexOf('|')+1);keep.add(n);if(w==null){ask='';add({k:'+',n,z,w:me||'나'})}else if(w===(me||'나')||sure())add({k:'-',n,z,w})}};
+ else{const n=f.slice(0,f.lastIndexOf('|')),w=b.dataset.w,z=+f.slice(f.lastIndexOf('|')+1);keep.add(n);if(w==null){ask='';const L=made().x[n]||[];add(...Array.from({length:z+1},(_,i)=>i).filter(i=>!L[i]).map(i=>({k:'+',n,z:i,w:me||'나'})))}else if(w===(me||'나')||sure())add({k:'-',n,z,w})}};
 function textP(){const P=plan(),{use,T}=P,net=P.net(use),D=P.d0+use.d;let o=`# 물물교역 ${S.post==='전체'?'':S.post+' '}이익\n-# ${bl?stamp(bl.t)+' 시세 · ':''}판매 시세 ${['낮음','보통','높음'][S.lv]} · 두카트 1개 ${P.rt}골드`;
  if(!T.length)return o+'\n아직 계산할 시세가 없어요';
  o+=`\n**골드 ${plus(net)} · 두카트 ${won(D)}** (골드로 치면 ${plus(net+D*P.rt)})\n파는 골드 ${won(P.g0+use.g)} - 재료 ${won(P.mat)} - 보증서 ${won(use.cost)}\n**보증서별 남는 골드 / 두카트**`;
