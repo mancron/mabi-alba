@@ -34,8 +34,14 @@ nav{display:flex;flex-wrap:wrap;gap:2px 4px;flex-basis:100%;position:relative}
 .mt button{border-color:var(--line);padding:5px 12px}.mt button[aria-pressed=true]{background:var(--top);color:#fff}
 .mt .ask{background:#b3261e;color:#fff}
 .mg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}.mg .card{margin:0}
+.gd+.gd{border-top:2px solid var(--c)}
+.gd h3{display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px;margin:0;padding:7px 12px;font-size:16px;background:color-mix(in srgb,var(--c) 20%,var(--bg));word-break:keep-all}
+.gd h3>i:first-child{font-style:normal;flex:none;min-width:22px;height:22px;border-radius:11px;background:var(--c);color:#fff;font-size:13px;line-height:22px;text-align:center}
+.gd h3 small{font-weight:400;font-size:13px}.gd h3 span{margin-left:auto;font-size:14px;font-weight:400}
+.gd.ok h3{background:#12775c;color:#fff}.gd.ok h3 span{font-weight:700}.gd.ok h3>i:first-child{background:#fff;color:#12775c}
 .mr{display:flex;gap:10px;align-items:center;padding:8px 12px;border-top:1px solid color-mix(in srgb,var(--c) 25%,transparent);word-break:keep-all}
 .mr>div:first-child{flex:1}.mr b{font-size:16px}
+.mr em{display:block;font-style:normal;font-size:14px;font-weight:700;color:light-dark(#b3261e,#ffb4ab)}
 .mr small{display:block;font-size:13px;color:var(--sub)}
 .mr.ok{background:light-dark(#dcefe3,#1d3d2e)}.mr.ok b::after{content:" ✓";color:light-dark(#0b6b52,#7fe0c2)}
 .ms{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;flex:none;max-width:52%}
@@ -91,7 +97,7 @@ button:disabled{opacity:.6;cursor:default}
 #bt u{display:inline-block;text-decoration:none;background:var(--c);color:#fff;font-size:12px;font-weight:400;border-radius:5px;padding:0 6px;margin:2px 3px 0 0}
 #bt em{display:block;font-style:normal;font-weight:400;padding:0 5px;border-radius:5px}
 #bt em.hi{background:var(--hi);font-weight:700}
-#bt .tr{display:inline-block;font-style:normal;font-size:12px;color:var(--c);border:1px solid var(--c);border-radius:5px;padding:0 4px;margin-right:4px}
+.gd .tr{color:inherit!important;border-color:currentColor!important;margin:0!important}#bt .tr,.gd .tr{display:inline-block;font-style:normal;font-size:12px;color:var(--c);border:1px solid var(--c);border-radius:5px;padding:0 4px;margin-right:4px}
 #bt .q button{background:var(--bg)}
 #bt .off>:not(button){opacity:.4}
 #bt select{font:inherit;font-size:14px;width:100%;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px}
@@ -206,8 +212,8 @@ p{margin:6px 0;max-width:80ch}
 <p>두카트를 골드로 치는 값은 4,000두카트에 살 수 있는 아라트의 결정(2024년 2월 글 기준) 시세로 잡고, 시세가 없으면 1.5로 봐요. 원하는 값으로 바꿀 수 있어요. 마차는 알파카 마차에 상인과 확장 덮개를 더한 12칸, 무게 1,300이 기본이에요.</p>
 <p>이익 계산 참고: <a href="https://mabinogi.nexon.com/page/archive/guide_view.asp?id=4887746" target="_blank" rel="noopener">보증서 효과(공식)</a>, <a href="https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893919" target="_blank" rel="noopener">6티어 골드 50%(공식, 2026-11-12 패치)</a>, <a href="https://wiki.mabinogiworld.com/view/Letter_of_Guarantee" target="_blank" rel="noopener">보증서와 골드</a>, <a href="https://arca.live/b/mabi/122116707" target="_blank" rel="noopener">판매 후기 (2024-11-24)</a>, <a href="https://gall.dcinside.com/board/view/?id=game_mabinogi1&amp;no=7419195" target="_blank" rel="noopener">임프 특별 보증서 후기 (2024-11-01)</a></p>
 <p>교역품과 만드는 법 참고: <a href="https://mabi-life.com/barter/" target="_blank" rel="noopener">mabi-life</a>, <a href="https://namu.wiki/w/%EB%A7%88%EB%B9%84%EB%85%B8%EA%B8%B0/%EA%B5%90%EC%97%AD" target="_blank" rel="noopener">나무위키</a>, <a href="https://wiki.mabinogiworld.com/view/Bartering/Commodity_List" target="_blank" rel="noopener">Mabinogi World Wiki</a> (2026년 12월 27일 확인)</p></div>
-<div data-t="5"><p>만들었으면 빈 칸을 누르세요. 누른 사람 이름과 시각이 적히고, 웹후크로 연결된 상대가 이 탭을 열어 두면 20초쯤 뒤에 보여요. 잘못 눌렀으면 이름이 적힌 칸을 다시 누르면 지워져요. 상대가 표시한 칸은 두 번 눌러야 지워져요.</p>
-<p>개수는 주간 한도만큼 바꿀 때 한 사람에게 필요한 양에 인원수를 곱한 거예요. 물물교역 탭에서 뺀 교역품은 여기서도 빠지고, 6티어도 거기서 고른 품목을 따라요. 이 두 가지는 컴퓨터마다 따로 저장돼요.</p>
+<div data-t="5"><p>만들었으면 빈 칸을 누르세요. 누른 사람 이름과 시각이 적히고, 웹후크로 연결된 상대가 이 탭을 열어 두면 5초쯤 뒤에 보여요. 둘이 같은 칸을 거의 동시에 누르면 한 사람 것만 남고, 다른 사람 화면에는 빨간 글씨로 알려 줘요. 잘못 눌렀으면 이름이 적힌 칸을 다시 누르면 지워져요. 상대가 표시한 칸은 두 번 눌러야 지워져요.</p>
+<p>재료는 그걸로 바꾸는 교역품끼리 묶었고, 교역품은 비싼 것부터 나와요. 개수는 주간 한도만큼 바꿀 때 한 사람에게 필요한 양에 인원수를 곱한 거예요. 두 교역소에서 같이 쓰는 재료는 교역품마다 따로 표시해요. 물물교역 탭에서 뺀 교역품은 여기서도 빠지고, 6티어도 거기서 고른 품목을 따라요. 이 두 가지는 컴퓨터마다 따로 저장돼요.</p>
 <p>교역을 끝내고 다시 만들기 시작할 때 "모두 비우기"를 누르세요. 저절로 지워지지는 않아요. 현황은 디스코드에도 글 하나로 남고, 표시가 바뀌면 그 글만 고쳐져요.</p></div>
 <div data-t="2"><p>숫자는 최대 레벨이에요. 빨간 글씨는 먼저 챙길 옵션이고, 노란 칸은 그중에서도 그 부위의 1순위예요. 흐린 숫자는 급하지 않은 곳, ○는 최대 레벨을 확인하지 못한 곳, 빈칸은 안 붙거나 확인하지 못한 곳이에요.</p><p>부위별 보기에서는 왼쪽 번호가 작을수록 중요하고, 같은 번호는 비슷하게 중요해요. 에코스톤은 색마다 따로 순위를 매겼어요.</p>
 <p>순서는 순위를 밝힌 유저 공략을 따랐고, 없으면 나무위키가 강조한 옵션과 표 순서를 따랐어요. 공식 순위는 아니라 스펙과 취향에 따라 다를 수 있어요.</p>
@@ -674,7 +680,7 @@ const stamp=t=>new Date(t).toLocaleString('ko-KR',{month:'numeric',day:'numeric'
 const say=m=>$('st').textContent=m;
 const ago=t=>{const m=Math.floor((Date.now()-t)/6e4);return m<1?'방금':m<60?m+'분 전':m<1440?Math.floor(m/60)+'시간 전':Math.floor(m/1440)+'일 전'};
 const now=()=>S.tab===1?bl:live;
-const mark=()=>{if(S.tab===5){const L=Object.values(made().x).flat().sort((a,b)=>b[1]-a[1])[0];$('last').textContent=L?`마지막 표시: ${L[0]} · ${ago(L[1])}`:'아직 만든 표시가 없어요';return}const v=now();$('last').textContent=v?`${S.tab?'물물교역':'알바'} 마지막 갱신: ${v.who||me||'이 컴퓨터'} · ${stamp(v.t)} (${ago(v.t)})`:S.tab?'재료 시세를 아직 안 불러왔어요':`저장된 시세 · ${T0}`};
+const mark=()=>{if(S.tab===5){const L=marks(made()).sort((a,b)=>b[1]-a[1])[0];$('last').textContent=L?`마지막 표시: ${L[0]} · ${ago(L[1])}`:'아직 만든 표시가 없어요';return}const v=now();$('last').textContent=v?`${S.tab?'물물교역':'알바'} 마지막 갱신: ${v.who||me||'이 컴퓨터'} · ${stamp(v.t)} (${ago(v.t)})`:S.tab?'재료 시세를 아직 안 불러왔어요':`저장된 시세 · ${T0}`};
 const base=()=>{const v=now();mark();usage();if(S.tab===5){say(hook?q.length?'기록하는 중':'':'지금은 이 컴퓨터에만 저장돼요. 둘이 같이 보려면 아래 "처음 한 번 설정"에서 이름과 웹후크를 넣어 주세요');return}say(S.tab>1?'':[v?.miss?`${v.miss}개는 ${S.tab?'경매장에 매물 없음':'매물이 없어 저장된 시세'}`:'',S.tab&&!v&&key?'지금은 알바와 겹치는 재료 값만 보여요. 새로고침하면 다 나와요':'',hook?'':v?'이 컴퓨터에만 저장됨':'아래 "처음 한 번 설정"에서 연결하면 실시간 시세가 나와요'].filter(Boolean).join(' · '))};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 // 오늘(한국 시간) 부른 넥슨 API 횟수. 개발 단계 키 한도는 하루 1,000회이고 같은 키를 쓰는 사람끼리 나눠 쓴다.
@@ -761,61 +767,74 @@ async function refresh(){if(busy)return;if(!key){$('kd').open=true;$('key').focu
   const v={t:Math.max(Date.now(),((B?bl:live)?.t||0)+1),p,miss,who:me};if(B){bl=v;save('alba.b',bl)}else{live=v;save('alba.p',live)}draw();mark();
   if(hook){say('디스코드에 기록하는 중');try{await push()}catch(e){bad='시세는 갱신했지만 상대에게는 안 보여요. '+why(e)}}}
  busy=false;$('re').disabled=false;stop?say(stop):bad?say(bad):base()}
-// 만들기 확인. 시세와 다른 메시지 하나를 같이 고쳐 쓴다. 상태 {t: 바뀐 시각, e: 비운 시각, p: 몇 인분, l: 최근 기록마다 마지막으로 반영한 표시 번호, x: 재료 -> [[이름, 시각]]}
-// 누른 것은 q에 쌓았다가 디스코드의 최신 상태 위에 차례로 더한다. 둘이 동시에 고쳐 한쪽이 덮이면 l에 내 번호가 없으니 다시 더한다.
+// 만들기 확인. 시세와 다른 메시지 하나를 같이 고쳐 쓴다. 상태 {t: 바뀐 시각, e: 비운 시각, p: 몇 인분, l: 최근 기록마다 마지막으로 반영한 표시 번호, x: 재료 -> 칸마다 [이름, 시각], 빈 칸은 null}
+// 누른 것은 q에 쌓았다가 디스코드의 최신 상태 위에 차례로 더한다. 둘이 동시에 고쳐 한쪽이 덮이면 l에 내 번호가 없으니 다시 더하고, 그사이 상대가 같은 칸을 채웠으면 상대 것을 남긴다.
 let mk=load('alba.m',null),q=load('alba.q',[]),fl=false,ask='',askT=0;const keep=new Set();
 if(!mk?.x||!Array.isArray(mk.l))mk={t:0,e:0,p:2,l:[],x:{}};if(!Array.isArray(q))q=[];
+const slotOf=(L,o)=>{if(o.z!=null)return o.z;const i=L.findIndex(s=>!s);return i<0?L.length:i};// 칸 번호가 없으면 첫 빈 칸
 const act=(v,o)=>{const x=Object.fromEntries(Object.entries(v.x).map(([n,L])=>[n,[...L]])),w={...v,x,t:Math.max(v.t+1,o.t)};
- if(o.k==='r'){w.x={};w.e=o.t}else if(o.k==='p')w.p=o.n;else if(o.k==='+'){const L=x[o.n]??=[];if(L.length<9)L.push([o.w,o.t])}
- else{const L=x[o.n]||[],i=L.findLastIndex(s=>s[0]===o.w);if(i>=0)L.splice(i,1);if(!L.length)delete x[o.n]}
+ if(o.k==='r'){w.x={};w.e=o.t}else if(o.k==='p')w.p=o.n;else if(o.k==='+'){const L=x[o.n]??=[],i=slotOf(L,o);if(i<9&&!L[i]){while(L.length<i)L.push(null);L[i]=[o.w,o.t]}}
+ else{const L=x[o.n]||[],i=o.z??L.findLastIndex(s=>s?.[0]===o.w);if(L[i]?.[0]===o.w)L[i]=null;while(L.length&&!L.at(-1))L.pop();if(!L.length)delete x[o.n]}
  return w};
-const made=()=>q.reduce(act,mk);
-const packM=v=>{const E=Object.entries(v.x),W=[...new Set(E.flatMap(x=>x[1].map(s=>s[0])))],z=s=>Math.floor(s[1]/6e4),b=Math.min(...E.flatMap(x=>x[1].map(z)),1e9);// 링크는 2,048자까지라 시각은 첫 표시부터 몇 분 뒤인지로 줄인다
- return'#'+['m1',v.t.toString(36),v.e.toString(36),v.p,v.l.join('.'),W.map(hex).join('.'),b.toString(36),E.map(([n,L])=>[BN.indexOf(n).toString(36),...L.map(s=>W.indexOf(s[0])+'~'+(z(s)-b).toString(36))].join('.')).join('-')].join('_')};
+const made=()=>q.reduce(act,mk),marks=v=>Object.values(v.x).flat().filter(Boolean);
+// 상대가 먼저 채운 칸에 누른 것은 버리고, 그 줄에 잠시 알린다
+let note={t:0},html='';
+function yieldQ(){let v=mk;q=q.filter(o=>{const L=o.k==='+'&&v.x[o.n]||[],s=o.k==='+'&&L[slotOf(L,o)];if(s){note={t:Date.now()+15e3,k:o.n,m:`${slotOf(L,o)+1}인분은 ${s[0]===o.w?'이미 표시돼 있어요':s[0]+' 표시가 먼저예요'}`};setTimeout(()=>{if(S.tab===5&&Date.now()>=note.t)draw()},15100);return false}v=act(v,o);return true})}
+// 두 교역소에서 같이 쓰는 재료(6티어 일부)는 뒤 교역소 쪽을 '재료@교역소'로 따로 표시한다. 저장할 때는 BN 순서에 1000 x 교역소 순서를 더한다
+const keyOf=(p,n)=>POSTS.slice(0,POSTS.indexOf(p)).some(o=>G[o].some(x=>x[3].some(m=>m[0]===n)))?n+'@'+p:n;
+const enc=k=>{const [n,p]=k.split('@');return BN.indexOf(n)+(p?1000*POSTS.indexOf(p):0)},dec=i=>{const n=BN[i%1000],p=POSTS[Math.floor(i/1000)];return n&&p&&(i<1000?n:n+'@'+p)};
+const packM=v=>{const E=Object.entries(v.x),W=[...new Set(marks(v).map(s=>s[0]))],z=s=>Math.floor(s[1]/6e4),b=Math.min(...marks(v).map(z),1e9);// 링크는 2,048자까지라 시각은 첫 표시부터 몇 분 뒤인지로 줄인다
+ return'#'+['m1',v.t.toString(36),v.e.toString(36),v.p,v.l.join('.'),W.map(hex).join('.'),b.toString(36),E.map(([n,L])=>[enc(n).toString(36),...L.map(s=>s?W.indexOf(s[0])+'~'+(z(s)-b).toString(36):'')].join('.')).join('-')].join('_')};
 function unpackM(u){const a=(u||'').split('#')[1]?.split('_');if(a?.[0]!=='m1'||a.length!==8)return null;const N=k=>parseInt(a[k],36)||0,W=a[5].split('.').map(unhex),x={};
- for(const e of a[7].split('-')){const [i,...L]=e.split('.'),n=BN[parseInt(i,36)];if(n&&L.length)x[n]=L.map(s=>{const [w,t]=s.split('~');return[W[+w]||'상대',(N(6)+(parseInt(t,36)||0))*6e4]})}
+ for(const e of a[7].split('-')){const [i,...L]=e.split('.'),n=dec(parseInt(i,36));if(n&&L.length)x[n]=L.map(s=>{if(!s)return null;const [w,t]=s.split('~');return[W[+w]||'상대',(N(6)+(parseInt(t,36)||0))*6e4]})}
  return N(1)?{t:N(1),e:N(2),p:Math.min(4,Math.max(1,+a[3]||2)),l:a[4].split('.').filter(Boolean),x}:null}
-// 교역소별로 [재료, 한 사람 몫, 쓰는 교역품들]. 비싼 교역품의 재료가 먼저이고, 여러 교역소에서 쓰는 재료는 처음 나온 곳에 합친다
-const jobs=P=>{const o={},at={};for(const p of P)for(const [,g,k,c] of ranked(p))if(!S.off.includes(g))for(const [n,a] of c){const j=at[n]??=((o[p]??=[]).push([n,0,[]]),o[p].at(-1));j[1]+=a*k;j[2].push(g)}return Object.entries(o)};
+// 교역소별 교역품을 비싼 것부터: {t: 티어, g: 교역품, k: 한 사람 한도, m: [[표시 이름, 재료, 한 사람 몫]]}
+const jobs=P=>P.map(p=>[p,ranked(p).filter(x=>!S.off.includes(x[1])).map(([t,g,k,c])=>({t,g,k,m:c.map(([n,a])=>[keyOf(p,n),n,a*k])}))]).filter(x=>x[1].length);
 const how=(n,k)=>REC[n]?`${REC[n].k}: ${list(REC[n].c.map(([a,c])=>[a,c*k]))}`:DROP[n]?`구하는 곳: ${DROP[n]}`:n.startsWith('탈틴 농장')?'탈틴 농장에서 만들기':'';
-const cnt=(v,L)=>L.filter(([n])=>(v.x[n]?.length||0)>=v.p).length;
-function drawM(){memo={};const v=made(),J=jobs(shown()),all=J.flatMap(x=>x[1]),old=Object.values(v.x).flat().filter(s=>week(s[1])<week(Date.now())).length,f=document.activeElement?.dataset?.f;let h=`<div class="mt"><span class="set">${[1,2,3,4].map(k=>`<button data-f="p${k}" aria-pressed="${v.p===k}">${k}인분</button>`).join('')}</span><button data-f="rest" aria-pressed="${S.rest}">남은 것만 보기</button><button data-f="reset"${ask==='reset'?' class="ask"':''}>${ask==='reset'?'한 번 더 누르면 모두 비워요':'모두 비우기'}</button></div>`;
+const has=(v,k)=>(v.x[k]||[]).filter(Boolean).length,full=(v,j)=>j.m.every(([k])=>has(v,k)>=v.p),cnt=(v,L)=>L.filter(j=>full(v,j)).length;
+function drawM(){memo={};const v=made(),J=jobs(shown()),all=J.flatMap(x=>x[1]),old=marks(v).filter(s=>week(s[1])<week(Date.now())).length,f=document.activeElement?.dataset?.f;let h=`<div class="mt"><span class="set">${[1,2,3,4].map(k=>`<button data-f="p${k}" aria-pressed="${v.p===k}">${k}인분</button>`).join('')}</span><button data-f="rest" aria-pressed="${S.rest}">남은 것만 보기</button><button data-f="reset"${ask==='reset'?' class="ask"':''}>${ask==='reset'?'한 번 더 누르면 모두 비워요':'모두 비우기'}</button></div>`;
  if(old)h+=`<p class="no" style="margin-bottom:12px">목요일 오전 7시 초기화 전에 표시한 게 ${old}칸 있어요. 교역을 끝냈으면 "모두 비우기"를 눌러 새로 시작하세요.</p>`;
  h+='<div class="mg">';let any=false;
- for(const [p,L] of J){const V=L.filter(([n])=>!S.rest||keep.has(n)||(v.x[n]?.length||0)<v.p);if(!V.length)continue;any=true;
-  h+=`<section class="card ${pc(p)}"><h2>${p}<span>${cnt(v,L)} / ${L.length} 다 만듦</span></h2>`;
-  for(const [n,k,g] of V){const s=v.x[n]||[];h+=`<div class="mr${s.length>=v.p?' ok':''}"><div><b>${n}</b><small>${v.p}인분 <strong>${(k*v.p).toLocaleString()}개</strong>${v.p>1?` (1인분 ${k.toLocaleString()}개)`:''} · ${g.join(', ')}</small><small>${how(n,k*v.p)}</small></div><div class="ms">`+
-    s.map(([w,t],i)=>{const id=`${n}|${i}`;return`<button class="on${ask===id?' ask':''}" data-f="${id}" data-w="${esc(w)}" aria-label="${n} ${i+1}인분, ${esc(w)} 표시함, 누르면 지우기">${ask===id?'지울까요?':esc(w)}<small>${ago(t)}</small></button>`}).join('')+
-    Array.from({length:Math.max(0,v.p-s.length)},(_,i)=>`<button data-f="${n}|${s.length+i}" aria-label="${n} ${s.length+i+1}인분 만들었어요">${s.length+i+1}인분</button>`).join('')+'</div></div>'}
+ for(const [p,L] of J){const V=L.map((j,i)=>[j,i+1,j.m.filter(([k])=>!S.rest||keep.has(k)||has(v,k)<v.p)]).filter(x=>x[2].length);if(!V.length)continue;any=true;
+  h+=`<section class="card ${pc(p)}"><h2>${p}<span>교역품 ${cnt(v,L)} / ${L.length} 준비됨</span></h2>`;
+  for(const [j,no,M] of V){const ok=full(v,j),d=j.m.filter(([k])=>has(v,k)>=v.p).length;
+   h+=`<div class="gd${ok?' ok':''}"><h3><i>${no}</i><b>${j.g}</b>${tier(j.t)}<small>주 ${j.k}개${v.p>1?` · ${v.p}인분 ${j.k*v.p}개`:''}</small><span>${ok?'준비 끝 ✓':`재료 ${d} / ${j.m.length}`}</span></h3>`;
+   for(const [key,n,k] of M){const s=v.x[key]||[];h+=`<div class="mr${has(v,key)>=v.p?' ok':''}"><div><b>${n}</b><small>${v.p}인분 <strong>${(k*v.p).toLocaleString()}개</strong>${v.p>1?` (1인분 ${k.toLocaleString()}개)`:''}</small><small>${how(n,k*v.p)}</small>${note.k===key&&Date.now()<note.t?`<em role="status">${esc(note.m)}</em>`:''}</div><div class="ms">`+
+    Array.from({length:Math.max(v.p,s.length)},(_,i)=>{const id=`${key}|${i}`;if(!s[i])return i<v.p?`<button data-f="${id}" aria-label="${n} ${i+1}인분 만들었어요">${i+1}인분</button>`:'';const [w,t]=s[i];
+     return`<button class="on${ask===id?' ask':''}" data-f="${id}" data-w="${esc(w)}" aria-label="${n} ${i+1}인분, ${esc(w)} 표시함, 누르면 지우기">${ask===id?'지울까요?':esc(w)}<small>${ago(t)}</small></button>`}).join('')+'</div></div>'}
+   h+='</div>'}
   h+='</section>'}
- $('mk').innerHTML=h+'</div>'+(any?'':`<p>${all.length?'다 만들었어요.':'만들 재료가 없어요. 물물교역 탭에서 뺀 교역품이 있는지 보세요.'}</p>`);
- if(f)[...$('mk').querySelectorAll('[data-f]')].find(e=>e.dataset.f===f)?.focus();
- $('sum').innerHTML=`${cnt(v,all)} / ${all.length} <small>다 만듦</small>`;for(const e of $('ps').children)e.setAttribute('aria-pressed',e.dataset.c===S.post)}
+ h+='</div>'+(any?'':`<p>${all.length?'다 만들었어요.':'만들 재료가 없어요. 물물교역 탭에서 뺀 교역품이 있는지 보세요.'}</p>`);
+ // 바뀐 것이 없으면 다시 그리지 않는다. 누르는 순간 버튼이 바뀌면 클릭이 사라진다
+ const same=h===html;if(!same)$('mk').innerHTML=html=h;
+ if(f&&!same)[...$('mk').querySelectorAll('[data-f]')].find(e=>e.dataset.f===f)?.focus();
+ $('sum').innerHTML=`${cnt(v,all)} / ${all.length} <small>교역품 준비됨</small>`;for(const e of $('ps').children)e.setAttribute('aria-pressed',e.dataset.c===S.post)}
 const esc=t=>t.replace(/[&<>"]/g,c=>`&#${c.charCodeAt()};`),week=t=>Math.floor((t+72e5)/6048e5);
-const left=(v,P)=>jobs(P).map(([p,L])=>{const R=L.filter(([n])=>(v.x[n]?.length||0)<v.p);return`**${p}** ${cnt(v,L)}/${L.length}`+(R.length?' · 남은 것: '+R.map(([n,k])=>`${n} ${(k*(v.p-(v.x[n]?.length||0))).toLocaleString()}`).join(', '):' · 다 만듦')}).join('\n');
-function textM(){memo={};const v=made();return`# 교역 만들기 (${v.p}인분)\n${left(v,shown())}`}
+const left=(v,P)=>jobs(P).map(([p,L])=>`**${p}** 교역품 ${cnt(v,L)}/${L.length} 준비됨`+L.filter(j=>!full(v,j)).map(j=>`\n${j.g}: ${j.m.filter(([k])=>has(v,k)<v.p).map(([k,n,a])=>`${n} ${(a*(v.p-has(v,k))).toLocaleString()}`).join(', ')}`).join('')).join('\n');
+function textM(){memo={};const v=made();return`# 교역 만들기 (${v.p}인분)\n-# 아래는 아직 만들어야 할 재료\n${left(v,shown())}`}
 function add(o){const t=Date.now();o={i:Math.random().toString(36).slice(2,7).padEnd(5,'0'),t,...o};if(o.k==='r')q=q.filter(x=>x.s&&hook);
  // 연결 전의 비우기와 인원수는 이 컴퓨터에만 반영한다. 나중에 연결할 때 상대 기록을 지우지 않게
  if(!hook&&/[rp]/.test(o.k)){mk=act(mk,o);save('alba.m',mk)}else q.push(o);save('alba.q',q);draw();base();flush()}
-async function pullM(){await find();const id=mm||mk.id;if(!id)return null;
- let m;try{m=await dc('GET','/messages/'+id)}catch(e){if(!gone(e))throw e;mm='';return null}
+let seen=0,rest=0;
+async function pullM(re){if(re||q.length||!mm||Date.now()-seen>6e4){await find();seen=Date.now();re=true}const id=mm||mk.id;if(!id)return null;
+ let m;try{m=await dc('GET','/messages/'+id)}catch(e){if(!gone(e))throw e;mm='';return re?null:pullM(true)}// 상대가 새 글을 만들었는지 이름을 다시 본다
  if(!mm){mm=id;await dc('PATCH','',{name:label()})}
  const v=unpackM(m.embeds?.[0]?.url);return v&&{...v,id}}
 async function flush(){if(fl||!hook)return;fl=true;let bad='';
- try{for(let k=0;k<12;k++){const r=await pullM();if(r){mk=r;const i=q.findLastIndex(o=>r.l.includes(o.i));if(i>=0)q=q.slice(i+1)}
+ try{for(let k=0;k<12;k++){const r=await pullM();if(r){mk=r;const i=q.findLastIndex(o=>r.l.includes(o.i));if(i>=0)q=q.slice(i+1);yieldQ()}
    save('alba.m',mk);save('alba.q',q);if(S.tab===5){draw();if(!busy)base()}if(!q.length)break;
    q.forEach(o=>o.s=1);const v=made();v.l=[...mk.l,q.at(-1).i].slice(-12);const body={embeds:[{title:`물물교역 만들기 (${v.p}인분)`,url:'https://openapi.nexon.com/'+packM(v),description:left(v,SEA).slice(0,4000),color:0x12775c}],allowed_mentions:{parse:[]}};
    if(r)await dc('PATCH','/messages/'+mm,body);else{const m=await dc('POST','?wait=true',{...body,username:'알바 보상표'});mm=m.id;mk={...mk,id:mm};await dc('PATCH','',{name:label()})}
    // 상대가 같은 순간에 고쳤는지 조금 뒤에 다시 읽어 확인한다
    await wait(1200+Math.random()*900)}}
- catch(e){bad=why(e)}
+ catch(e){bad=why(e);rest=Date.now()+2e4}
  fl=false;if(bad&&S.tab===5)say('표시를 아직 상대에게 못 보냈어요. 잠시 뒤 다시 보낼게요. '+bad)}
 const syncM=()=>flush();
 $('mk').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=b.dataset.f,sure=()=>{if(ask===f){ask='';clearTimeout(askT);return true}ask=f;clearTimeout(askT);askT=setTimeout(()=>{ask='';if(S.tab===5)draw()},4000);draw();return false};
  if(/^p\d$/.test(f)){if(+f[1]!==made().p)add({k:'p',n:+f[1]})}
  else if(f==='rest'){S.rest=!S.rest;keep.clear();draw()}
  else if(f==='reset'){if(!sure())return;keep.clear();add({k:'r'})}
- else{const n=f.slice(0,f.lastIndexOf('|')),w=b.dataset.w;keep.add(n);if(w==null){ask='';add({k:'+',n,w:me||'나'})}else if(w===(me||'나')||sure())add({k:'-',n,w})}};
+ else{const n=f.slice(0,f.lastIndexOf('|')),w=b.dataset.w,z=+f.slice(f.lastIndexOf('|')+1);keep.add(n);if(w==null){ask='';add({k:'+',n,z,w:me||'나'})}else if(w===(me||'나')||sure())add({k:'-',n,z,w})}};
 function textP(){const P=plan(),{use,T}=P,net=P.net(use),D=P.d0+use.d;let o=`# 물물교역 ${S.post==='전체'?'':S.post+' '}이익\n-# ${bl?stamp(bl.t)+' 시세 · ':''}판매 시세 ${['낮음','보통','높음'][S.lv]} · 두카트 1개 ${P.rt}골드`;
  if(!T.length)return o+'\n아직 계산할 시세가 없어요';
  o+=`\n**골드 ${plus(net)} · 두카트 ${won(D)}** (골드로 치면 ${plus(net+D*P.rt)})\n파는 골드 ${won(P.g0+use.g)} - 재료 ${won(P.mat)} - 보증서 ${won(use.cost)}\n**보증서별 남는 골드 / 두카트**`;
@@ -869,7 +888,7 @@ $('ok').onclick=async()=>{if(busy)return;const w=$('who').value.trim(),h=$('hook
  if(!w){say('이름을 먼저 적어 주세요.');$('who').focus();return}
  if(h&&!HOOK.test(h)){say('웹후크 URL이 아니에요. 디스코드에서 복사한 주소를 그대로 붙여넣어 주세요.');$('hook').focus();return}
  if(!h&&!k&&!key){say('웹후크 URL이나 API 키 중 하나는 넣어 주세요.');$('hook').focus();return}
- const o=[me,hook,mid];me=w;if(!o[0])q.forEach(x=>{if(x.w==='나')x.w=w});if(k){if(k!==key)try{localStorage.removeItem('alba.u')}catch{}key=k;save('alba.k',key)}save('alba.n',me);
+ const o=[me,hook,mid];me=w;if(!o[0])q.forEach(x=>{if(x.w==='나')x.w=w});if(!o[1])q.forEach(x=>{delete x.z});if(k){if(k!==key)try{localStorage.removeItem('alba.u')}catch{}key=k;save('alba.k',key)}save('alba.n',me);
  if(h){hook=h;mid='';busy=true;say('디스코드에 연결하는 중');
   try{const v=await pull();take(v);if(ahead(v))await push()
    save('alba.h',hook)}
@@ -879,6 +898,6 @@ $('ok').onclick=async()=>{if(busy)return;const w=$('who').value.trim(),h=$('hook
 $('rm').onclick=()=>{if(busy)return;key=me=hook=mid='';live=bl=null;T={d:'',L:[]};try{mk={t:0,e:0,p:2,l:[],x:{}};q=[];mm='';for(const k of ['k','p','b','n','h','u','t','m','q'])localStorage.removeItem('alba.'+k)}catch{}hint();draw();base();say('이 컴퓨터에 저장한 이름, 웹후크, 키, 시세, 만든 표시를 지웠어요.')};
 hint();$('kd').open=!key&&!hook;
 draw();base();sync();if(S.tab===5||q.length)syncM();
-setInterval(()=>{if(!document.hidden&&(S.tab===5||q.length))syncM()},2e4);
+setInterval(()=>{if(!document.hidden&&Date.now()>rest&&(S.tab===5||q.length))syncM()},5e3);
 setInterval(()=>{mark();usage();if(!document.hidden)sync()},6e4);document.addEventListener('visibilitychange',()=>{if(!document.hidden){sync();if(S.tab===5)syncM()}});
 }</script></body></html>
