@@ -321,7 +321,7 @@ bank:['은행',[['팔리아스의 조각',1,80,2]]]};
 const R=[[
 ['','티르코네일',['inn','farm']],['','던바튼',['heal','adv','misc','lib','cloth']],['','이멘마하',['music','flower']],['','탈틴',['alch']],['','타라',['pope']],['','이멘마하',['doll']],['','던바튼',['book','food','church','weapon']],['','카브항구',['light']]],[
 ['9시','티르코네일',['inn','farm|wood']],['10시','던바튼',['heal','adv']],['11시','이멘마하',['flower']],['13시','티르코네일',['smith']],['14시','탈틴',['alch']],['16시 전','타라',['paint','bank']],['16시','이멘마하',['doll']],['17시','던바튼',['cloth','lib','book','food','weapon']]]];
-// 의뢰에 필요한 것: g(0~2 등급)를 받아 [납품 재료, 그 밖의 의뢰]. 납품 재료가 없고 배달·심부름뿐인 알바는 적지 않는다
+// 의뢰에 필요한 것: g(0~2 등급)를 받아 [납품 재료, 그 밖의 의뢰, [입고 갈 것, 쓰는 곳]]. 납품 재료가 없고 배달·심부름뿐인 알바는 적지 않는다
 const M={
 inn:()=>[['나뭇가지','대못','나무장작'],'가죽끈·매듭끈 만들기, 배달'],
 farm:()=>[['대못','양털','나무장작']],
@@ -336,7 +336,7 @@ doll:()=>[[],'금속 변환 또는 목공으로 만들기'],
 food:()=>[['나무열매','우유'],'배달'],
 church:()=>[['감자','달걀','사과']],
 light:()=>[[],'핸디크래프트로 만들기'],
-paint:g=>[[],['꼬리 모자(빈티지 제외)','몬거 아처 캡 또는 견습 연금술사 정장','시크 수트'][g]+' 입고 가기']};
+paint:g=>[[],['꼬리 모자(빈티지 제외)','몬거 아처 캡 또는 견습 연금술사 정장','시크 수트'][g]+' 입고 가기 (타라 그림 알바에 써요)',[[['꼬리 모자'],['몬거 아처 캡','견습 연금술사 정장'],['시크 수트']][g],'타라 그림 알바에 쓰는 것']]};
 // 항상 초급 포인트인 알바, 등급을 같이 쓰는 알바
 const LOW=['lib','bank'],GK={wood:'farm'},IDS=Object.keys(J).filter(k=>!LOW.includes(k)&&!GK[k]);
 // 순서가 곧 디스코드 저장 형식이다. 새 아이템은 맨 뒤에만 붙이고, 지우거나 순서를 바꾸지 않는다.
@@ -854,8 +854,8 @@ function draw1(){for(const e of document.querySelectorAll('[data-t]'))e.hidden=!
    h+=`<div class="r${top.includes(r)?' hi':''}"><i>${i}</i><b>${r.n}</b><span>${r.x}${r.alt?`<small>${r.alt}</small>`:''}</span><span class="g">${r.g==null?'<i>경매장 불가</i>':won(r.g)}</span>${LOW.includes(r.k)?'<i style="text-align:center">초</i>':`<button data-i="${GK[r.k]||r.k}" aria-label="${r.n} 등급 바꾸기, 지금 ${GF[lv(r.k)]}">${GN[lv(r.k)]}</button>`}</div>`}
   h+='</section>'}
  $('list').innerHTML=h;
- const need=flat(rows).map(r=>({r,m:M[r.k]?.(lv(r.k))})),bag=[...new Set(need.flatMap(x=>x.m?.[0]||[]).map(x=>x.replace(/ \d+개$/,'')))];
- $('mt').innerHTML=`<h2>필요한 재료</h2><p>미리 챙길 것: <b>${bag.join(', ')}</b></p><div id="ml">`+need.filter(x=>x.m).map(({r,m})=>`<div class="r"><b>${r.n}</b><span>${[m[0].join(', ')+(m[0].length>1?' 중 하나':''),m[1]].filter(Boolean).join(' / ')}</span></div>`).join('')+
+ const need=flat(rows).map(r=>({r,m:M[r.k]?.(lv(r.k))})),bag=[...new Set(need.flatMap(x=>x.m?.[0]||[]).map(x=>x.replace(/ \d+개$/,'')))],wear=need.filter(x=>x.m?.[2]).map(({m})=>`${m[2][0].join(' 또는 ')}(${m[2][1]})`);
+ $('mt').innerHTML=`<h2>필요한 재료</h2><p>미리 챙길 것: <b>${[...bag,...wear].join(', ')}</b></p><div id="ml">`+need.filter(x=>x.m).map(({r,m})=>`<div class="r"><b>${r.n}</b><span>${[m[0].join(', ')+(m[0].length>1?' 중 하나':''),m[1]].filter(Boolean).join(' / ')}</span></div>`).join('')+
   `<div class="r"><b>재료 없음</b><span>${need.filter(x=>!x.m).map(x=>x.r.n).join(', ')}</span></div></div>`;
  $('sum').innerHTML=won(total(rows))+' <small>골드 / 한 바퀴</small>';
  [0,1].forEach(k=>{$('r'+k).innerHTML=`${RN[k]} <small>${won(total(all[k]))}</small>`;$('r'+k).setAttribute('aria-pressed',S.route===k)});
@@ -1162,7 +1162,7 @@ function seek(){const raw=$('qa').value.trim(),W=raw.split(/\s+/).map(flatN).fil
  const mk2={};for(const n in REC)for(const [a] of REC[n].c)(mk2[a]??=[]).push(n);
  for(const n of new Set([...BN,...Object.keys(REC)]))if(hit(n)&&n!==ARAT&&!LT.some(x=>x[0]===n)){const o=cost(n),d=[REC[n]&&`${REC[n].k}: ${REC[n].c.map(([a,k])=>`${a} ${k}`).join(', ')}${o.c?` (만들면 ${won(o.c)})`:''}`,use[n]&&'교역품 1개에: '+use[n].join(', '),mk2[n]&&'만들 때 씀: '+mk2[n].slice(0,6).join(', ')+(mk2[n].length>6?' 등':'')].filter(Boolean).join(' · ');T1.push(row({tab:1,view:1,post:'전체'},n,d,o.b?won(o.b):'-',o.b?'경매장':'시세 없음'))}
  for(const [n,v] of LT)if(hit(n))T1.push(row({tab:1,view:2},n,`물물교환 판매액 +${v}%`,bp(n)?won(bp(n)):'-',bp(n)?'경매장':'시세 없음'));O[1]=T1;
- const get={},put={},T0=[];for(const k in J){for(const [n] of J[k][1]||[])(get[n]??=[]).push(J[k][0]);for(const g of [0,1,2])for(const x of M[k]?.(g)?.[0]||[]){const n=x.replace(/ \d+개$/,''),L=put[n]??=[];if(!L.includes(J[k][0]))L.push(J[k][0])}
+ const get={},put={},T0=[];for(const k in J){for(const [n] of J[k][1]||[])(get[n]??=[]).push(J[k][0]);for(const g of [0,1,2])for(const x of [...(M[k]?.(g)?.[0]||[]),...(M[k]?.(g)?.[2]?.[0]||[])]){const n=x.replace(/ \d+개$/,''),L=put[n]??=[];if(!L.includes(J[k][0]))L.push(J[k][0])}
   if(hit(J[k][0])){const o=job(k);T0.push(row({tab:0},o.n,'추천 보상: '+o.x,o.g==null?'-':won(o.g),o.g==null?'경매장 불가':GF[lv(k)]))}}
  for(const n of new Set([...Object.keys(get),...Object.keys(put)]))if(hit(n)){const v=price(n)??bp(n);T0.push(row({tab:0},n,[get[n]&&'보상으로 주는 알바: '+[...new Set(get[n])].join(', '),put[n]&&'재료로 쓰는 알바: '+put[n].join(', ')].filter(Boolean).join(' · '),v?won(v):'-',v?'경매장':'시세 없음'))}O[0]=T0;
  const T2=[],op=new Map();for(const a of ARC){const i=ACO.indexOf(a.replace(/ \(.*/,''));if(hit(a)||NICK[i]?.split(' ').some(x=>W.length===1&&W[0]===x))T2.push(row({tab:2,rv:0,arc:a},a,'이 아르카나의 유효세공 표'));
