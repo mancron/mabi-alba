@@ -102,7 +102,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 button[aria-pressed=true]{background:light-dark(#fff,#04395e);color:light-dark(#0e0f37,#fff);font-weight:700}
 button:disabled{opacity:.6;cursor:default}
 #list,#ml,#bt.mats{columns:2;column-gap:28px}
-#list,#bt,#rf{padding:8px 18px}
+#list,#bt,#rf{padding:8px 18px}#list .r small{display:block;font-size:13px;color:var(--sub)}
 #bt.goods,#rf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start;padding-top:14px}
 #rf{grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
 .card{--c:light-dark(#3f5a51,#9cdcfe);background:var(--t,transparent);border:1px solid light-dark(var(--c),color-mix(in srgb,var(--c) 45%,#1f1f1f));border-radius:10px;overflow:hidden;margin:0 0 14px}
@@ -257,7 +257,7 @@ document.addEventListener('DOMContentLoaded',()=>{f();document.getElementById('t
 <p><b>API 키</b>는 시세를 새로고침할 사람만 넣으면 돼요. <a href="https://openapi.nexon.com/" target="_blank" rel="noopener">넥슨 Open API</a>에서 마비노기 애플리케이션을 등록하면 나와요. 개발 단계 키는 하루 1,000회까지 쓸 수 있고, 새로고침은 탭마다 따로예요. 알바는 한 번에 80회, 물물교역은 130회쯤 써요. 세공 시세는 고른 부위의 매물 500개마다 1회예요. 두카트 장사는 위에서 고른 묶음만 불러와서 6~43회, 전체는 110회쯤이에요. 둘이 같은 키를 쓰면 1,000회를 나눠 써요. 웹후크로 연결돼 있으면 위쪽 사용량에 둘이 쓴 횟수가 합쳐져 나오고, 상대 횟수는 1분쯤 늦게 보일 수 있어요.</p>
 <p>입력한 값은 이 브라우저에만 저장돼요. 키는 넥슨으로만, 웹후크는 디스코드로만 보내요. 다른 브라우저를 쓰거나 인터넷 사용 기록을 지우면 다시 넣어야 해요.</p></details>
 <div data-t="0"><p>필요한 재료는 의뢰에 따라 적힌 것 중 하나만 나와요. 채널마다 의뢰가 다를 수 있고, 개수는 확인된 곳만 적었어요.</p>
-<p>금액은 재료비와 경매장 수수료를 빼기 전이에요. 줄 오른쪽의 초·중·고를 누르면 그 알바만 등급이 바뀌어요. 도서관과 은행은 항상 초급 포인트예요. 노란 줄은 지금 가장 많이 버는 4곳이에요. 새 동선의 시각은 에린 시간이에요. 알바는 한 번에 하나만 받을 수 있어서, 도착해서 받고 바로 보고할 수 있는 순서로 놓았어요. 받는 시간이 일찍 끝나는 곳은 힐러집 15시, 모험가조합·꽃집·거리의 화가 16시, 의류점 19시예요. 9시의 두갈드 아일과 목축지는 같은 알바라 비싼 쪽 하나만 나와요. 시세는 새로고침 버튼을 누를 때만 갱신돼요.</p></div>
+<p>금액은 재료비와 경매장 수수료를 빼기 전이에요. 줄 오른쪽의 초·중·고를 누르면 그 알바만 등급이 바뀌어요. 도서관과 은행은 항상 초급 포인트예요. 노란 줄은 지금 가장 많이 버는 4곳이에요. 새 동선의 시각은 에린 시간이에요. 알바는 한 번에 하나만 받을 수 있어서, 도착해서 받고 바로 보고할 수 있는 순서로 놓았어요. 받는 시간이 일찍 끝나는 곳은 힐러집 15시, 모험가조합·꽃집·거리의 화가 16시, 의류점과 도서관 19시예요. 도서관은 책을 다 돌려받아야 보고할 수 있어요. 보상은 가방을 2칸만 쓰는 복원의 가루를 먼저 고르고, 골드가 더 되는 보상이 있으면 아래에 작게 적어요. 9시의 두갈드 아일과 목축지는 같은 알바라 비싼 쪽 하나만 나와요. 시세는 새로고침 버튼을 누를 때만 갱신돼요.</p></div>
 <div data-t="1"><p>교역품은 교역소마다 1개 판매가가 비싼 것부터 1번이에요. 이익 보기에서 판매가를 고치면 순서도 따라 바뀌어요. 판매가를 모르는 6티어는 맨 위에 둬요. 교역품별 금액은 주간 한도만큼 바꿀 때 드는 재료값이고, 사는 값과 만드는 값 중 싼 쪽으로 계산해요. 안 할 교역품은 빼기를 누르면 합계와 재료에서 빠져요. 노란 칸이 더 싼 쪽이에요.</p>
 <p>만드는 값은 한 번도 실패하지 않았을 때의 재료값이에요. +가 붙으면 시세를 모르는 재료 값이 빠져 있어요. 사는 값은 가장 싼 매물 기준이라 많이 사면 더 들 수 있어요.</p>
 <p>시즌 교역 등급이 실버 5 이상이어야 하고, 주간 한도는 목요일 오전 7시에 초기화돼요. 6티어는 매달 첫 목요일 오전 7시에 바뀌어서, 바뀌면 이름을 눌러 새 품목을 골라 주세요. </p>
@@ -320,7 +320,7 @@ bank:['은행',[['팔리아스의 조각',1,80,2]]]};
 // [시각, 마을, 알바]. 알바는 한 번에 하나만 받을 수 있으니, 받은 자리에서 바로 보고할 수 있는 시각 순서로 둔다. 'farm|wood'는 비싼 쪽 하나만 한다.
 const R=[[
 ['','티르코네일',['inn','farm']],['','던바튼',['heal','adv','misc','lib','cloth']],['','이멘마하',['music','flower']],['','탈틴',['alch']],['','타라',['pope']],['','이멘마하',['doll']],['','던바튼',['book','food','church','weapon']],['','카브항구',['light']]],[
-['9시','티르코네일',['inn','farm|wood']],['10시','던바튼',['heal','adv']],['11시','이멘마하',['flower']],['13시','티르코네일',['smith']],['14시','탈틴',['alch']],['16시 전','타라',['paint','bank']],['16시','이멘마하',['doll']],['17시','던바튼',['cloth','book','food','weapon']]]];
+['9시','티르코네일',['inn','farm|wood']],['10시','던바튼',['heal','adv']],['11시','이멘마하',['flower']],['13시','티르코네일',['smith']],['14시','탈틴',['alch']],['16시 전','타라',['paint','bank']],['16시','이멘마하',['doll']],['17시','던바튼',['cloth','lib','book','food','weapon']]]];
 // 의뢰에 필요한 것: g(0~2 등급)를 받아 [납품 재료, 그 밖의 의뢰]. 납품 재료가 없고 배달·심부름뿐인 알바는 적지 않는다
 const M={
 inn:()=>[['나뭇가지','대못','나무장작'],'가죽끈·매듭끈 만들기, 배달'],
@@ -699,9 +699,14 @@ function best(R,B){let dp=Array.from({length:B+1},()=>({g:0,c:[]}));
   dp=nd}
  return dp[B]}
 const lv=k=>LOW.includes(k)?0:S.g[GK[k]||k];
+// 도서관은 골드가 조금 적어도 가방을 2칸만 쓰는 복원의 가루를 먼저 고른다(사용자 요청). 남는 포인트는 비싼 순
+const PIN={lib:'복원의 가루'};
+const names=c=>c.sort((a,b)=>price(b[0])*b[1]-price(a[0])*a[1]).map(([a,c])=>`${a.replace('의 농장 씨앗',' 씨앗')} ${c}개`).join(' + ');
 function job(k){const [n,L]=J[k],B=Math.floor(PT[lv(k)]*mul()/10);
  if(!L){const c=Math.floor(B/180),r=B-c*180>=120?1:0;return{k,n,g:null,x:[c?`악보 스크롤(2000) ${c}개`:'',r?`악보 스크롤(1000) ${r}개`:''].filter(Boolean).join(' + ')}}
- const o=best(L,B);return{k,n,g:o.g,x:o.c.sort((a,b)=>price(b[0])*b[1]-price(a[0])*a[1]).map(([a,c])=>`${a.replace('의 농장 씨앗',' 씨앗')} ${c}개`).join(' + ')||'팔 만한 보상 없음'}}
+ const o=best(L,B),p=L.find(x=>x[0]===PIN[k]);
+ if(p){const c=Math.floor(B/p[2]),z=best(L.filter(x=>x!==p),B-c*p[2]),g=price(p[0])*p[1]*c+z.g;return{k,n,g,x:names([[p[0],p[1]*c],...z.c]),alt:o.g>g?`골드만 보면 ${names(o.c)}, ${won(o.g)}`:''}}
+ return{k,n,g:o.g,x:names(o.c)||'팔 만한 보상 없음'}}
 const calc=r=>R[r].map(([h,t,L])=>({h,t,L:L.filter(k=>k!=='bank'||S.bank).map(k=>k.split('|').map(job).sort((x,y)=>y.g-x.g)[0])}));
 const flat=r=>r.flatMap(s=>s.L),total=r=>flat(r).reduce((a,x)=>a+(x.g||0),0);
 const RN=['기존 동선','새 동선'];
@@ -846,7 +851,7 @@ function draw1(){for(const e of document.querySelectorAll('[data-t]'))e.hidden=!
  const top=flat(rows).sort((a,b)=>(b.g||0)-(a.g||0)).slice(0,4);let h='',i=0;
  for(const s of rows){h+=`<section><h2>${s.h?s.h+' ':''}${s.t}</h2>`;
   for(const r of s.L){i++;
-   h+=`<div class="r${top.includes(r)?' hi':''}"><i>${i}</i><b>${r.n}</b><span>${r.x}</span><span class="g">${r.g==null?'<i>경매장 불가</i>':won(r.g)}</span>${LOW.includes(r.k)?'<i style="text-align:center">초</i>':`<button data-i="${GK[r.k]||r.k}" aria-label="${r.n} 등급 바꾸기, 지금 ${GF[lv(r.k)]}">${GN[lv(r.k)]}</button>`}</div>`}
+   h+=`<div class="r${top.includes(r)?' hi':''}"><i>${i}</i><b>${r.n}</b><span>${r.x}${r.alt?`<small>${r.alt}</small>`:''}</span><span class="g">${r.g==null?'<i>경매장 불가</i>':won(r.g)}</span>${LOW.includes(r.k)?'<i style="text-align:center">초</i>':`<button data-i="${GK[r.k]||r.k}" aria-label="${r.n} 등급 바꾸기, 지금 ${GF[lv(r.k)]}">${GN[lv(r.k)]}</button>`}</div>`}
   h+='</section>'}
  $('list').innerHTML=h;
  const need=flat(rows).map(r=>({r,m:M[r.k]?.(lv(r.k))})),bag=[...new Set(need.flatMap(x=>x.m?.[0]||[]).map(x=>x.replace(/ \d+개$/,'')))];
