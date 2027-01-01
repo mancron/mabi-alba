@@ -143,6 +143,14 @@ button:disabled{opacity:.6;cursor:default}
 .gd .tr{color:inherit!important;border-color:currentColor!important;margin:0!important}#bt .tr,.gd .tr{display:inline-block;font-style:normal;font-size:12px;color:var(--c);border:1px solid var(--c);border-radius:5px;padding:0 4px;margin-right:4px}
 #bt .q button{background:var(--bg)}
 #bt .off>:not(button){opacity:.4}
+#bt .q button.m{border-color:light-dark(color-mix(in srgb,var(--c) 45%,#fff),color-mix(in srgb,var(--c) 55%,#3c3c3c));text-align:left;padding:4px 9px;margin:2px 1px}#bt .q button.m::after{content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);margin-left:7px;opacity:.6}
+#bt .q button.m:hover{background:light-dark(color-mix(in srgb,var(--c) 10%,#fff),#2a2d2e)}#bt .q button.m[aria-expanded=true]{background:light-dark(var(--c),color-mix(in srgb,var(--c) 30%,#252526));color:#fff}#bt .q button.m[aria-expanded=true] b{color:inherit}#bt .q button.m[aria-expanded=true]::after{transform:translateY(1px) rotate(225deg)}
+.gp{margin:0 10px 10px;padding:10px 12px 12px;border:1px solid light-dark(var(--c),color-mix(in srgb,var(--c) 60%,#3c3c3c));border-radius:8px;background:light-dark(color-mix(in srgb,var(--c) 5%,#fff),#1f1f1f);word-break:keep-all}
+.gp h3{margin:0;font-size:17px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px}.gp h3 small{grid-row:2}.gp h3 button{grid-row:1/3;grid-column:2;align-self:start;font-size:14px;font-weight:400;padding:3px 10px;border-color:var(--line)}
+.gp h4{margin:14px 0 3px;font-size:15px}.gp h4 span{font-weight:400;color:var(--sub);font-size:13px}.gp p{margin:8px 0 0}.gp p.lk{font-size:13px;color:var(--sub)}
+.gb{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:9px}.gb>div{border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:light-dark(#fff,#252526)}.gb>div.hi{background:var(--hi)}.gb span{font-size:13px;color:var(--sub)}.gb b{display:block;font-size:17px}
+.gp table{font-size:14px}.gp th,.gp td{padding:5px 4px 5px 8px}.gp tr>:first-child{padding-left:0;white-space:normal}.gp th[scope=row]{font-size:14px;color:var(--ink)}.gp tr:last-child>*{border-bottom:0}
+.gp ol{margin:4px 0 0;padding-left:20px}.gp li{padding:4px 0}.gp li b{font-size:14.5px}.gp li i{font-style:normal;font-size:12px;border:1px solid var(--line);border-radius:5px;padding:0 5px;color:var(--sub);white-space:nowrap}.gp li span{display:block;font-size:14px}#bt .gp li em{display:inline;background:var(--hi)}
 #bt select{font:inherit;font-size:14px;width:100%;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px}
 #ps button:not([data-c="전체"])::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);border:1px solid #fff;margin-right:6px}
 #ps button[aria-pressed=true]:not([data-c="전체"]){background:light-dark(var(--c),color-mix(in srgb,var(--c) 20%,#252526));color:light-dark(#fff,color-mix(in srgb,var(--c) 65%,#fff))}
@@ -277,14 +285,15 @@ document.addEventListener('DOMContentLoaded',()=>{f();document.getElementById('t
 <p>입력한 값은 이 브라우저에만 저장돼요. 키는 넥슨으로만, 웹후크는 디스코드로만 보내요. 다른 브라우저를 쓰거나 인터넷 사용 기록을 지우면 다시 넣어야 해요.</p></details>
 <div data-t="0"><p>필요한 재료는 의뢰에 따라 적힌 것 중 하나만 나와요. 채널마다 의뢰가 다를 수 있고, 개수는 확인된 곳만 적었어요.</p>
 <p>금액은 재료비와 경매장 수수료를 빼기 전이에요. 줄 오른쪽의 초·중·고를 누르면 그 알바만 등급이 바뀌어요. 도서관과 은행은 항상 초급 포인트예요. 노란 줄은 지금 가장 많이 버는 4곳이에요. 새 동선의 시각은 에린 시간이에요. 알바는 한 번에 하나만 받을 수 있어서, 도착해서 받고 바로 보고할 수 있는 순서로 놓았어요. 받는 시간이 일찍 끝나는 곳은 힐러집 15시, 모험가조합·꽃집·거리의 화가 16시, 의류점과 도서관 19시예요. 도서관은 책을 다 돌려받아야 보고할 수 있어요. 보상은 가방을 2칸만 쓰는 복원의 가루를 먼저 고르고, 골드가 더 되는 보상이 있으면 아래에 작게 적어요. 9시의 두갈드 아일과 목축지는 같은 알바라 비싼 쪽 하나만 나와요. 시세는 새로고침 버튼을 누를 때만 갱신돼요.</p></div>
-<div data-t="1"><p>교역품은 교역소마다 1개 판매가가 비싼 것부터 1번이에요. 이익 보기에서 판매가를 고치면 순서도 따라 바뀌어요. 판매가를 모르는 6티어는 맨 위에 둬요. 교역품별 금액은 주간 한도만큼 바꿀 때 드는 재료값이고, 사는 값과 만드는 값 중 싼 쪽으로 계산해요. 안 할 교역품은 빼기를 누르면 합계와 재료에서 빠져요. 노란 칸이 더 싼 쪽이에요.</p>
-<p>만드는 값은 한 번도 실패하지 않았을 때의 재료값이에요. +가 붙으면 시세를 모르는 재료 값이 빠져 있어요. 사는 값은 가장 싼 매물 기준이라 많이 사면 더 들 수 있어요.</p>
+<div data-t="1"><p>교역품은 교역소마다 1개 판매가가 비싼 것부터 1번이에요. 이익 보기에서 판매가를 고치면 순서도 따라 바뀌어요. 판매가를 모르는 6티어는 맨 위에 둬요. 교역품별 금액은 주간 한도만큼 바꿀 때 드는 재료값이고, 사는 값과 만드는 값 중 싼 쪽으로 계산해요. 안 할 교역품은 빼기를 누르면 합계와 재료에서 빠져요. 노란 칸이 더 싼 쪽이에요. 교역품별에서 재료를 누르면 사는 값과 만드는 값, 필요한 재료, 만드는 곳과 도구가 펼쳐져요.</p>
+<p>만드는 값은 한 번도 실패하지 않았을 때의 재료값이에요. +가 붙으면 시세를 모르는 재료 값이 빠져 있어요. 사는 값은 가장 싼 매물 기준이라 많이 사면 더 들 수 있어요. 새우 조련 미끼와 빤짝이 종이는 한 번에 10개, 와이번 볼트는 3개 나오는 걸로 계산해요.</p>
 <p>시즌 교역 등급이 실버 5 이상이어야 하고, 주간 한도는 목요일 오전 7시에 초기화돼요. 6티어는 매달 첫 목요일 오전 7시에 바뀌어서, 바뀌면 이름을 눌러 새 품목을 골라 주세요. </p>
 <p><b>이익</b>은 이렇게 계산해요. 1~5티어와 스카하는 팔면 두카트와 같은 금액의 골드를 받고, 6티어는 골드가 두카트의 절반이에요. 보증서는 한 번 팔 때 1개씩 써서 두카트와 골드를 늘려 줘요. 여러 번 나눠 팔면 비싼 짐부터 써요. 이루샤의 보증서는 두카트만 늘려 줘요. 교역 마스터리 보너스와 경매장 수수료는 넣지 않았어요.</p>
 <p>판매가는 넥슨 API에 없어서 공개된 가격 범위를 써요. 마을과 시간마다 다르니, 마차에 실은 뒤 마을별 시세를 보고 판매가 칸에 넣으면 정확해져요. 가장 좋은 마을에 팔면 '높음'에 가까워요. 6티어 판매가는 공개된 자료를 찾지 못해서 직접 넣어야 계산돼요. 갖고 있는 보증서를 쓸 거면 1개 값에 0을 넣으세요.</p>
 <p>두카트를 골드로 치는 값은 4,000두카트에 살 수 있는 아라트의 결정(2024년 2월 글 기준) 시세로 잡고, 시세가 없으면 1.5로 봐요. 원하는 값으로 바꿀 수 있어요. 마차는 알파카 마차에 상인과 확장 덮개를 더한 12칸, 무게 1,300이 기본이에요.</p>
 <p>이익 계산 참고: <a href="https://mabinogi.nexon.com/page/archive/guide_view.asp?id=4887746" target="_blank" rel="noopener">보증서 효과(공식)</a>, <a href="https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893919" target="_blank" rel="noopener">6티어 골드 50%(공식, 2026-11-12 패치)</a>, <a href="https://wiki.mabinogiworld.com/view/Letter_of_Guarantee" target="_blank" rel="noopener">보증서와 골드</a>, <a href="https://arca.live/b/mabi/122116707" target="_blank" rel="noopener">판매 후기 (2024-11-24)</a>, <a href="https://gall.dcinside.com/board/view/?id=game_mabinogi1&amp;no=7419195" target="_blank" rel="noopener">임프 특별 보증서 후기 (2024-11-01)</a></p>
-<p>교역품과 만드는 법 참고: <a href="https://mabi-life.com/barter/" target="_blank" rel="noopener">mabi-life</a>, <a href="https://namu.wiki/w/%EB%A7%88%EB%B9%84%EB%85%B8%EA%B8%B0/%EA%B5%90%EC%97%AD" target="_blank" rel="noopener">나무위키</a>, <a href="https://wiki.mabinogiworld.com/view/Bartering/Commodity_List" target="_blank" rel="noopener">Mabinogi World Wiki</a> (2026년 12월 27일 확인)</p></div>
+<p>교역품과 만드는 법 참고: <a href="https://mabi-life.com/barter/" target="_blank" rel="noopener">mabi-life</a>, <a href="https://namu.wiki/w/%EB%A7%88%EB%B9%84%EB%85%B8%EA%B8%B0/%EA%B5%90%EC%97%AD" target="_blank" rel="noopener">나무위키</a>, <a href="https://wiki.mabinogiworld.com/view/Bartering/Commodity_List" target="_blank" rel="noopener">Mabinogi World Wiki</a> (2026년 12월 27일 확인)</p>
+<p>만드는 곳, 도구, 나오는 개수 참고: <a href="https://mabinogi.shimplace.com/infocenter/recipe/list.php?skill=11" target="_blank" rel="noopener">쉼플레이스 제작법</a>, <a href="https://namu.wiki/w/%EB%B0%A9%EC%A7%81" target="_blank" rel="noopener">나무위키 스킬 문서</a>, <a href="https://wiki.mabinogiworld.com/view/Synthesis_Fixed_Recipes_List" target="_blank" rel="noopener">합성 목록</a>, <a href="https://wiki.mabinogiworld.com/view/Handicraft_List" target="_blank" rel="noopener">핸디크래프트 목록</a>, <a href="https://gamejay.net/1085" target="_blank" rel="noopener">조련 미끼</a>, <a href="https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893212" target="_blank" rel="noopener">탈틴 농장 솥(공식)</a> (2027년 1월 1일 확인)</p></div>
 <div data-t="5"><p>만들었으면 빈 칸을 누르세요. 2인분을 누르면 비어 있는 1인분 칸까지 한 번에 표시돼요. 누른 사람 이름과 시각이 적히고, 웹후크로 연결된 상대가 이 탭을 열어 두면 5초쯤 뒤에 보여요. 둘이 같은 칸을 거의 동시에 누르면 한 사람 것만 남고, 다른 사람 화면에는 빨간 글씨로 알려 줘요. 잘못 눌렀으면 이름이 적힌 칸을 다시 누르면 지워져요. 상대가 표시한 칸은 두 번 눌러야 지워져요.</p>
 <p>재료는 그걸로 바꾸는 교역품끼리 묶었고, 교역품은 비싼 것부터 나와요. 개수는 주간 한도만큼 바꿀 때 한 사람에게 필요한 양에 인원수를 곱한 거예요. 두 교역소에서 같이 쓰는 재료는 교역품마다 따로 표시해요. 물물교역 탭에서 뺀 교역품은 여기서도 빠지고, 6티어도 거기서 고른 품목을 따라요. 이 두 가지는 컴퓨터마다 따로 저장돼요.</p>
 <p>교역을 끝내고 다시 만들기 시작할 때 "모두 비우기"를 누르세요. 저절로 지워지지는 않아요. 현황은 디스코드에도 글 하나로 남고, 표시가 바뀌면 그 글만 고쳐져요.</p></div>
@@ -433,7 +442,31 @@ const DROP={'장식용 해산물':'씨 트롤','단단한 목재':'와일드 트
 const POSTS=Object.keys(G),SEA=POSTS.slice(0,4),BP=['전체',...POSTS],DEF6={'페라':'붉은 물고기 조각상','칼리다':'호박 보석 조각','카루숲':'흔들 의자','오아시스':'붉은 모래 시계'};
 const parse=t=>t.split(', ').map(x=>[x.replace(/ \d+$/,''),+x.match(/\d+$/)[0]]);
 for(const L of Object.values(G))for(const x of L)x[3]=parse(x[3]);
-const REC={};for(const [k,o] of Object.entries(W))for(const n in o)REC[n]={k,c:parse(o[n])};
+// 한 번 만들면 여러 개 나오는 것 (나머지는 1개)
+const MANY={'새우 조련 미끼':10,'빤짝이 종이':10,'발리스타용 독 묻은 와이번 볼트':3};
+const REC={};for(const [k,o] of Object.entries(W))for(const n in o)REC[n]={k,c:parse(o[n]),y:MANY[n]||1};
+// n을 q개 만들 때 바로 들어가는 재료
+const takes=(n,q)=>REC[n].c.map(([a,k])=>[a,k*Math.ceil(q/REC[n].y)]),much=n=>REC[n]?.y>1?`한 번에 ${REC[n].y}개 나와요`:'';
+// 만드는 곳과 도구
+const SK={'요리':'반죽용 밀대와 간이 테이블을 장착하고 반죽으로 만들어요. 요리 D랭크부터 돼요.',
+'제분':'티르 코네일 여관 맞은편 풍차에서 만들어요. 알리사에게 1분 100골드나 5분 450골드를 내면 풍차가 돌아요.',
+'물레':'마을 잡화점 근처에 있는 물레에서 만들어요.','베틀':'마을 잡화점 근처에 있는 베틀에서 만들어요.',
+'매직 크래프트':'필리아 동쪽 실리엔 생태 보호 지구에 있는 마법의 가마솥에서 만들어요.',
+'필기구 크래프트':'두 손을 비우면 어디서나 만들 수 있어요.',
+'힐웬 공학':'발레스 북서쪽 힐웬 광산에 있는 공학 선반에서 만들어요.',
+'목공':'목공용 대패를 들고 목공 작업대에서 만들어요. 작업대는 두갈드 아일 벌목 캠프와 이멘 마하 인형공방에 있어요.',
+'제련':'오른손을 비우고 용광로에서 만들어요. 반호르 용광로는 숀에게 1분 100골드나 5분 450골드를 내면 켜져요.',
+'포션 조제':'포션 제조 키트를 장착하고 만들어요. 키트는 힐러의 집에서 팔아요.',
+'핸디크래프트':'핸디크래프트 키트를 장착하면 어디서나 만들 수 있어요. 키트는 잡화점에서 팔아요.',
+'핀즈 크래프트':'핀 벨을 장착하고 핀즈 크래프트 가마솥에서 만들어요. 가마솥이 어느 마을에 있는지는 확인하지 못했어요.',
+'합성':'건식 화덕에서 만들어요. 화덕은 탈틴과 이멘 마하에 있어요.'};
+const TIP={'새우 조련 미끼':'비율은 새우 30%, 설탕 38%, 마늘 32%가 가장 좋다고 해요.','최고급 가죽끈':'칼날이 있는 도구를 들고 있어야 해요.','고급 가죽끈':'칼날이 있는 도구를 들고 있어야 해요.',
+'고급 옷감':'옷감 방직 장갑을 끼면 성공률이 올라요.','최고급 옷감':'옷감 방직 장갑을 끼면 성공률이 올라요.','고급 실크':'실크 방직 장갑을 껴야 해요.','최고급 실크':'실크 방직 장갑을 껴야 해요.',
+'뮤턴트':'벼락맞은 떡갈나무 지팡이를 들고 있어야 해요.','스핀 기어':'스패너를 들고 있어야 해요.'};
+const spot=n=>REC[n].k==='방직'?(/옷감|실크/.test(n)?'베틀':'물레'):REC[n].k;
+// 탈틴 농장 물건을 만드는 솥
+const POT={'풍요로운':'블랙베리 주스, 달콤 케이크, 붉은 배 잼, 별무늬 샐러드, 재스민 향수','부드러운':'자색 원단, 꽃무늬 원피스, 방수 원단, 강화 섬유, 이브닝 드레스','반짝이는':'레드문 귀걸이, 퓨어 블러썸 머리핀, 미드나잇 펄 페인트, 장식용 크리스탈 검','섬세한':'강력 접착제, 천연 고무, 누름꽃 공예 함, 황혼의 류트, 새벽의 활'};
+const potOf=n=>Object.keys(POT).find(k=>POT[k].split(', ').includes(n.replace('탈틴 농장 ','')));
 // 보증서: [이름, 물물교환 판매액 증가 %]
 const LT=[['임프의 특별한 보증서',150],['임프의 고급 보증서',75],['이루샤의 특별한 보증서',75],['고블린의 고급 보증서',60],['오거의 고급 보증서',45],['임프의 보증서',25],['고블린의 보증서',20],['오거의 보증서',15]];
 const ARAT='아라트의 결정';
@@ -777,7 +810,7 @@ const goods=p=>G[p].filter(x=>x[0]!==6||x===pick6(p));
 const bp=n=>{for(const v of [bl,live])if(v&&n in v.p)return v.p[n];return SNAP[n]};
 let memo={};
 // b: 사는 값, m: 만들 때 재료값(시세를 아는 재료만), lack: 시세를 모르는 재료, v: 싼 쪽(모르면 0)
-const cost=n=>memo[n]??=(()=>{const b=bp(n),lack=[];let m=0;for(const [a,q] of REC[n]?.c||[]){const v=cost(a).v;v?m+=v*q:lack.push(a)}
+const cost=n=>memo[n]??=(()=>{const b=bp(n),lack=[];let m=0;for(const [a,q] of REC[n]?.c||[]){const v=cost(a).v;v?m+=v*q/REC[n].y:lack.push(a)}
  const c=lack.length?0:m;return{b,m,lack,c,v:b&&c?Math.min(b,c):b||c}})();
 // 물물교역 새로고침에서 부를 이름: 이번 달 교역품의 재료와 그 재료를 만드는 재료
 const need=()=>{const a=new Set([ARAT]),add=n=>{if(!a.has(n)){a.add(n);REC[n]?.c.forEach(x=>add(x[0]))}};for(const p of POSTS)for(const x of goods(p))x[3].forEach(m=>add(m[0]));return BN.filter(n=>a.has(n))};
@@ -790,6 +823,25 @@ const unit=c=>c.reduce((a,[n,q])=>({v:a.v+cost(n).v*q,ok:a.ok&&!!cost(n).v}),{v:
 const gold=(o,q=1)=>o.v?won(o.v*q)+(o.ok?'':'+'):'-';
 const pills=c=>c.map(([n,q])=>`<span class="m">${n} <b>${q.toLocaleString()}</b></span>`).join(' ');
 const pc=p=>'p'+POSTS.indexOf(p);
+// 교역품별 보기에서 펼쳐 둔 재료: [교역품, 재료]
+let pk=null;
+const picks=(g,c)=>c.map(([n,q])=>{const on=pk?.[0]===g&&pk[1]===n;return`<button class="m" data-g="${g}" data-m="${n}" aria-expanded="${on}"${on?' aria-controls="gp"':''}>${n} <b>${q.toLocaleString()}</b></button>`}).join(' ');
+// n을 q개 만들 때 거치는 순서: [만들 것, 개수]. 먼저 만들어야 하는 것이 앞에 온다
+const steps=(n,q)=>{const A={},O=[];(function go(n,q){if(!REC[n])return;A[n]=(A[n]||0)+q;takes(n,q).forEach(x=>go(...x));if(!O.includes(n))O.push(n)})(n,q);return O.map(x=>[x,A[x]])};
+function panel(g,lim,n,k){const Q=k*lim,o=cost(n),r=REC[n],L=x=>x.toLocaleString(),no=b=>b===0?'매물 없음':'시세 없음',d=o.b&&o.c?(o.b-o.c)*Q:0;
+ const box=(t,v,hi,x='')=>`<div class="${hi?'hi':''}"><span>${t}</span><b>${v?`한 주 ${won(v*Q)}${x}`:no(t==='사기'?o.b:undefined)}</b><small>${v?`1개 ${won(v)}${x}`:'&nbsp;'}</small></div>`;
+ let h=`<div class="gp" id="gp" role="region" aria-label="${n} 준비하는 법"><h3>${n}<small>${g} 1개에 ${L(k)}개, 한 주 ${lim}개 바꾸면 ${L(Q)}개</small><button data-x="1" aria-label="${n} 닫기">닫기</button></h3>
+<div class="gb">${box('사기',o.b,d<0)}${r?box('만들기',o.m,d>0||o.b===0&&o.c,o.lack.length?'+':''):''}</div>`;
+ if(d)h+=`<p><b>${d>0?'만드는 게':'사는 게'} 한 주에 ${won(Math.abs(d))} 골드 싸요.</b></p>`;
+ if(r){const big=r.y>1,T=Math.ceil(Q/r.y);h+=`<h4>필요한 재료 <span>${L(Q)}개 만들 때${big?` (한 번에 ${r.y}개씩 ${L(T)}번)`:''}</span></h4><table><tr><th scope="col">재료</th><th scope="col">개수</th><th scope="col">1개 값</th><th scope="col">모두</th></tr>${r.c.map(([a,c])=>{const z=cost(a),q=c*T;return`<tr><th scope="row">${a}<small>${big?'한 번':'1개'} 만들 때 ${L(c)}개${REC[a]&&z.b&&z.c?` · 사면 ${won(z.b)}, 만들면 ${won(z.c)}`:''}</small></th><td>${L(q)}</td><td>${z.v?won(z.v):no(z.b)}</td><td>${z.v?won(z.v*q):'-'}</td></tr>`}).join('')}</table>`;
+  if(o.m&&o.lack.length)h+=`<p class="lk">+는 값을 모르는 재료가 빠졌다는 뜻이에요: ${o.lack.join(', ')}</p>`;
+  // 사는 게 더 싼 중간 재료. 그 재료에 들어가는 것까지는 따로 적지 않는다
+  const seen=new Set(),cut=new Set();(function go(n){for(const [a] of REC[n].c)if(REC[a]){const z=cost(a);z.b&&z.c&&z.b<=z.c?cut.add(a):go(a)}})(n);
+  h+=`<h4>만드는 법</h4><ol>${steps(n,Q).map(([a,q])=>{const w=spot(a),sb=steps(a,1).slice(0,-1).map(x=>x[0]),tip=[seen.has(w)?'':SK[w],TIP[a]].filter(Boolean).join(' ');seen.add(w);return`<li><b>${list(takes(a,q))}개로 ${a} ${L(q)}개 만들기</b> <i>${REC[a].k}</i>${tip?`<span>${tip}</span>`:''}${cut.has(a)?`<span><em>이건 사는 게 더 싸요.</em> 사면 건너뛰세요.${sb.length?` ${sb.join(', ')}도 안 만들어도 돼요.`:''}</span>`:''}</li>`}).join('')}</ol><p class="lk">실패하면 재료가 더 들어요. 넉넉히 준비하세요.</p>`}
+ else if(DROP[n])h+=`<h4>구하는 법</h4><p>만드는 물건이 아니에요. ${DROP[n]==='낚시'?'낚시로 얻어요.':`구하는 곳: ${DROP[n]}`}</p>`;
+ else{const t=potOf(n);h+=`<h4>만드는 법</h4><p>탈틴 농장의 ${t?`<b>${t} 마법의 솥</b>`:'마법의 솥'}에 농작물을 넣어 만들어요. 농작물 품질은 상관없어요. 어떤 농작물이 몇 개 드는지는 확인하지 못했어요.</p>`}
+ if([n,...(r?r.c.map(x=>x[0]):[])].some(x=>bp(x)===undefined))h+='<p class="lk">시세 없음은 위의 시세 새로고침을 누르면 채워져요.</p>';
+ return h+'</div>'}
 const total1=p=>goods(p).filter(x=>!S.off.includes(x[1])).reduce((a,x)=>{const u=unit(x[3]);return{v:a.v+u.v*x[2],ok:a.ok&&u.ok}},{v:0,ok:true});
 const plus=n=>(n<0?'-':'+')+won(Math.abs(n));
 const sell=(t,n)=>S.sp[n]??(SELL[n]?Math.round(SELL[n][0]+(SELL[n][1]-SELL[n][0])*S.lv/2):0);
@@ -840,19 +892,20 @@ function drawP(){const P=plan(),{rt,T,use}=P,net=P.net(use),D=P.d0+use.d,L=v=>v.
   h+='</section>'}
  $('sum').innerHTML=T.length?`${plus(net)} <small>골드 / 한 주 남는 돈 · 두카트 ${won(D)}</small>`:'- <small>골드 / 한 주 남는 돈</small>';
  return h}
-function drawB(){memo={};let h='';const act=document.activeElement,av=act?.value,aid=act?.id?'#'+CSS.escape(act.id):act?.dataset?.n?`#bt [data-n="${act.dataset.n}"]`:'';const late=shown().filter(p=>G[p].some(x=>x[0]===6)&&old6(p));
+function drawB(){memo={};let h='';const act=document.activeElement,av=act?.value,aid=act?.id?'#'+CSS.escape(act.id):act?.dataset?.m?`#bt [data-g="${act.dataset.g}"][data-m="${act.dataset.m}"]`:act?.dataset?.n?`#bt [data-n="${act.dataset.n}"]`:'';const late=shown().filter(p=>G[p].some(x=>x[0]===6)&&old6(p));
  if(late.length)h+=`<p class="no">6티어 교역품이 바뀌었어요. 게임에서 보고 새 품목을 골라 주세요: ${late.join(', ')}</p>`;
  if(!S.view)for(const p of shown()){h+=`<section class="card ${pc(p)}"><h2>${p}<span>한 주 재료값 ${gold(total1(p))}</span></h2>`;
   let i=0;for(const x of ranked(p)){i++;const [t,n,q,c]=x,u=unit(c),off=S.off.includes(n),v=sell(t,n);
-   h+=`<div class="r q${off?' off':''}"><i>${i}</i><b>${t===6?`<select data-p="${p}" aria-label="${p} 6티어 교역품">${G[p].filter(y=>y[0]===6).map(y=>`<option${y===x?' selected':''}>${y[1]}</option>`).join('')}</select>`:n}<small>${tier(t)}주 ${q}개</small><small>${v?`판매 ${v>=1e4?'약 '+won(v):v.toLocaleString()} 두카트`:'판매가 모름'}</small></b><span>${pills(c)}</span><span class="g">${gold(u,q)}<small>${u.v?`개당 ${gold(u)}`:'시세 없음'}</small></span><button data-n="${n}" aria-label="${n} ${off?'넣기':'빼기'}">${off?'넣기':'빼기'}</button></div>`}
+   h+=`<div class="r q${off?' off':''}"><i>${i}</i><b>${t===6?`<select data-p="${p}" aria-label="${p} 6티어 교역품">${G[p].filter(y=>y[0]===6).map(y=>`<option${y===x?' selected':''}>${y[1]}</option>`).join('')}</select>`:n}<small>${tier(t)}주 ${q}개</small><small>${v?`판매 ${v>=1e4?'약 '+won(v):v.toLocaleString()} 두카트`:'판매가 모름'}</small></b><span>${picks(n,c)}</span><span class="g">${gold(u,q)}<small>${u.v?`개당 ${gold(u)}`:'시세 없음'}</small></span><button data-n="${n}" aria-label="${n} ${off?'넣기':'빼기'}">${off?'넣기':'빼기'}</button></div>`;
+   const m=pk?.[0]===n&&c.find(x=>x[0]===pk[1]);if(m)h+=panel(n,q,...m)}
   h+='</section>'}
  else if(S.view===2)h+=drawP();
  else{const from={};for(const p of shown())for(const x of goods(p))if(!S.off.includes(x[1]))for(const [n] of x[3])(from[n]??=new Set()).add(p);
   for(const [k,L] of Object.entries(groups())){h+=`<section class="card"><h2>${k}</h2>`;
    for(const [n,q] of L){const o=cost(n),r=REC[n],buy=o.b?won(o.b):o.b===0?'매물 없음':'-',mk=!r?'':o.m?won(o.m)+(o.lack.length?'+':''):'-',cheap=o.b&&o.c?(o.c<o.b?2:1):0;
-    h+=`<div class="r w"><b>${n}<small>${q.toLocaleString()}개${o.v?' · '+won(o.v*q):''}</small>${[...from[n]].map(p=>`<u class="${pc(p)}">${p}</u>`).join('')}</b><span>${r?pills(r.c):DROP[n]||'탈틴 농장에서 만들기'}${o.m&&o.lack.length?`<small>시세 없는 재료: ${o.lack.join(', ')}</small>`:''}</span><span class="g"><em${cheap===1?' class="hi"':''}>사기 ${buy}</em>${r?`<em${cheap===2?' class="hi"':''}>만들기 ${mk}</em>`:''}</span></div>`}
+    h+=`<div class="r w"><b>${n}<small>${q.toLocaleString()}개${o.v?' · '+won(o.v*q):''}</small>${[...from[n]].map(p=>`<u class="${pc(p)}">${p}</u>`).join('')}</b><span>${r?pills(r.c):DROP[n]||'탈틴 농장에서 만들기'}${much(n)?`<small>${much(n)}</small>`:''}${o.m&&o.lack.length?`<small>시세 없는 재료: ${o.lack.join(', ')}</small>`:''}</span><span class="g"><em${cheap===1?' class="hi"':''}>사기 ${buy}</em>${r?`<em${cheap===2?' class="hi"':''}>만들기 ${mk}</em>`:''}</span></div>`}
    h+='</section>'}
-  const raw={},add=(n,q)=>{const r=REC[n];if(r)r.c.forEach(([a,k])=>add(a,k*q));else if(!DROP[n]&&!n.startsWith('탈틴 농장'))raw[n]=(raw[n]||0)+q};
+  const raw={},add=(n,q)=>{const r=REC[n];if(r)takes(n,q).forEach(([a,k])=>add(a,k));else if(!DROP[n]&&!n.startsWith('탈틴 농장'))raw[n]=(raw[n]||0)+q};
   for(const [n,q] of Object.entries(sumMats()))add(n,q);
   const L=Object.entries(raw).sort((a,b)=>a[0].localeCompare(b[0],'ko'));
   if(L.length)h+=`<section class="card raw"><h2>전부 직접 만들 때 필요한 기본 재료</h2><p>${pills(L)}</p></section>`}
@@ -1068,7 +1121,7 @@ function unpackM(u){const a=(u||'').split('#')[1]?.split('_');if(a?.[0]!=='m1'||
  return N(1)?{t:N(1),e:N(2),p:Math.min(4,Math.max(1,+a[3]||2)),l:a[4].split('.').filter(Boolean),x}:null}
 // 교역소별 교역품을 비싼 것부터: {t: 티어, g: 교역품, k: 한 사람 한도, m: [[표시 이름, 재료, 한 사람 몫]]}
 const jobs=P=>P.map(p=>[p,ranked(p).filter(x=>!S.off.includes(x[1])).map(([t,g,k,c])=>({t,g,k,m:c.map(([n,a])=>[keyOf(p,n),n,a*k])}))]).filter(x=>x[1].length);
-const how=(n,k)=>REC[n]?`${REC[n].k}: ${list(REC[n].c.map(([a,c])=>[a,c*k]))}`:DROP[n]?`구하는 곳: ${DROP[n]}`:n.startsWith('탈틴 농장')?'탈틴 농장에서 만들기':'';
+const how=(n,k)=>REC[n]?`${REC[n].k}: ${list(takes(n,k))}`:DROP[n]?`구하는 곳: ${DROP[n]}`:n.startsWith('탈틴 농장')?'탈틴 농장에서 만들기':'';
 const has=(v,k)=>(v.x[k]||[]).filter(Boolean).length,full=(v,j)=>j.m.every(([k])=>has(v,k)>=v.p),cnt=(v,L)=>L.filter(j=>full(v,j)).length;
 function drawM(){memo={};const v=made(),J=jobs(shown()),all=J.flatMap(x=>x[1]),old=marks(v).filter(s=>week(s[1])<week(Date.now())).length,f=document.activeElement?.dataset?.f;let h=`<div class="mt"><span class="set">${[1,2,3,4].map(k=>`<button data-f="p${k}" aria-pressed="${v.p===k}">${k}인분</button>`).join('')}</span><button data-f="rest" aria-pressed="${S.rest}">남은 것만 보기</button><button data-f="reset"${ask==='reset'?' class="ask"':''}>${ask==='reset'?'한 번 더 누르면 모두 비워요':'모두 비우기'}</button></div>`;
  if(old)h+=`<p class="no" style="margin-bottom:12px">목요일 오전 7시 초기화 전에 표시한 게 ${old}칸 있어요. 교역을 끝냈으면 "모두 비우기"를 눌러 새로 시작하세요.</p>`;
@@ -1232,7 +1285,7 @@ function seek(){const raw=$('qa').value.trim(),W=raw.split(/\s+/).map(flatN).fil
  const use={},T1=[];for(const p of POSTS)for(const [t,n,c,m] of G[p]){for(const [a,k] of m)(use[a]??=[]).push(`${n} ${k}개`);
   if(hit(n))T1.push(row({tab:1,view:0,post:p,off:S.off.filter(x=>x!==n)},n,`${p} ${t<7&&t>0?t+'티어 ':''}교역품 · 1개에 ${m.map(([a,k])=>`${a} ${k}`).join(', ')} · 한 주 ${c}개${t===6&&n!==pick6(p)[1]?' · 지금 고른 6티어가 아니에요':''}`,sell(t,n)?won(sell(t,n)):'-','1개 판매가'))}
  const mk2={};for(const n in REC)for(const [a] of REC[n].c)(mk2[a]??=[]).push(n);
- for(const n of new Set([...BN,...Object.keys(REC)]))if(hit(n)&&n!==ARAT&&!LT.some(x=>x[0]===n)){const o=cost(n),d=[REC[n]&&`${REC[n].k}: ${REC[n].c.map(([a,k])=>`${a} ${k}`).join(', ')}${o.c?` (만들면 ${won(o.c)})`:''}`,use[n]&&'교역품 1개에: '+use[n].join(', '),mk2[n]&&'만들 때 씀: '+mk2[n].slice(0,6).join(', ')+(mk2[n].length>6?' 등':'')].filter(Boolean).join(' · ');T1.push(row({tab:1,view:1,post:'전체'},n,d,o.b?won(o.b):'-',o.b?'경매장':'시세 없음'))}
+ for(const n of new Set([...BN,...Object.keys(REC)]))if(hit(n)&&n!==ARAT&&!LT.some(x=>x[0]===n)){const o=cost(n),d=[REC[n]&&`${REC[n].k}: ${REC[n].c.map(([a,k])=>`${a} ${k}`).join(', ')}${much(n)?`, ${much(n)}`:''}${o.c?` (만들면 ${REC[n].y>1?'1개 ':''}${won(o.c)})`:''}`,use[n]&&'교역품 1개에: '+use[n].join(', '),mk2[n]&&'만들 때 씀: '+mk2[n].slice(0,6).join(', ')+(mk2[n].length>6?' 등':'')].filter(Boolean).join(' · ');T1.push(row({tab:1,view:1,post:'전체'},n,d,o.b?won(o.b):'-',o.b?'경매장':'시세 없음'))}
  for(const [n,v] of LT)if(hit(n))T1.push(row({tab:1,view:2},n,`물물교환 판매액 +${v}%`,bp(n)?won(bp(n)):'-',bp(n)?'경매장':'시세 없음'));O[1]=T1;
  const get={},put={},T0=[];for(const k in J){for(const [n] of J[k][1]||[])(get[n]??=[]).push(J[k][0]);for(const g of [0,1,2])for(const x of [...(M[k]?.(g)?.[0]||[]),...(M[k]?.(g)?.[2]?.[0]||[])]){const n=x.replace(/ \d+개$/,''),L=put[n]??=[];if(!L.includes(J[k][0]))L.push(J[k][0])}
   if(hit(J[k][0])){const o=job(k);T0.push(row({tab:0},o.n,'추천 보상: '+o.x,o.g==null?'-':won(o.g),o.g==null?'경매장 불가':GF[lv(k)]))}}
@@ -1298,7 +1351,9 @@ $('fq').oninput=drawF;
 $('og').onclick=e=>{const o=e.target.closest('[data-o]')?.dataset.o;if(o){S.oa=o;draw();scrollTo(0,0)}};
 $('ps').innerHTML=BP.map(p=>`<button data-c="${p}"${p==='전체'?'':` class="${pc(p)}"`}>${p}</button>`).join('');
 $('ps').onclick=e=>{const p=e.target.closest('button')?.dataset.c;if(p){S.post=p;draw()}};
-$('bt').onclick=e=>{const o=e.target.dataset||{},tr=e.target.tagName==='INPUT'?null:e.target.closest('[data-lt]');
+$('bt').onclick=e=>{const mb=e.target.closest('[data-m]'),cl=e.target.closest('[data-x]');
+ if(mb||cl){const [g,m]=mb?[mb.dataset.g,mb.dataset.m]:pk,same=pk?.[0]===g&&pk[1]===m;pk=cl||same?null:[g,m];draw();$('bt').querySelector(`[data-g="${g}"][data-m="${m}"]`)?.focus({preventScroll:true});if(pk)$('gp')?.scrollIntoView({block:'nearest'});return}
+ const o=e.target.dataset||{},tr=e.target.tagName==='INPUT'?null:e.target.closest('[data-lt]');
  if(o.lv||o.ln||tr){if(o.lv)S.lv=+o.lv;else if(o.ln)S.ln=+o.ln;else S.lt=tr.classList.contains('hi')||tr.closest('.hi')?'':tr.dataset.lt;draw();$('bt').querySelector(o.lv?`[data-lv="${o.lv}"]`:o.ln?`[data-ln="${o.ln}"]`:`button[data-lt="${tr.dataset.lt}"]`)?.focus();return}
  const n=o.n;if(n){S.off=S.off.includes(n)?S.off.filter(x=>x!==n):[...S.off,n];draw();document.querySelector(`[data-n="${n}"]`).focus()}};
 $('bt').onchange=e=>{const i=e.target.id,p=e.target.dataset?.p;
