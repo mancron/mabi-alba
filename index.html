@@ -197,7 +197,7 @@ th,td{padding:5px 10px;text-align:right;white-space:nowrap;border-bottom:1px sol
 th:first-child,td:first-child{text-align:left}tr[data-lt]{cursor:pointer}tr.hi{background:var(--hi)}tr.on td:first-child{box-shadow:inset 4px 0 var(--on)}
 .tw em{font-style:normal;font-size:12px;font-weight:700}
 #bt .ld{grid-template-columns:78px minmax(0,1fr) auto}#bt .ld .g{white-space:normal;max-width:170px}
-#bt .y{grid-template-columns:24px 132px minmax(0,1fr) auto 44px}#bt .y>label{grid-column:2/-1;font-size:13px;color:var(--sub)}#bt .y .g{min-width:82px}#bt .z0>*:not(label,button){opacity:.6}
+#bt .y{grid-template-columns:24px 132px minmax(0,1fr) auto 44px}#bt .y>label{grid-column:2/-1;font-size:13px;color:var(--sub)}#bt .y>label small{display:inline;margin-left:10px}#bt .y .g{min-width:82px}#bt .z0>*:not(label,button){opacity:.6}
 .cv{display:grid;grid-template-columns:5fr 7fr;gap:4px 10px;align-items:start}.cv>span{font-size:13px;color:var(--sub)}.cv b{display:block;font-size:16px;color:var(--ink)}
 .vs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 12px}.vs>div{border:1px solid var(--line);border-radius:10px;padding:9px 13px}.vs>.hi{background:var(--hi)}.vs span{display:block;font-size:14px}.vs b{font-size:22px}#bt .dr b{font-size:16px}
 #bt .no,.raw{column-span:all}
@@ -302,7 +302,7 @@ document.addEventListener('DOMContentLoaded',()=>{f();document.getElementById('t
 <p>시즌 교역 등급이 실버 5 이상이어야 하고, 주간 한도는 목요일 오전 7시에 초기화돼요. 6티어는 매달 첫 목요일 오전 7시에 바뀌어서, 바뀌면 이름을 눌러 새 품목을 골라 주세요. </p>
 <p><b>담기</b>는 한 교역소에서 산 것을 그대로 다른 교역소에 판다고 보고, 교역소마다 따로 계산해요. 가진 운송 수단과 재능에 맞춰 한 번에 실을 수 있는 칸과 무게 안에서, 판 값에서 재료값을 뺀 돈이 가장 많이 남는 개수를 골라요. 두카트도 골드로 쳐서 더해요(1개를 몇 골드로 칠지와 판매가는 이익 보기에서 바꿔요). 운송 수단, 몇 번 갈지, 담을 개수를 직접 바꿀 수 있고, 바꾼 개수는 교역 만들기에 그대로 이어져요. 운송 수단과 확장 덮개 값은 공식 가이드, 그랜드마스터 상인과 파트너 값은 유저 글 기준이에요. 덜 찬 칸도 한 칸으로 쳐요. 6티어는 1개 무게 35, 한 칸에 2개(카루숲은 3개)로 계산하는데, 여섯 품목만 확인해서 나머지도 같다고 봤어요. 이익 보기도 여기서 정한 개수와 운송 수단으로 계산해요.</p>
 <p><b>이익</b>은 담기에서 정한 개수로, 재료를 경매장에 팔 때와 교역할 때를 견줘요. 재료를 직접 모았거나 만들었어도 팔면 받을 수 있는 돈이라 그만큼을 비교해요. 재료값은 가장 싼 매물 값에서 경매장 수수료를 뺀 것이고(수수료는 두카트 장사에서 바꿔요), 매물이 없는 재료는 만드는 값으로 쳐요. 교역 쪽은 받는 골드에 두카트를 골드로 친 값을 더해요. 1~5티어와 스카하는 팔면 두카트와 같은 금액의 골드를 받고, 6티어는 골드가 두카트의 절반이에요. 보증서는 한 번 팔 때 1개씩 써서 두카트와 골드를 늘려 줘요. 여러 번 나눠 팔면 비싼 짐부터 써요. 이루샤의 보증서는 두카트만 늘려 줘요. 교역 마스터리 보너스와 오가는 시간은 넣지 않았어요.</p>
-<p>판매가는 넥슨 API에 없어서 공개된 가격 범위를 써요. 마을과 시간마다 다르니, 마차에 실은 뒤 마을별 시세를 보고 판매가 칸에 넣으면 정확해져요. 가장 좋은 마을에 팔면 '높음'에 가까워요. 6티어는 2026년 11월 12일에 두카트가 오른 뒤의 값이 공개되지 않아서 추정한 값이에요. 오르기 전 값(<a href="https://mabi.labanyu.com/trade/simulation" target="_blank" rel="noopener">라바뉴 교역 수익 계산기</a>, 호박 보석 조각 약 7만~12만, 붉은 모래 시계 약 7만~10만)을 두 배로 쳤고, 자료가 없는 나머지는 그 가운데쯤으로 뒀어요. 많이 틀릴 수 있으니 게임에서 본 값을 넣어 주세요. 갖고 있는 보증서를 쓸 거면 1개 값에 0을 넣으세요.</p>
+<p>판매가는 넥슨 API에 없어서 공개된 가격 범위를 써요. 마을과 시간마다 다르니, 마차에 실은 뒤 마을별 시세를 보고 판매가 칸에 넣으면 정확해져요. 적은 판매가는 디스코드로 같이 써서 상대 화면에도 1분 안에 보이고, 같은 교역품을 둘 다 적으면 나중에 적은 값이 남아요. 칸을 비우면 둘 다 원래 값으로 돌아가요. 가장 좋은 마을에 팔면 '높음'에 가까워요. 6티어는 2026년 11월 12일에 두카트가 오른 뒤의 값이 공개되지 않아서 추정한 값이에요. 오르기 전 값(<a href="https://mabi.labanyu.com/trade/simulation" target="_blank" rel="noopener">라바뉴 교역 수익 계산기</a>, 호박 보석 조각 약 7만~12만, 붉은 모래 시계 약 7만~10만)을 두 배로 쳤고, 자료가 없는 나머지는 그 가운데쯤으로 뒀어요. 많이 틀릴 수 있으니 게임에서 본 값을 넣어 주세요. 갖고 있는 보증서를 쓸 거면 1개 값에 0을 넣으세요.</p>
 <p>두카트 1개는 1.5골드로 쳐요. 두카트로 산 물건을 경매장에 팔아 50% 이득을 볼 때의 값이에요. 이익 보기 맨 위에서 바꿀 수 있고, 담기의 추천 개수도 따라 바뀌어요. 옆에 적힌 아라트의 결정 값은 4,000두카트에 사서 바로 팔 때예요(2024년 2월 글 기준).</p>
 <p>이익 계산 참고: <a href="https://mabinogi.nexon.com/page/archive/guide_view.asp?id=4887746" target="_blank" rel="noopener">보증서 효과(공식)</a>, <a href="https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893919" target="_blank" rel="noopener">6티어 골드 50%(공식, 2026-11-12 패치)</a>, <a href="https://wiki.mabinogiworld.com/view/Letter_of_Guarantee" target="_blank" rel="noopener">보증서와 골드</a>, <a href="https://arca.live/b/mabi/122116707" target="_blank" rel="noopener">판매 후기 (2024-11-24)</a>, <a href="https://gall.dcinside.com/board/view/?id=game_mabinogi1&amp;no=7419195" target="_blank" rel="noopener">임프 특별 보증서 후기 (2024-11-01)</a></p>
 <p>교역품과 만드는 법 참고: <a href="https://mabi-life.com/barter/" target="_blank" rel="noopener">mabi-life</a>, <a href="https://namu.wiki/w/%EB%A7%88%EB%B9%84%EB%85%B8%EA%B8%B0/%EA%B5%90%EC%97%AD" target="_blank" rel="noopener">나무위키</a>, <a href="https://wiki.mabinogiworld.com/view/Bartering/Commodity_List" target="_blank" rel="noopener">Mabinogi World Wiki</a> (2026년 12월 27일 확인)</p>
@@ -511,7 +511,7 @@ const SELL={'화산 머드팩':[3473,4047],'마그마 스톤':[7712,8947],'익�
 // 6티어는 2026-11-12에 두카트가 오른 뒤의 값이 공개되지 않아 추정한다. 오르기 전 마을별 값(라바뉴 교역 수익 계산기, 호박 보석 조각과 붉은 모래 시계만 있음)을 두 배로 친다.
 // 공지에서 골드는 예전과 비슷하게 두면서 두카트의 절반으로 정했다고 했기 때문이다. 나머지는 두 값의 가운데쯤으로 둔다
 const EST6={'호박 보석 조각':[145000,246000],'붉은 모래 시계':[134000,202000]};for(const p in G)for(const x of G[p])if(x[0]===6)SELL[x[1]]=EST6[x[1]]||[140000,224000];
-const guess=(t,n)=>t===6&&S.sp[n]==null;
+const guess=(t,n)=>t===6&&typed(n)==null;
 // 1개 무게와 한 칸에 들어가는 개수(티어별, 스카하는 이름별). 6티어는 5티어와 같다고 본다
 const SIZE={1:[15,10],2:[15,7],3:[20,7],4:[25,7],5:[30,5],6:[35,2],'바다의 눈물':[7,15],'영혹의 줄기':[15,10],'심연의 별':[5,15],'현자의 결정':[10,15],'강의 근원':[25,10],'밤하늘 가죽':[4,30],'정체불명의 물고기':[5,20],'크리스탈 블레이드':[15,10]};
 for(const x of G['카루숲'])if(x[0]===6)SIZE[x[1]]=[35,3];
@@ -806,6 +806,12 @@ let S=load('alba.s',null)||{},live=load('alba.p',null),bl=load('alba.b',null),dl
  for(const k of IDS){const v=Array.isArray(o)?o[old.indexOf(k)]:o[k];g[k]=[0,1,2].includes(v)?v:0}
  S={g,life:!!S.life,pa:!!S.pa,route:S.route===1?1:0,bank:!!S.bank,tab:[1,2,3,4,5,6,7,8].includes(S.tab)?S.tab:0,zg:ZK.includes(S.zg)?S.zg:'장갑',zc:S.zc===1?1:0,zv:!!S.zv,grp:DGN.includes(S.grp)?S.grp:'전체',fee:S.fee===4?4:5,od:S.od===1?1:0,vf:[1,2].includes(S.vf)?S.vf:0,dv:S.dv>0?S.dv:null,rest:!!S.rest,fm:[1,2,3,4].includes(S.fm)?S.fm:0,arc:ARC.includes(S.arc)?S.arc:ARC[0],slot:SLOT.includes(S.slot)?S.slot:'모자',rv:S.rv===1?1:0,uv:S.uv===1?1:0,oa:OG[S.oa]?S.oa:"전체",post:BP.includes(S.post)?S.post:'전체',view:[1,2,3].includes(S.view)?S.view:0,own:nw?[2,4]:S.own.filter(i=>VH[i]),vh:nw?{g:0,p:0,c:0}:{g:S.vh?.g?1:0,p:[1,2].includes(S.vh?.p)?S.vh.p:0,c:S.vh?.c?1:0},pv:obj(S.pv),tr:obj(S.tr),man:obj(S.man),pn:obj(S.pn),mkp:S.mkp!==false,nc:!!S.nc,ld:S.ld&&typeof S.ld==='object'?S.ld:{},lv:[0,1,2].includes(S.lv)?S.lv:2,sp:S.sp||{},lp:S.lp||{},rate:S.rate>=0?S.rate:null,lt:S.lt||'',ln:S.ln>0?S.ln:0,off:Array.isArray(S.off)?S.off:[],t6:S.t6&&typeof S.t6==='object'?S.t6:{}}}
 let me=load('alba.n',''),hook=load('alba.h',''),mid='';
+// 직접 적은 교역품 판매가. 디스코드로 같이 쓴다. {교역품: [값, 적은 시각(초), 적은 사람]}, 값이 null이면 지운 것. 교역품마다 나중에 적은 것이 남는다
+let SV=load('alba.v',null);if(!SV||typeof SV!=='object'||Array.isArray(SV))SV={};
+// 예전에는 브라우저마다 S.sp에 따로 두었다. 언제 적었는지 모르니 시각을 1로 둬서, 새로 적은 값이 있으면 그쪽이 남게 한다
+for(const n in S.sp)if(S.sp[n]>=0&&S.sp[n]!=null&&!SV[n])SV[n]=[Math.round(S.sp[n]),1,me];S.sp={};save('alba.v',SV);
+const typed=n=>SV[n]?.[0]??null;
+const byWho=n=>typed(n)==null?'':`<small>${esc(SV[n][2]||me||'나')}${SV[n][1]>1?' · '+ago(SV[n][1]*1000):''}</small>`;
 // 금요일 효과는 한국 시간 오전 7시에 바뀐다
 const fri=()=>friO??(new Date(Date.now()+2*36e5).getUTCDay()===5);
 const mul=()=>10+(S.life?1:0)+(fri()?1:0)+(S.pa?2:0);
@@ -872,7 +878,7 @@ function panel(n,Q,note,per,id){const o=cost(n),r=REC[n],L=x=>x.toLocaleString()
  return h+'</div>'}
 const total1=p=>goods(p).filter(x=>!S.off.includes(x[1])).reduce((a,x)=>{const u=unit(x[3]);return{v:a.v+u.v*x[2],ok:a.ok&&u.ok}},{v:0,ok:true});
 const plus=n=>(n<0?'-':'+')+won(Math.abs(n));
-const sell=(t,n)=>S.sp[n]??(SELL[n]?Math.round(SELL[n][0]+(SELL[n][1]-SELL[n][0])*S.lv/2):0);
+const sell=(t,n)=>typed(n)??(SELL[n]?Math.round(SELL[n][0]+(SELL[n][1]-SELL[n][0])*S.lv/2):0);
 // 두카트 1개를 골드로 치는 값: 직접 넣은 값, 없으면 1.5 (두카트로 산 물건을 50% 이득에 파는 셈)
 const rate=()=>S.rate??1.5;
 // 교역품 1개의 재료를 경매장에 팔면 받을 돈(수수료 뺌). 매물이 없어 시세를 모르는 재료는 만드는 값으로 친다
@@ -970,7 +976,7 @@ function drawP(){const P=plan(),{rt,T,L,use}=P,ok=L.length>0,G0=P.g0+use.g,D=P.d
  for(const p of shown()){const A=P.all.filter(g=>g.p===p),I=A.filter(g=>g.in&&g.q),sum=I.reduce((a,g)=>a+g.G+g.D*rt-g.c*g.q,0);
   h+=`<section class="card ${pc(p)}"><h2>${p}<span>${I.length?`<b>${verdict(sum)}</b>${use.cost?' (보증서 값 빼기 전)':''}`:''}</span></h2>`;
   A.forEach((g,i)=>{const q=g.q||1,m=g.c*q,gg=g.q?g.G:g.v*g.gr,dd=g.q?g.D:g.v,e=gg+dd*rt-m,one=g.q?'':'1개 ';
-   h+=`<div class="r q y${g.off?' off':g.q?'':' z0'}"><i>${i+1}</i><b>${g.n}<small>${tier(g.t)}${g.q?`${g.q}개 담음`:g.off?'뺐어요':'안 담음'} (한도 ${g.max})${g.cov?` · 보증서 ${g.cov}개`:''}</small></b><div class="cv"><span>${one}재료 팔면<b>${g.ok&&bl?won(m):'시세 모름'}</b></span><span>${one}교역하면<b>${g.v?won(gg+dd*rt):'판매가 모름'}</b>${g.v?`<small>골드 ${won(gg)} + 두카트 ${won(dd)}</small>`:g.ok&&bl?`<small>${N(Math.ceil(g.c/(g.gr+rt)))}두카트 넘게 팔리면 이득</small>`:''}</span></div><span class="g">${g.in?`<b class="${tone(e)}">${plus(e)}</b><small>${one}${e<0?'파는 게 이득':'교역이 이득'}</small>`:'-'}</span><button data-n="${g.n}" aria-label="${g.n} ${g.off?'넣기':'빼기'}">${g.off?'넣기':'빼기'}</button><label>1개 판매가${guess(g.t,g.n)?' <b>(추정)</b>':''} ${inp('sp-'+g.n,S.sp[g.n]==null?null:N(S.sp[g.n]),g.v?N(sell(g.t,g.n)):'넣기',g.n+' 1개 판매가(두카트)',84)} 두카트</label></div>`});
+   h+=`<div class="r q y${g.off?' off':g.q?'':' z0'}"><i>${i+1}</i><b>${g.n}<small>${tier(g.t)}${g.q?`${g.q}개 담음`:g.off?'뺐어요':'안 담음'} (한도 ${g.max})${g.cov?` · 보증서 ${g.cov}개`:''}</small></b><div class="cv"><span>${one}재료 팔면<b>${g.ok&&bl?won(m):'시세 모름'}</b></span><span>${one}교역하면<b>${g.v?won(gg+dd*rt):'판매가 모름'}</b>${g.v?`<small>골드 ${won(gg)} + 두카트 ${won(dd)}</small>`:g.ok&&bl?`<small>${N(Math.ceil(g.c/(g.gr+rt)))}두카트 넘게 팔리면 이득</small>`:''}</span></div><span class="g">${g.in?`<b class="${tone(e)}">${plus(e)}</b><small>${one}${e<0?'파는 게 이득':'교역이 이득'}</small>`:'-'}</span><button data-n="${g.n}" aria-label="${g.n} ${g.off?'넣기':'빼기'}">${g.off?'넣기':'빼기'}</button><label>1개 판매가${guess(g.t,g.n)?' <b>(추정)</b>':''} ${inp('sp-'+g.n,typed(g.n)==null?null:N(typed(g.n)),g.v?N(sell(g.t,g.n)):'넣기',g.n+' 1개 판매가(두카트)',84)} 두카트${byWho(g.n)}</label></div>`});
   h+='</section>'}
  if(ok)h+=`<section class="card wide"><h2>보증서별로 얼마 남나<span>종류를 누르면 그 보증서로 계산해요</span></h2><div class="tw"><table><tr><th>보증서</th><th>1개 값</th><th>쓰는 개수</th><th>받는 골드</th><th>받는 두카트</th><th>재료 팔 때보다</th><th>보증서 이득</th></tr>`+
   P.R.map(x=>`<tr class="${x===P.rec?'hi':''}${x===use?' on':''}" data-lt="${x.n}"><td><button data-lt="${x.n}" aria-pressed="${x===use}">${x.n}${x.pct?` +${x.pct}%`:''}</button>${x===P.rec?' <em>추천</em>':''}</td><td>${x.k?inp('lp-'+x.n,S.lp[x.n]==null?null:N(S.lp[x.n]),bp(x.n)?won(bp(x.n)):'값 넣기',x.n+' 1개 값',78):'-'}</td><td>${x.k?x.k+'개':'-'}</td><td>${won(P.g0+x.g)}</td><td>${won(P.d0+x.d)}</td><td>${x.pr==null?'-':`<b class="${tone(P.net(x))}">${plus(P.net(x))}</b>`}</td><td>${!x.k?'-':(x.pr==null?'':`<b class="${tone(x.up)}">${plus(x.up)}</b>`)+`<small>${won(x.even)}보다 싸면 이득</small>`}</td></tr>`).join('')+`</table></div></section>
@@ -1123,7 +1129,7 @@ async function shop(){const r=await fetch('https://open.api.nexon.com/mabinogi/v
 // 보증서는 이름 뒤에 (거래 가능) 같은 말이 붙어 있어 낱말로 한 번에 찾는다. 0은 매물 없음
 async function letters(){const L=await find1('keyword-search?keyword='+encodeURIComponent('보증서'),5),o={};
  for(const [n] of LT)o[n]=low(L.filter(x=>x.item_name.replace(/ *\([^)]*\)$/,'')===n))||0;return o}
-// 두 컴퓨터가 웹후크 메시지 하나를 같이 고쳐 쓴다. 메시지 번호는 웹후크 이름에, 시세는 임베드 제목 링크의 # 뒤에 넣는다. 임베드는 알바(v1), 물물교역(b1), 두카트(d1)이고 없는 것은 빠진다.
+// 두 컴퓨터가 웹후크 메시지 하나를 같이 고쳐 쓴다. 메시지 번호는 웹후크 이름에, 시세는 임베드 제목 링크의 # 뒤에 넣는다. 임베드는 알바(v1), 물물교역(b1), 두카트(d1), 적은 판매가(s1)이고 없는 것은 빠진다.
 const HOOK=/^https:\/\/(?:\w+\.)?discord(?:app)?\.com\/api\/(?:v\d+\/)?webhooks\/(\d+)\/([\w-]+)\/?$/;
 async function dc(m,path='',body){const [,id,tok]=hook.match(HOOK);
  for(let k=0;;k++){const r=await fetch(`https://discord.com/api/v10/webhooks/${id}/${tok}${path}`,{method:m,cache:'no-store',headers:body?{'content-type':'application/json'}:{},body:body&&JSON.stringify(body)});
@@ -1136,7 +1142,16 @@ function unpack(u,id,N){const a=(u||'').split('#')[1]?.split('_');if(a?.[0]!==id
  N.forEach((n,i)=>{if(v[i]&&+v[i]>=0)p[n]=+v[i]});
  let who='';try{who=decodeURIComponent(a.slice(2,-2).join('_')).slice(0,12)}catch{}
  return{t:+a[1],who,miss:+a.at(-2)||0,p}}
-const both=m=>{const at=id=>m.embeds?.find(e=>e.url?.includes('#'+id+'_'))?.url;return{a:unpack(at('v1'),'v1',NAMES),b:unpack(at('b1'),'b1',BN),d:unpackD(at('d1'))}};
+const both=m=>{const at=id=>m.embeds?.find(e=>e.url?.includes('#'+id+'_'))?.url;return{a:unpack(at('v1'),'v1',NAMES),b:unpack(at('b1'),'b1',BN),d:unpackD(at('d1')),s:unpackV(at('s1'))}};
+// 적은 판매가(넷째 임베드): 사람 이름들, 그 뒤에 G 순서 번호.값.시각.사람 번호. 시각이 같으면 큰 값을 남겨 둘이 같은 값을 보게 한다. G의 순서를 바꾸면 s1을 s2로 올린다
+const SN=POSTS.flatMap(p=>G[p].map(x=>x[1]));
+const packV=()=>{const E=Object.entries(SV).filter(([n])=>SN.includes(n)),W=[...new Set(E.map(x=>x[1][2]))];return'#'+['s1',W.map(hex).join('.'),E.map(([n,[v,t,w]])=>[SN.indexOf(n),v??'',t,W.indexOf(w)].map(x=>x===''?'':x.toString(36)).join('.')).join('-')].join('_')};
+function unpackV(u){const a=(u||'').split('#')[1]?.split('_');if(a?.[0]!=='s1'||a.length!==3)return null;const W=a[1].split('.').map(unhex),o={};
+ for(const e of a[2].split('-')){const [i,v,t,w]=e.split('.').map(x=>x===''?null:parseInt(x,36));if(SN[i]&&t>0)o[SN[i]]=[v>=0?v:null,t,W[w]||'상대']}return o}
+const later=(a,b)=>!b||a[1]>b[1]||a[1]===b[1]&&(a[0]??-1)>(b[0]??-1),newV=(a,b)=>Object.keys(a||{}).filter(n=>later(a[n],b?.[n]));
+function takeV(v){const N=newV(v,SV);for(const n of N)SV[n]=v[n];if(N.length)save('alba.v',SV);return N.length>0}
+// 판매가를 적으면 바로 올리고, 둘이 동시에 올려 한쪽이 덮였을 수 있어 몇 초 뒤에 한 번 더 맞춰 본다
+function putV(n,v){v=v==null?null:Math.min(1e9,Math.round(v));if(typed(n)===v)return;SV[n]=[v,Math.max(Math.floor(Date.now()/1e3),(SV[n]?.[1]||0)+1),me];save('alba.v',SV);if(hook){setTimeout(sync,300);setTimeout(sync,4e3+Math.random()*3e3)}}
 // 두카트 시세(셋째 임베드): 묶음마다 갱신한 시각과 사람, 그 뒤에 DN 순서로 값.매물 수.바뀐 상점 가격. 묶음마다 더 최근 것을 쓴다
 const packD=v=>'#'+['d1',DGN.map(g=>v.g[g]?v.g[g][0].toString(36)+'~'+hex(v.g[g][1]):'').join('.'),DN.map(n=>[v.p[n],v.c[n],v.y[n]].map(x=>x==null?'':Math.round(x).toString(36)).join('.').replace(/\.+$/,'')).join('-')].join('_');
 function unpackD(u){const a=(u||'').split('#')[1]?.split('_');if(a?.[0]!=='d1'||a.length!==3)return null;const v={g:{},p:{},c:{},y:{}};
@@ -1147,8 +1162,8 @@ function takeD(v){const N=newD(v,dl);if(!N.length)return false;const w=dl||{g:{}
  for(const g of N){dl.g[g]=v.g[g];for(const x of DL)if(x.g===g)for(const k of 'pcy')if(v[k][x.n]!=null)dl[k][x.n]=v[k][x.n];else delete dl[k][x.n]}
  save('alba.d',dl);return true}
 // 디스코드 쪽이 더 최근이면 받아 온다. 받은 것이 있으면 true
-const take=v=>{let c=false;if(newer(v?.a,live)){live=v.a;save('alba.p',live);c=true}if(newer(v?.b,bl)){bl=v.b;save('alba.b',bl);c=true}if(takeD(v?.d))c=true;return c};
-const ahead=v=>newer(live,v?.a)||newer(bl,v?.b)||newD(dl,v?.d).length>0;
+const take=v=>{let c=false;if(newer(v?.a,live)){live=v.a;save('alba.p',live);c=true}if(newer(v?.b,bl)){bl=v.b;save('alba.b',bl);c=true}if(takeD(v?.d))c=true;if(takeV(v?.s))c=true;return c};
+const ahead=v=>newer(live,v?.a)||newer(bl,v?.b)||newD(dl,v?.d).length>0||newV(SV,v?.s).length>0;
 // 웹후크 이름: '알바 시세 제작 <만들기 메시지>m <시세 메시지>'. 시세 메시지 번호는 늘 맨 뒤에 둔다
 let mm='';const label=()=>'알바 시세'+(mm?` 제작 ${mm}m`:'')+(mid?' '+mid:'');
 const find=async()=>{const n=(await dc('GET')).name||'';mm=n.match(/ 제작 (\d{15,22})m/)?.[1]||'';return mid=n.match(/ (\d{15,22})$/)?.[1]||''};
@@ -1157,15 +1172,16 @@ async function pull(){if(!mid)await find();if(!mid)return null;
  let m;try{m=await dc('GET','/messages/'+mid)}catch(e){if(!gone(e))throw e;const old=mid;await find();if(!mid||mid===old){mid='';return null}m=await dc('GET','/messages/'+mid)}
  takeU(m.embeds?.[0]?.url);return both(m)}
 async function push(){mid='';if(take(await pull()))draw();const mine=used().n,url='https://openapi.nexon.com/';
- for(const v of [live,bl])if(v)v.who=v.who||me;
+ for(const v of [live,bl])if(v)v.who=v.who||me;for(const n in SV)SV[n][2]||=me;const VL=Object.entries(SV).filter(x=>x[1][0]!=null),md=t=>t.replace(/[*_~`|\\<>\[\]()]/g,'');
  const card=(title,v,u)=>{const s=Math.floor((v?.t||0)/1000);return{title,url:url+u,description:v?`마지막 갱신: **${(v.who||'').replace(/[*_~`|\\<>\[\]()]/g,'')}** · <t:${s}:f> (<t:${s}:R>)`:'아직 갱신 전',color:0x12483b}};
- const body={embeds:[card('알바 보상표 시세',live,packU()+pack(live,'v1',NAMES)),...(bl?[card('물물교역 재료 시세',bl,pack(bl,'b1',BN))]:[]),...(dl?[card('두카트 장사 시세',dTop(Object.keys(dl.g)),packD(dl))]:[])],allowed_mentions:{parse:[]}};
- const ok=m=>{const v=both(m);if(live&&!v.a||bl&&!v.b||dl&&!v.d)throw Object.assign(Error('bad'),{code:'bad'});sent=mine};
+ const body={embeds:[card('알바 보상표 시세',live,packU()+pack(live,'v1',NAMES)),...(bl?[card('물물교역 재료 시세',bl,pack(bl,'b1',BN))]:[]),...(dl?[card('두카트 장사 시세',dTop(Object.keys(dl.g)),packD(dl))]:[]),...(Object.keys(SV).length?[{title:'물물교역 판매가 (직접 적은 것)',url:url+packV(),description:VL.map(([n,[v,,w]])=>`${n} **${v.toLocaleString()}** 두카트 (${md(w)})`).join('\n')||'적은 판매가 없음',color:0x12483b}]:[])],allowed_mentions:{parse:[]}};
+ const ok=m=>{const v=both(m);if(live&&!v.a||bl&&!v.b||dl&&!v.d||Object.keys(SV).length&&!v.s)throw Object.assign(Error('bad'),{code:'bad'});sent=mine};
  if(mid)try{return ok(await dc('PATCH','/messages/'+mid,body))}catch(e){if(!gone(e))throw e}
  const m=await dc('POST','?wait=true',{...body,username:'알바 보상표'});ok(m);mid=m.id;await dc('PATCH','',{name:label()})}
 const why=e=>e.code==='bad'?'디스코드가 시세 기록을 그대로 저장하지 않았어요. 이 문구를 Claude에게 알려 주세요.':e.code===10015||e.code===50027?'디스코드 웹후크가 지워졌거나 URL이 달라요. 아래 설정에서 URL을 다시 넣어 주세요.':'디스코드에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.';
 // 상대가 더 최근에 갱신했으면 그 시세로 바꾼다
-async function sync(){if(!hook||busy)return;try{const v=await pull();if(busy)return;if(take(v))draw();if(ahead(v)||key&&(live||bl||dl)&&used().n>sent)await push();base()}catch(e){mark();say(why(e))}}
+let syn=0,again=false;// 겹쳐 부르면 끝난 뒤에 한 번만 더 한다
+async function sync(){if(!hook||busy)return;if(Date.now()-syn<2e4){again=true;return}syn=Date.now();try{const v=await pull();if(busy)return;if(take(v))draw();if(ahead(v)||key&&(live||bl||dl)&&used().n>sent)await push();base()}catch(e){mark();say(why(e))}syn=0;if(again){again=false;setTimeout(sync,300)}}
 async function refresh(){if(busy)return;if(!key){$('kd').open=true;$('key').focus();say('새로고침하려면 넥슨 API 키를 넣고 저장해 주세요.');return}
  if(S.tab===7)return refreshZ();
  busy=true;$('re').disabled=true;
@@ -1465,7 +1481,7 @@ $('bt').onclick=e=>{const mb=e.target.closest('[data-m]'),cl=e.target.closest('[
  const n=o.n;if(n){S.off=S.off.includes(n)?S.off.filter(x=>x!==n):[...S.off,n];draw();document.querySelector(`[data-n="${n}"]`).focus()}};
 $('bt').onchange=e=>{const i=e.target.id,p=e.target.dataset?.p;
  if(i){const v=num(e.target.value),put=(o,k)=>{if(v==null)delete o[k];else o[k]=v};e.target.dataset.d='1';
-  if(i==='dr')S.rate=v;else if(i.startsWith('ld-'))put1(i.slice(3),v||0);else if(i.startsWith('sp-'))put(S.sp,i.slice(3));else if(i.startsWith('lp-'))put(S.lp,i.slice(3));
+  if(i==='dr')S.rate=v;else if(i.startsWith('ld-'))put1(i.slice(3),v||0);else if(i.startsWith('sp-'))putV(i.slice(3),v);else if(i.startsWith('lp-'))put(S.lp,i.slice(3));
   // 바로 다시 그리면 이어서 누른 버튼이 사라지므로 조금 뒤에 그린다
   setTimeout(draw,200);return}
  if(p){S.t6[p]={n:e.target.value,t:Date.now()};draw();usage();document.querySelector(`[data-p="${p}"]`).focus()}};
@@ -1485,7 +1501,7 @@ $('ok').onclick=async()=>{if(busy)return;const w=$('who').value.trim(),h=$('hook
   catch(e){[me,hook,mid]=[w,o[1],o[2]];busy=false;$('key').value='';say(why(e));return}
   busy=false}
  hint();$('kd').open=false;draw();base();flush();say(key?'저장했어요. 이제 시세 새로고침을 누르면 돼요.':'저장했어요. 상대가 새로고침한 시세가 자동으로 보여요.')};
-$('rm').onclick=()=>{if(busy)return;key=me=hook=mid='';live=bl=dl=null;rl={o:[],i:[],g:{},s:{}};zm={};T={d:'',L:[]};try{mk={t:0,e:0,p:2,l:[],x:{}};q=[];mm='';for(const k of ['k','p','b','d','n','h','u','t','m','q','r'])localStorage.removeItem('alba.'+k)}catch{}hint();draw();base();say('이 컴퓨터에 저장한 이름, 웹후크, 키, 시세, 만든 표시를 지웠어요.')};
+$('rm').onclick=()=>{if(busy)return;key=me=hook=mid='';live=bl=dl=null;SV={};rl={o:[],i:[],g:{},s:{}};zm={};T={d:'',L:[]};try{mk={t:0,e:0,p:2,l:[],x:{}};q=[];mm='';for(const k of ['k','p','b','d','n','h','u','t','m','q','r','v'])localStorage.removeItem('alba.'+k)}catch{}hint();draw();base();say('이 컴퓨터에 저장한 이름, 웹후크, 키, 시세, 만든 표시, 적은 판매가를 지웠어요.')};
 hint();$('kd').open=!key&&!hook;
 draw();base();sync();if(S.tab===5||q.length)syncM();
 setInterval(()=>{if(!document.hidden&&Date.now()>rest&&(S.tab===5||q.length))syncM()},5e3);
