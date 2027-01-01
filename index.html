@@ -233,11 +233,12 @@ p{margin:6px 0;max-width:80ch}
 @media(max-width:480px){#sr{padding-inline:12px}#dk{padding-inline:12px}#mk{padding-inline:12px}.ms button{width:74px}.mi>button{font-size:16px;padding:7px 9px}.dd.big{display:block}.dd.big button{padding:8px;font-size:14.5px}.dd.big>div:first-child>div,.dd.big>div:last-child>div{grid-template-columns:1fr 1fr}.dd h2{padding-left:8px}.fl{grid-template-columns:minmax(0,1fr)}#fo{padding-inline:12px}#rf.ut{columns:1}.r{grid-template-columns:20px 76px minmax(0,1fr) auto 42px;gap:6px}#list,#bt,#rf,#mt,header,footer{padding-inline:12px}#bt .q{grid-template-columns:24px minmax(0,1fr) auto 42px}#bt .q>span:nth-child(3){grid-column:2/-1;grid-row:2}#bt .y{grid-template-columns:24px minmax(0,1fr) auto 42px}#bt .ld{grid-template-columns:minmax(0,1fr) auto}#bt .ld>span:nth-child(2){grid-column:1/-1;grid-row:2}th,td{padding:5px 4px;font-size:13px}td:first-child,td:first-child button{white-space:normal;text-align:left}td:first-child{min-width:92px}.tw button{padding:3px 6px;margin:0}td input.n{width:56px!important}.tw th{white-space:normal}#bt .w{grid-template-columns:minmax(0,1fr) auto}#bt .w>span:nth-child(2){grid-column:1/-1;grid-row:2}#rf{gap:10px}#rf li{padding-inline:9px}#mt .r{grid-template-columns:76px minmax(0,1fr)}}
 /* 담기 */
 #bt .vh{gap:6px}#bt .vh button{margin:0;padding:5px 11px}#bt .opt button small{color:inherit;opacity:.8;font-size:12.5px}#bt .opt button:disabled{opacity:.45}#bt .opt button{margin-block:2px}
+.now{justify-content:space-between;padding:7px 12px 0;margin:0!important}#bt .ri{grid-template-columns:130px minmax(0,1fr) auto auto}#bt .ri button{background:var(--bg);border-color:var(--line);padding:5px 10px}#bt .ri button[aria-pressed=true]{background:var(--on);color:#fff}#bt .ri em{display:inline;font-size:13px}.wide>p.lk{font-size:13px;color:var(--sub)}.wide>p{word-break:keep-all}
 .stk{position:sticky;top:0;z-index:3;box-shadow:0 3px 10px #0002;background:var(--bg)}.ba{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:9px 12px 0}.ba b{font-size:20px}.ba b span{font-weight:400;font-size:15px;color:var(--sub)}
 .br{height:9px;border-radius:5px;background:light-dark(#dfe4e8,#3c3c3c);overflow:hidden;margin-top:3px}.br i{display:block;height:100%;background:#12775c}.ba .ov .br i{background:#c62828}.ba .ov b{color:light-dark(#b3261e,#f9a08e)}
 #bt h2 button{font-size:13px;font-weight:400;padding:2px 10px;border-color:currentColor;flex:none}#bt h2:has(button) span{margin-left:auto}
 #bt .bx{grid-template-columns:24px minmax(0,1fr) auto 62px}.st{display:flex;gap:4px;align-items:center}.st input{width:46px;text-align:center}#bt .st button{min-width:32px;padding:4px 7px}#bt .st button:last-child{min-width:68px;font-size:13.5px}
-@media(max-width:600px){#bt .bx{grid-template-columns:24px minmax(0,1fr) auto}#bt .bx>.st{grid-column:2/-1;grid-row:2}#bt .st button{min-width:42px;padding-block:7px}.ba b{font-size:17px}.ba b span{font-size:13px}#bt .vh button{padding:4px 8px;font-size:14px}}
+@media(max-width:600px){#bt .ri{grid-template-columns:minmax(0,1fr) auto}#bt .ri>span:nth-child(2){grid-column:1/-1;grid-row:2}#bt .ri>button{grid-column:1/-1}#bt .rx>span:nth-child(2){font-size:14px}#bt .bx{grid-template-columns:24px minmax(0,1fr) auto}#bt .bx>.st{grid-column:2/-1;grid-row:2}#bt .st button{min-width:42px;padding-block:7px}.ba b{font-size:17px}.ba b span{font-size:13px}#bt .vh button{padding:4px 8px;font-size:14px}}
 /* 오검 */
 #oc{min-width:225px}#og{padding:14px 18px 6px}#og .card{margin:0 0 14px}
 #og.all{columns:2;column-gap:14px}#og.all .card{break-inside:avoid}#og.all>.no{column-span:all;margin-bottom:14px}
@@ -296,10 +297,10 @@ document.addEventListener('DOMContentLoaded',()=>{f();document.getElementById('t
 <div data-t="1"><p>교역품은 교역소마다 1개 판매가가 비싼 것부터 1번이에요. 이익 보기에서 판매가를 고치면 순서도 따라 바뀌어요. 판매가를 모르는 6티어는 맨 위에 둬요. 교역품별 금액은 주간 한도만큼 바꿀 때 드는 재료값이고, 사는 값과 만드는 값 중 싼 쪽으로 계산해요. 안 할 교역품은 빼기를 누르면 합계와 재료에서 빠져요. 노란 칸이 더 싼 쪽이에요. 교역품별에서 재료를 누르면 사는 값과 만드는 값, 필요한 재료, 만드는 곳과 도구가 펼쳐져요.</p>
 <p>만드는 값은 한 번도 실패하지 않았을 때의 재료값이에요. +가 붙으면 시세를 모르는 재료 값이 빠져 있어요. 사는 값은 가장 싼 매물 기준이라 많이 사면 더 들 수 있어요. 새우 조련 미끼와 빤짝이 종이는 한 번에 10개, 와이번 볼트는 3개 나오는 걸로 계산해요.</p>
 <p>시즌 교역 등급이 실버 5 이상이어야 하고, 주간 한도는 목요일 오전 7시에 초기화돼요. 6티어는 매달 첫 목요일 오전 7시에 바뀌어서, 바뀌면 이름을 눌러 새 품목을 골라 주세요. </p>
-<p><b>담기</b>에서는 교역품을 몇 개 실을지 정하면 칸과 무게를 계산해요. 운송 수단과 확장 덮개 값은 공식 가이드, 그랜드마스터 상인과 파트너 값은 유저 글 기준이에요. 덜 찬 칸도 한 칸으로 쳐요. 6티어는 1개 무게 35, 한 칸에 2개(카루숲은 3개)로 계산하는데, 여섯 품목만 확인해서 나머지도 같다고 봤어요. 여기서 고른 칸과 무게는 이익 보기에도 쓰여요.</p>
+<p><b>담기</b>에서는 가진 운송 수단을 눌러 두면, 한 번에 가장 비싸게 담는 교역품과 개수를 운송 수단마다 계산해서 비교해요. 판매가와 두카트 환산은 이익 보기의 값을 써요. 직접 개수를 정해서 칸과 무게를 볼 수도 있어요. 운송 수단과 확장 덮개 값은 공식 가이드, 그랜드마스터 상인과 파트너 값은 유저 글 기준이에요. 덜 찬 칸도 한 칸으로 쳐요. 6티어는 1개 무게 35, 한 칸에 2개(카루숲은 3개)로 계산하는데, 여섯 품목만 확인해서 나머지도 같다고 봤어요. 여기서 고른 칸과 무게는 이익 보기에도 쓰여요.</p>
 <p><b>이익</b>은 이렇게 계산해요. 1~5티어와 스카하는 팔면 두카트와 같은 금액의 골드를 받고, 6티어는 골드가 두카트의 절반이에요. 보증서는 한 번 팔 때 1개씩 써서 두카트와 골드를 늘려 줘요. 여러 번 나눠 팔면 비싼 짐부터 써요. 이루샤의 보증서는 두카트만 늘려 줘요. 교역 마스터리 보너스와 경매장 수수료는 넣지 않았어요.</p>
 <p>판매가는 넥슨 API에 없어서 공개된 가격 범위를 써요. 마을과 시간마다 다르니, 마차에 실은 뒤 마을별 시세를 보고 판매가 칸에 넣으면 정확해져요. 가장 좋은 마을에 팔면 '높음'에 가까워요. 6티어 판매가는 공개된 자료를 찾지 못해서 직접 넣어야 계산돼요. 갖고 있는 보증서를 쓸 거면 1개 값에 0을 넣으세요.</p>
-<p>두카트를 골드로 치는 값은 4,000두카트에 살 수 있는 아라트의 결정(2024년 2월 글 기준) 시세로 잡고, 시세가 없으면 1.5로 봐요. 원하는 값으로 바꿀 수 있어요. 마차는 알파카 마차에 그랜드마스터 상인과 확장 덮개를 더한 12칸, 무게 1,300이 기본이에요. 담기 보기에서 운송 수단을 고르면 바뀌어요.</p>
+<p>두카트를 골드로 치는 값은 4,000두카트에 살 수 있는 아라트의 결정(2024년 2월 글 기준) 시세로 잡고, 시세가 없으면 1.5로 봐요. 원하는 값으로 바꿀 수 있어요. 운송 수단은 일반 마차 8칸, 무게 900이 기본이에요. 담기 보기에서 고르면 바뀌어요.</p>
 <p>이익 계산 참고: <a href="https://mabinogi.nexon.com/page/archive/guide_view.asp?id=4887746" target="_blank" rel="noopener">보증서 효과(공식)</a>, <a href="https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893919" target="_blank" rel="noopener">6티어 골드 50%(공식, 2026-11-12 패치)</a>, <a href="https://wiki.mabinogiworld.com/view/Letter_of_Guarantee" target="_blank" rel="noopener">보증서와 골드</a>, <a href="https://arca.live/b/mabi/122116707" target="_blank" rel="noopener">판매 후기 (2024-11-24)</a>, <a href="https://gall.dcinside.com/board/view/?id=game_mabinogi1&amp;no=7419195" target="_blank" rel="noopener">임프 특별 보증서 후기 (2024-11-01)</a></p>
 <p>교역품과 만드는 법 참고: <a href="https://mabi-life.com/barter/" target="_blank" rel="noopener">mabi-life</a>, <a href="https://namu.wiki/w/%EB%A7%88%EB%B9%84%EB%85%B8%EA%B8%B0/%EA%B5%90%EC%97%AD" target="_blank" rel="noopener">나무위키</a>, <a href="https://wiki.mabinogiworld.com/view/Bartering/Commodity_List" target="_blank" rel="noopener">Mabinogi World Wiki</a> (2026년 12월 27일 확인)</p>
 <p>만드는 곳, 도구, 나오는 개수 참고: <a href="https://mabinogi.shimplace.com/infocenter/recipe/list.php?skill=11" target="_blank" rel="noopener">쉼플레이스 제작법</a>, <a href="https://namu.wiki/w/%EB%B0%A9%EC%A7%81" target="_blank" rel="noopener">나무위키 스킬 문서</a>, <a href="https://wiki.mabinogiworld.com/view/Synthesis_Fixed_Recipes_List" target="_blank" rel="noopener">합성 목록</a>, <a href="https://wiki.mabinogiworld.com/view/Handicraft_List" target="_blank" rel="noopener">핸디크래프트 목록</a>, <a href="https://gamejay.net/1085" target="_blank" rel="noopener">조련 미끼</a>, <a href="https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893212" target="_blank" rel="noopener">탈틴 농장 솥(공식)</a> (2027년 1월 1일 확인)</p>
@@ -509,8 +510,8 @@ const SIZE={1:[15,10],2:[15,7],3:[20,7],4:[25,7],5:[30,5],6:[35,2],'바다의 �
 for(const x of G['카루숲'])if(x[0]===6)SIZE[x[1]]=[35,3];
 // 교역품 q개를 담을 때 차지하는 칸(s)과 무게(w)
 const room=(t,n,q)=>{const [w,k]=SIZE[n]||SIZE[t];return{s:Math.ceil(q/k),w:w*q}},roomT=r=>`${r.s}칸, 무게 ${r.w.toLocaleString()}`;
-// 운송 수단: [이름, 칸, 무게]. 그랜드마스터 상인, 교역 파트너, 확장 덮개가 칸과 무게를 늘려 준다
-const VH=[['등짐',4,400],['손수레',6,800],['마차',8,900],['알파카 마차',10,1100],['코끼리',7,1700],['개썰매',11,700],['낙타',7,1400],['부유선',8,1200]],ALP=3;
+// 운송 수단: [이름, 칸, 무게, 빠르기, 빠른 순서, 사거나 빌리는 값]. 그랜드마스터 상인, 교역 파트너, 확장 덮개가 칸과 무게를 늘려 준다
+const VH=[['등짐',4,400,'느림',0],['손수레',6,800,'느림',0],['마차',8,900,'빠름',2,'10만 두카트'],['알파카 마차',10,1100,'빠름',2,'마차를 산 뒤 알파카 펫 소환'],['코끼리',7,1700,'보통',1,'35만 두카트'],['개썰매',11,700,'빠름',2,'시즌마다 30만 시즌 두카트, 설원에서 더 빠름'],['낙타',7,1400,'빠름',2,'시즌마다 30만 시즌 두카트, 사막에서 더 빠르고 설원에서 느림'],['부유선',8,1200,'매우 빠름',3,'시즌마다 100만 시즌 두카트']],ALP=3;
 const capOf=({t,g,p,c})=>{const q=t===ALP?0:p;return[VH[t][1]+g+(q?1:0)+c,VH[t][2]+(g+q+c)*100]};
 // 유효세공. 옵션은 |로 나누고 중요한 순서로 적는다. 앞의 =는 바로 앞과 같은 순위, ~는 급하지 않은 부위, +는 순위 없이 표에만 싣는 옵션(맨 뒤에), 뒤 숫자는 최대 레벨(모르면 비움), 괄호는 에코스톤 색과 조건
 const SLOT=['무기','보조무기','모자','갑옷','장갑','신발','액세서리','에코스톤'];
@@ -793,8 +794,9 @@ const ZSEED={'장갑':`12-30 07:15|인텐스 글러브|1200||마법 자동 방�
 12-29 17:27|레드 에코스톤|3000|94|컴뱃 마스터리 최대 대미지 19`};
 let S=load('alba.s',null)||{},live=load('alba.p',null),bl=load('alba.b',null),dl=clean(load('alba.d',null)),key=load('alba.k',''),friO=null,busy=false,rows=[];
 {// 예전 파일은 등급을 알바 순서대로 배열에 저장했다
- const o=S.g||{},old=Object.keys(J),g={};for(const k of IDS){const v=Array.isArray(o)?o[old.indexOf(k)]:o[k];g[k]=[0,1,2].includes(v)?v:0}
- S={g,life:!!S.life,pa:!!S.pa,route:S.route===1?1:0,bank:!!S.bank,tab:[1,2,3,4,5,6,7,8].includes(S.tab)?S.tab:0,zg:ZK.includes(S.zg)?S.zg:'장갑',zc:S.zc===1?1:0,zv:!!S.zv,grp:DGN.includes(S.grp)?S.grp:'전체',fee:S.fee===4?4:5,od:S.od===1?1:0,vf:[1,2].includes(S.vf)?S.vf:0,dv:S.dv>0?S.dv:null,rest:!!S.rest,fm:[1,2,3,4].includes(S.fm)?S.fm:0,arc:ARC.includes(S.arc)?S.arc:ARC[0],slot:SLOT.includes(S.slot)?S.slot:'모자',rv:S.rv===1?1:0,uv:S.uv===1?1:0,oa:OG[S.oa]?S.oa:"전체",post:BP.includes(S.post)?S.post:'전체',view:[1,2,3].includes(S.view)?S.view:0,vh:{t:VH[S.vh?.t]?S.vh.t:ALP,g:S.vh?.g===0?0:1,p:[1,2].includes(S.vh?.p)?S.vh.p:0,c:S.vh?.c===0?0:1},ld:S.ld&&typeof S.ld==='object'?S.ld:{},lv:[0,1,2].includes(S.lv)?S.lv:2,sp:S.sp||{},lp:S.lp||{},rate:S.rate>=0?S.rate:null,cap:S.cap?.[0]>0&&S.cap[1]>0?S.cap:[12,1300],lt:S.lt||'',ln:S.ln>0?S.ln:0,off:Array.isArray(S.off)?S.off:[],t6:S.t6&&typeof S.t6==='object'?S.t6:{}}}
+ const o=S.g||{},old=Object.keys(J),g={},nw=!Array.isArray(S.own)||!S.own.some(i=>VH[i]);// nw: 가진 운송 수단을 아직 고른 적이 없다
+ for(const k of IDS){const v=Array.isArray(o)?o[old.indexOf(k)]:o[k];g[k]=[0,1,2].includes(v)?v:0}
+ S={g,life:!!S.life,pa:!!S.pa,route:S.route===1?1:0,bank:!!S.bank,tab:[1,2,3,4,5,6,7,8].includes(S.tab)?S.tab:0,zg:ZK.includes(S.zg)?S.zg:'장갑',zc:S.zc===1?1:0,zv:!!S.zv,grp:DGN.includes(S.grp)?S.grp:'전체',fee:S.fee===4?4:5,od:S.od===1?1:0,vf:[1,2].includes(S.vf)?S.vf:0,dv:S.dv>0?S.dv:null,rest:!!S.rest,fm:[1,2,3,4].includes(S.fm)?S.fm:0,arc:ARC.includes(S.arc)?S.arc:ARC[0],slot:SLOT.includes(S.slot)?S.slot:'모자',rv:S.rv===1?1:0,uv:S.uv===1?1:0,oa:OG[S.oa]?S.oa:"전체",post:BP.includes(S.post)?S.post:'전체',view:[1,2,3].includes(S.view)?S.view:0,own:nw?[2,4]:S.own.filter(i=>VH[i]),vh:nw||!VH[S.vh?.t]?{t:2,g:0,p:0,c:0}:{t:S.vh.t,g:S.vh.g?1:0,p:[1,2].includes(S.vh.p)?S.vh.p:0,c:S.vh.c?1:0},ld:S.ld&&typeof S.ld==='object'?S.ld:{},lv:[0,1,2].includes(S.lv)?S.lv:2,sp:S.sp||{},lp:S.lp||{},rate:S.rate>=0?S.rate:null,cap:S.cap?.[0]>0&&S.cap[1]>0&&!(nw&&S.cap.join()==='12,1300')?S.cap:[8,900],lt:S.lt||'',ln:S.ln>0?S.ln:0,off:Array.isArray(S.off)?S.off:[],t6:S.t6&&typeof S.t6==='object'?S.t6:{}}}
 let me=load('alba.n',''),hook=load('alba.h',''),mid='';
 // 금요일 효과는 한국 시간 오전 7시에 바뀐다
 const fri=()=>friO??(new Date(Date.now()+2*36e5).getUTCDay()===5);
@@ -871,7 +873,7 @@ const ranked=p=>goods(p).map(x=>[worth(x),x]).sort((a,b)=>b[0]===a[0]?0:b[0]-a[0
 const tier=t=>t?`<i class="tr">${t}티어</i>`:'';
 const lprice=n=>S.lp[n]??(bp(n)||null);
 // 비싼 묶음부터 마차에 실어 한 번에 팔 짐으로 나눈다
-function loads(L,rt){const [C,W]=S.cap,T=[];let st=[];
+function loads(L,rt,[C,W]=S.cap){const T=[];let st=[];
  for(const g of L){const [w,k]=SIZE[g.n]||SIZE[g.t];for(let q=g.q;q>0;q-=k){const c=Math.min(q,k),v=c*g.v*(g.gr+rt);st.push({g,c,w:w*c,d:v/Math.max(1/C,w*c/W)})}}
  st.sort((a,b)=>b.d-a.d);
  while(st.length){let w=0;const a=[],z=[];for(const e of st)a.length<C&&w+e.w<=W?(a.push(e),w+=e.w):z.push(e);
@@ -892,17 +894,30 @@ function plan(){const rt=rate(),all=shown().flatMap(p=>ranked(p).map(([t,n,q,c])
 // 교역소 한 곳의 교역품을 한도만큼 다 담을 때
 const roomP=p=>goods(p).filter(x=>!S.off.includes(x[1])).reduce((a,[t,n,q])=>{const r=room(t,n,q);return{s:a.s+r.s,w:a.w+r.w}},{s:0,w:0});
 // 담기 보기의 교역품: q 주간 한도, c 담은 개수. 판매가를 모르는 6티어는 가장 비싸다고 본다
-const ware=P=>P.flatMap(p=>ranked(p).filter(x=>!S.off.includes(x[1])).map(([t,n,q])=>{const c=Math.min(q,S.ld[n]||0),v=sell(t,n)||(t===6?1e6:0);return{p,t,n,q,c,v,gr:1,...room(t,n,c)}}));
+const ware=P=>P.flatMap(p=>ranked(p).filter(x=>!S.off.includes(x[1])).map(([t,n,q])=>{const c=Math.min(q,S.ld[n]||0),kn=sell(t,n),v=kn||(t===6?1e6:0);return{p,t,n,q,c,v,kn,gr:t===6?.5:1,...room(t,n,c)}}));
 const sumL=A=>A.reduce((a,g)=>({s:a.s+g.s,w:a.w+g.w}),{s:0,w:0});
 // 담은 것을 나눠 싣는다. 교역소끼리 묶기, 무거운 것부터, 비싼 것부터 가운데 가장 적게 오가는 쪽을 쓴다. 무게 한도가 아주 작으면 마지막 방법은 못 싣는 묶음이 생겨서 뺀다
-function trips(A){const [C,W]=S.cap,L=A.filter(g=>g.c),st=L.flatMap(g=>{const [w,k]=SIZE[g.n]||SIZE[g.t];return Array.from({length:g.s},(_,i)=>{const c=Math.min(k,g.c-i*k);return{g,c,w:c*w}})});
+function trips(A,[C,W]=S.cap){const L=A.filter(g=>g.c),st=L.flatMap(g=>{const [w,k]=SIZE[g.n]||SIZE[g.t];return Array.from({length:g.s},(_,i)=>{const c=Math.min(k,g.c-i*k);return{g,c,w:c*w}})});
  const pack=E=>{const T=[];for(const e of E){let o=T.find(o=>o.s<C&&o.w+e.w<=W);if(!o)T.push(o={s:0,w:0,L:new Map()});o.s++;o.w+=e.w;o.L.set(e.g,(o.L.get(e.g)||0)+e.c)}return T};
- return[pack(st),pack([...st].sort((a,b)=>b.w-a.w)),...(W<250?[]:[loads(L.map(g=>({...g,q:g.c})),rate())])].reduce((a,b)=>b.length<a.length?b:a)}
-function drawL(){const [C,W]=S.cap,V=S.vh,cu=capOf(V).join()!==S.cap.join(),N=x=>x.toLocaleString(),A=ware(POSTS),R=sumL(A),over=R.s>C||R.w>W,T=over?trips(A):[];
- const b=(k,t,on,d='')=>`<button id="vh-${k}" data-vh="${k}" aria-pressed="${on}"${d}>${t}</button>`,bar=(t,x,m)=>`<div class="${x>m?'ov':''}"><b>${t} ${N(x)} <span>/ ${N(m)}</span></b><div class="br"><i style="width:${Math.min(100,x/m*100)}%"></i></div></div>`;
- let h=`<section class="card wide"><h2>무엇으로 옮기나<span>${C}칸, 무게 ${N(W)}까지</span></h2><div class="opt vh">${VH.map(([n,a,w],i)=>b('t'+i,`${n}<small>${a}칸 · ${N(w)}</small>`,!cu&&V.t===i)).join('')}</div>
-<div class="opt"><span>${b('g','그랜드마스터 상인 +1칸 +100',!cu&&!!V.g)}${b('c','교역 확장 덮개 +1칸 +100',!cu&&!!V.c)}</span><span>교역 파트너 ${['없음','일반 +1칸 +100','윌리엄 +1칸 +200'].map((t,i)=>b('p'+i,t,!cu&&(V.t===ALP?!i:V.p===i),V.t===ALP&&i&&!cu?' disabled':'')).join('')}</span></div>${cu?`<p>이익 보기에서 직접 넣은 값(${C}칸, 무게 ${N(W)})으로 계산하고 있어요. 운송 수단을 누르면 바뀌어요.</p>`:V.t===ALP?'<p>알파카와 교역 파트너는 같이 부를 수 없어요.</p>':''}${!cu&&V.c?`<p>교역 확장 덮개는 1회용이에요. 한 번 실을 때마다 1개씩 쓰고${T.length>1?`(지금 담은 것은 ${T.length}개)`:''}, 만든 뒤 30일 안에 써야 해요.</p>`:''}<div class="opt"><span><button id="vh-f" data-vh="f">비싼 것부터 한 번에 실을 만큼 담기</button><button id="vh-z" data-vh="z">모두 비우기</button></span></div></section>
-<section class="card wide stk"><div class="ba">${bar('칸',R.s,C)}${bar('무게',R.w,W)}</div><p role="status">${!R.s?'아래에서 담을 개수를 정하세요.':over?`<b class="neg">넘쳐요.</b> ${[R.s>C?`칸이 ${R.s-C}개`:'',R.w>W?`무게가 ${N(R.w-W)}`:''].filter(Boolean).join(', ')} 모자라요. ${T.length}번에 나눠 실으면 돼요.`:`<b class="pos">다 실려요.</b> 남는 자리: ${C-R.s}칸, 무게 ${N(W-R.w)}`}</p></section>`;
+ return[pack(st),pack([...st].sort((a,b)=>b.w-a.w)),...(W<250?[]:[loads(L.map(g=>({...g,q:g.c})),rate(),[C,W])])].reduce((a,b)=>b.length<a.length?b:a)}
+// 한 번에 가장 비싸게 담는 개수. 칸과 무게를 함께 따져 모든 경우를 푼다(배낭 문제)
+const BEST=new Map();
+function best1(A,[C,W]){const r=rate(),L=A.map(g=>{const [w,k]=SIZE[g.n]||SIZE[g.t];return{n:g.n,q:g.q,w,k,v:g.v*(g.gr+r)}}),key=JSON.stringify([C,W,L]);if(BEST.has(key))return BEST.get(key);
+ const gcd=(a,b)=>b?gcd(b,a%b):a,u=L.reduce((a,x)=>gcd(a,x.w),0)||1,M=Math.floor(W/u)+1,K=[];let dp=new Float64Array((C+1)*M);
+ for(const {q,w,k,v} of L){const nd=dp.slice(),ch=new Uint8Array(nd.length);
+  for(let s=1;s<=C;s++)for(let z=0;z<M;z++){const i=s*M+z;for(let c=1;c<=q;c++){const a=Math.ceil(c/k),b=c*w/u;if(a>s||b>z)break;const x=dp[i-a*M-b]+c*v;if(x>nd[i]+1e-6){nd[i]=x;ch[i]=c}}}
+  K.push(ch);dp=nd}
+ const o={};for(let i=L.length-1,s=C,z=M-1;i>=0;i--){const c=K[i][s*M+z];if(c){o[L[i].n]=c;s-=Math.ceil(c/L[i].k);z-=c*L[i].w/u}}
+ if(BEST.size>60)BEST.clear();BEST.set(key,o);return o}
+// 운송 수단마다 고른 교역소에서 가장 비싸게 담은 결과. 추천하는 것이 맨 앞
+function rides(I=S.own){const P=ware(shown()),all=P.map(g=>({...g,c:g.q,...room(g.t,g.n,g.q)}));
+ return I.map(i=>{const cap=capOf({...S.vh,t:i}),o=best1(P,cap),L=P.filter(g=>o[g.n]).map(g=>({...g,c:o[g.n],...room(g.t,g.n,o[g.n])}));
+  return{i,cap,o,L,...sumL(L),x:L.reduce((a,g)=>a+g.c*g.v*(g.gr+rate()),0),d:L.reduce((a,g)=>a+g.c*g.kn,0),un:L.some(g=>!g.kn),T:trips(all,cap).length}}).sort((a,b)=>Math.abs(b.x-a.x)>1?b.x-a.x:a.T-b.T||VH[b.i][4]-VH[a.i][4])}
+function drawL(){const [C,W]=S.cap,V=S.vh,cu=capOf(V).join()!==S.cap.join(),N=x=>x.toLocaleString(),A=ware(POSTS),R=sumL(A),over=R.s>C||R.w>W,T=over?trips(A):[],Q=rides(),X=rides(VH.map((_,i)=>i).filter(i=>i>1&&!S.own.includes(i)));
+ const b=(k,t,on)=>`<button id="vh-${k}" data-vh="${k}" aria-pressed="${on}">${t}</button>`,bar=(t,x,m)=>`<div class="${x>m?'ov':''}"><b>${t} ${N(x)} <span>/ ${N(m)}</span></b><div class="br"><i style="width:${Math.min(100,x/m*100)}%"></i></div></div>`;
+ let h=`<section class="card wide"><h2>가진 운송 수단<span>가진 것을 모두 눌러 두세요</span></h2><div class="opt vh">${VH.map(([n,a,w],i)=>b('o'+i,`${n}<small>${a}칸 · ${N(w)}</small>`,S.own.includes(i))).join('')}</div>
+<div class="opt"><span>${b('g','그랜드마스터 상인 +1칸 +100',!!V.g)}${b('c','교역 확장 덮개 +1칸 +100',!!V.c)}</span><span>교역 파트너 ${['없음','일반 +1칸 +100','윌리엄 +1칸 +200'].map((t,i)=>b('p'+i,t,V.p===i)).join('')}</span></div>${S.own.includes(ALP)&&V.p?'<p>알파카와 교역 파트너는 같이 부를 수 없어서, 알파카 마차는 파트너 없이 계산해요.</p>':''}${V.c?`<p>교역 확장 덮개는 1회용이에요. 한 번 실을 때마다 1개씩 쓰고${T.length>1?`(지금 담은 것은 ${T.length}개)`:''}, 만든 뒤 30일 안에 써야 해요.</p>`:''}</section>
+<section class="card wide"><h2>한 번에 가장 비싸게 담기<span>${S.post==='전체'?'네 교역소를 섞어서':S.post+'에서만'}</span></h2>${Q.map((x,k)=>`<div class="r ri"><b>${VH[x.i][0]}${!k&&Q.length>1?' <em class="hi">추천</em>':''}<small>${x.cap[0]}칸 · ${N(x.cap[1])} · ${VH[x.i][3]}</small></b><span>${x.L.map(g=>`<u class="${pc(g.p)}">${g.n} ${g.c}</u>`).join('')}</span><span class="g">${x.d?'약 '+won(x.d)+' 두카트':'-'}${x.un?' + 6티어':''}<small>${x.s}칸 · ${N(x.w)}</small><small>다 옮기려면 ${x.T}번</small></span>${b('l'+x.i,'이대로 담기',!cu&&V.t===x.i&&A.every(g=>g.c===(x.o[g.n]||0)))}</div>`).join('')}${Q.some(x=>x.un)?'<p class="lk">6티어는 판매가를 몰라서 가장 비싸다고 보고 먼저 넣었어요. 금액에서는 빠져 있어요. 이익 보기에서 판매가를 넣으면 함께 계산해요.</p>':''}<p class="lk">${S.post==='전체'?'위에서 교역소를 누르면 그 교역소 것만으로 계산해요.':'위에서 전체를 누르면 네 교역소 것을 섞어서 계산해요.'} 교역소의 "빼기"를 누른 교역품은 넣지 않아요.</p></section>${X.length?`<section class="card wide"><h2>아직 없는 것을 구하면<span>${VH[Q[0].i][0]}와 비교</span></h2>${X.map(x=>{const g=x.d-Q[0].d,f=VH[x.i][4]-VH[Q[0].i][4];return`<div class="r ri rx"><b>${VH[x.i][0]}<small>${x.cap[0]}칸 · ${N(x.cap[1])} · ${VH[x.i][3]}</small></b><span>${Math.abs(x.x-Q[0].x)<=1?`담는 값은 같아요.${f>0?' 대신 더 빨라요.':f<0?' 더 느려요.':''}`:g>0?`한 번에 <b class="pos">${won(g)} 두카트</b> 더 담아요.${f>0?' 더 빠르기도 해요.':f<0?' 대신 더 느려요.':''}`:`한 번에 <b class="neg">${won(-g)} 두카트</b> 덜 담아요.${f>0?' 대신 더 빨라요.':''}`}<small>${VH[x.i][5]}</small></span><span class="g">${x.d?'약 '+won(x.d)+' 두카트':'-'}<small>다 옮기려면 ${x.T}번</small></span></div>`}).join('')}<p class="lk">구하면 위의 "가진 운송 수단"에서 눌러 주세요. 추천에 바로 들어가요.</p></section>`:''}<section class="card wide stk"><div class="opt now"><span>${cu?`직접 넣은 ${C}칸, 무게 ${N(W)} 기준`:S.own.length>1?'지금 싣는 것 '+S.own.map(i=>b('t'+i,VH[i][0],V.t===i)).join(''):VH[V.t][0]+' 기준'}</span><span><button id="vh-a" data-vh="a">전부 담기</button><button id="vh-z" data-vh="z">모두 비우기</button></span></div><div class="ba">${bar('칸',R.s,C)}${bar('무게',R.w,W)}</div><p role="status">${!R.s?'아래에서 담을 개수를 정하세요.':over?`<b class="neg">넘쳐요.</b> ${[R.s>C?`칸이 ${R.s-C}개`:'',R.w>W?`무게가 ${N(R.w-W)}`:''].filter(Boolean).join(', ')} 모자라요. ${T.length}번에 나눠 실으면 돼요.`:`<b class="pos">다 실려요.</b> 남는 자리: ${C-R.s}칸, 무게 ${N(W-R.w)}`}</p></section>`;
  if(T.length)h+=`<section class="card wide"><h2>나눠 싣기<span>되도록 적게 오가게 묶었어요</span></h2>${T.map((o,i)=>`<div class="r ld"><b>${i+1}번째<small>${o.s}칸 · ${N(o.w)}</small></b><span>${[...o.L].map(([g,c])=>`<u class="${pc(g.p)}">${g.n} ${c}</u>`).join('')}</span></div>`).join('')}</section>`;
  for(const p of shown()){const L=A.filter(g=>g.p===p);if(!L.length)continue;const r=sumL(L),full=L.every(g=>g.c===g.q);
   h+=`<section class="card ${pc(p)}"><h2>${p}<span>${r.s?roomT(r):'담은 것 없음'}</span><button id="la-${p}" data-la="${p}">${full?'비우기':'다 담기'}</button></h2>`;
@@ -918,7 +933,7 @@ function drawP(){const P=plan(),{rt,T,use}=P,net=P.net(use),D=P.d0+use.d,L=v=>v.
  if(!T.length)h+=`<p>${bl?'계산할 교역품이 없어요. 아래에서 교역품을 넣거나 판매가를 적어 주세요.':'재료 시세가 있어야 계산할 수 있어요. 위의 시세 새로고침을 눌러 주세요.'}</p>`;
  else h+=`<p class="big"><b class="${net<0?'neg':'pos'}">${plus(net)} 골드</b><b>+${won(D)} 두카트</b><span>두카트까지 골드로 치면 <b>${plus(net+D*rt)}</b></span></p>
 <p>파는 골드 ${won(P.g0+use.g)} - 재료 ${won(P.mat)} - 보증서 ${use.k?`${won(use.cost)} (${use.n} ${use.k}개${use.pr==null?', 값 모름':''})`:'0'}</p>`;
- h+=`<div class="opt"><span>판매 시세 ${['낮음','보통','높음'].map((x,i)=>`<button data-lv="${i}" aria-pressed="${S.lv===i}">${x}</button>`).join('')}</span><span>두카트 1개 = ${inp('dr',S.rate,rt,'두카트 1개를 골드로 치는 값',64)} 골드</span><span>마차 ${inp('cs',S.cap[0],12,'마차 칸 수',46)}칸 무게 ${inp('cw',S.cap[1],1300,'마차 무게',66)}</span><span>보증서 몇 개 쓸까 ${[0,1,2,3,4].map(i=>`<button data-ln="${i}" aria-pressed="${S.ln===i}">${i?i+'개':'알아서'}</button>`).join('')}</span></div>`;
+ h+=`<div class="opt"><span>판매 시세 ${['낮음','보통','높음'].map((x,i)=>`<button data-lv="${i}" aria-pressed="${S.lv===i}">${x}</button>`).join('')}</span><span>두카트 1개 = ${inp('dr',S.rate,rt,'두카트 1개를 골드로 치는 값',64)} 골드</span><span>마차 ${inp('cs',S.cap[0],8,'마차 칸 수',46)}칸 무게 ${inp('cw',S.cap[1],900,'마차 무게',66)}</span><span>보증서 몇 개 쓸까 ${[0,1,2,3,4].map(i=>`<button data-ln="${i}" aria-pressed="${S.ln===i}">${i?i+'개':'알아서'}</button>`).join('')}</span></div>`;
  if(bl&&P.skip.length)h+=`<p class="no">값을 몰라서 뺀 교역품: ${P.skip.map(g=>`${g.n} (${why0(g)})`).join(', ')}</p>`;
  h+='</section>';
  if(T.length){h+=`<section class="card wide"><h2>보증서별로 얼마 남나<span>종류를 누르면 그 보증서로 계산해요</span></h2><div class="tw"><table><tr><th>보증서</th><th>1개 값</th><th>쓰는 개수</th><th>남는 골드</th><th>받는 두카트</th><th>보증서 이득 (두카트 포함)</th></tr>`+
@@ -1405,15 +1420,15 @@ $('bt').onclick=e=>{const mb=e.target.closest('[data-m]'),cl=e.target.closest('[
   if(ld){const g=ware(POSTS).find(x=>x.n===ld);S.ld[ld]=Math.max(0,Math.min(g.q,g.c+ +d))}
   else if(la){const L=ware([la]),f=L.every(g=>g.c===g.q);L.forEach(g=>{S.ld[g.n]=f?0:g.q})}
   else if(vh==='z')S.ld={};
-  else if(vh==='f'){const o=loads(ware(shown()),rate())[0];S.ld={};o?.L.forEach((c,g)=>{S.ld[g.n]=c})}
-  else{const V=S.vh,k=vh[0];if(k==='t')V.t=+vh[1];else if(k==='p')V.p=+vh[1];else V[k]=V[k]?0:1;S.cap=capOf(V)}
+  else if(vh==='a')ware(shown()).forEach(g=>{S.ld[g.n]=g.q});
+  else{const V=S.vh,k=vh[0],i=+vh[1];if(k==='l'){S.ld={...rides().find(x=>x.i===i).o};V.t=i}else if(k==='o'){const L=S.own.includes(i)?S.own.filter(x=>x!==i):[...S.own,i].sort((a,b)=>a-b);if(L.length)S.own=L;if(!S.own.includes(V.t))V.t=S.own[0]}else if(k==='t')V.t=i;else if(k==='p')V.p=i;else V[k]=V[k]?0:1;S.cap=capOf(V)}
   draw();return}
  const o=e.target.dataset||{},tr=e.target.tagName==='INPUT'?null:e.target.closest('[data-lt]');
  if(o.lv||o.ln||tr){if(o.lv)S.lv=+o.lv;else if(o.ln)S.ln=+o.ln;else S.lt=tr.classList.contains('hi')||tr.closest('.hi')?'':tr.dataset.lt;draw();$('bt').querySelector(o.lv?`[data-lv="${o.lv}"]`:o.ln?`[data-ln="${o.ln}"]`:`button[data-lt="${tr.dataset.lt}"]`)?.focus();return}
  const n=o.n;if(n){S.off=S.off.includes(n)?S.off.filter(x=>x!==n):[...S.off,n];draw();document.querySelector(`[data-n="${n}"]`).focus()}};
 $('bt').onchange=e=>{const i=e.target.id,p=e.target.dataset?.p;
  if(i){const v=num(e.target.value),put=(o,k)=>{if(v==null)delete o[k];else o[k]=v};e.target.dataset.d='1';
-  if(i==='dr')S.rate=v;else if(i==='cs')S.cap[0]=Math.min(60,Math.floor(v||12))||12;else if(i==='cw')S.cap[1]=Math.max(200,v||1300);else if(i.startsWith('ld-')){const g=ware(POSTS).find(x=>x.n===i.slice(3));S.ld[g.n]=Math.max(0,Math.min(g.q,Math.floor(v||0)))}else if(i.startsWith('sp-'))put(S.sp,i.slice(3));else if(i.startsWith('lp-'))put(S.lp,i.slice(3));
+  if(i==='dr')S.rate=v;else if(i==='cs')S.cap[0]=Math.min(60,Math.floor(v||8))||8;else if(i==='cw')S.cap[1]=Math.max(200,v||900);else if(i.startsWith('ld-')){const g=ware(POSTS).find(x=>x.n===i.slice(3));S.ld[g.n]=Math.max(0,Math.min(g.q,Math.floor(v||0)))}else if(i.startsWith('sp-'))put(S.sp,i.slice(3));else if(i.startsWith('lp-'))put(S.lp,i.slice(3));
   // 바로 다시 그리면 이어서 누른 버튼이 사라지므로 조금 뒤에 그린다
   setTimeout(draw,200);return}
  if(p){S.t6[p]={n:e.target.value,t:Date.now()};draw();usage();document.querySelector(`[data-p="${p}"]`).focus()}};
