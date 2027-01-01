@@ -38,10 +38,10 @@ nav{display:flex;flex-wrap:wrap;gap:2px 4px;flex:1 1 920px;position:relative}
 .mt .ask{background:#b3261e;color:#fff}
 .mg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}.mg .card{margin:0}
 .gd+.gd{border-top:2px solid var(--c)}
-.gd h3{display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px;margin:0;padding:7px 12px;font-size:16px;background:color-mix(in srgb,var(--c) 20%,var(--bg));word-break:keep-all}
-.gd h3>i:first-child{font-style:normal;flex:none;min-width:22px;height:22px;border-radius:11px;background:light-dark(var(--c),color-mix(in srgb,var(--c) 20%,#252526));color:light-dark(#fff,color-mix(in srgb,var(--c) 65%,#fff));font-size:13px;line-height:22px;text-align:center}
-.gd h3 small{font-weight:400;font-size:13px}.gd h3 span{margin-left:auto;font-size:14px;font-weight:400}
-.gd.ok h3{background:#12775c;color:#fff}.gd.ok h3 span{font-weight:700}.gd.ok h3>i:first-child{background:#fff;color:#12775c}
+.gd>h3{display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px;margin:0;padding:7px 12px;font-size:16px;background:color-mix(in srgb,var(--c) 20%,var(--bg));word-break:keep-all}
+.gd>h3>i:first-child{font-style:normal;flex:none;min-width:22px;height:22px;border-radius:11px;background:light-dark(var(--c),color-mix(in srgb,var(--c) 20%,#252526));color:light-dark(#fff,color-mix(in srgb,var(--c) 65%,#fff));font-size:13px;line-height:22px;text-align:center}
+.gd>h3 small{font-weight:400;font-size:13px}.gd>h3 span{margin-left:auto;font-size:14px;font-weight:400}
+.gd.ok>h3{background:#12775c;color:#fff}.gd.ok>h3 span{font-weight:700}.gd.ok>h3>i:first-child{background:#fff;color:#12775c}
 .mr{display:flex;gap:10px;align-items:center;padding:8px 12px;border-top:1px solid color-mix(in srgb,var(--c) 25%,transparent);word-break:keep-all}
 .mr>div:first-child{flex:1}.mr b{font-size:16px}
 .mr em{display:block;font-style:normal;font-size:14px;font-weight:700;color:light-dark(#b3261e,#f9a08e)}
@@ -143,14 +143,15 @@ button:disabled{opacity:.6;cursor:default}
 .gd .tr{color:inherit!important;border-color:currentColor!important;margin:0!important}#bt .tr,.gd .tr{display:inline-block;font-style:normal;font-size:12px;color:var(--c);border:1px solid var(--c);border-radius:5px;padding:0 4px;margin-right:4px}
 #bt .q button{background:var(--bg)}
 #bt .off>:not(button){opacity:.4}
-#bt .q button.m{border-color:light-dark(color-mix(in srgb,var(--c) 45%,#fff),color-mix(in srgb,var(--c) 55%,#3c3c3c));text-align:left;padding:4px 9px;margin:2px 1px}#bt .q button.m::after{content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);margin-left:7px;opacity:.6}
-#bt .q button.m:hover{background:light-dark(color-mix(in srgb,var(--c) 10%,#fff),#2a2d2e)}#bt .q button.m[aria-expanded=true]{background:light-dark(var(--c),color-mix(in srgb,var(--c) 30%,#252526));color:#fff}#bt .q button.m[aria-expanded=true] b{color:inherit}#bt .q button.m[aria-expanded=true]::after{transform:translateY(1px) rotate(225deg)}
+:is(#bt .q,#mk .mr) button.m{border-color:light-dark(color-mix(in srgb,var(--c) 45%,#fff),color-mix(in srgb,var(--c) 55%,#3c3c3c));text-align:left;padding:4px 9px;margin:2px 1px}:is(#bt .q,#mk .mr) button.m::after{content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);margin-left:7px;opacity:.6}
+:is(#bt .q,#mk .mr) button.m:hover{background:light-dark(color-mix(in srgb,var(--c) 10%,#fff),#2a2d2e)}:is(#bt .q,#mk .mr) button.m[aria-expanded=true]{background:light-dark(var(--c),color-mix(in srgb,var(--c) 30%,#252526));color:#fff}:is(#bt .q,#mk .mr) button.m[aria-expanded=true] b{color:inherit}:is(#bt .q,#mk .mr) button.m[aria-expanded=true]::after{transform:translateY(1px) rotate(225deg)}
 .gp{margin:0 10px 10px;padding:10px 12px 12px;border:1px solid light-dark(var(--c),color-mix(in srgb,var(--c) 60%,#3c3c3c));border-radius:8px;background:light-dark(color-mix(in srgb,var(--c) 5%,#fff),#1f1f1f);word-break:keep-all}
+.mr .m b{color:inherit}#mk .mr button.m{display:inline-flex;align-items:center;max-width:100%}#mk .mr button.m::after{flex:none}.gp small{display:block;font-size:13px;font-weight:400;color:var(--sub)}
 .gp h3{margin:0;font-size:17px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px}.gp h3 small{grid-row:2}.gp h3 button{grid-row:1/3;grid-column:2;align-self:start;font-size:14px;font-weight:400;padding:3px 10px;border-color:var(--line)}
 .gp h4{margin:14px 0 3px;font-size:15px}.gp h4 span{font-weight:400;color:var(--sub);font-size:13px}.gp p{margin:8px 0 0}.gp p.lk{font-size:13px;color:var(--sub)}
 .gb{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:9px}.gb>div{border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:light-dark(#fff,#252526)}.gb>div.hi{background:var(--hi)}.gb span{font-size:13px;color:var(--sub)}.gb b{display:block;font-size:17px}
 .gp table{font-size:14px}.gp th,.gp td{padding:5px 4px 5px 8px}.gp tr>:first-child{padding-left:0;white-space:normal}.gp th[scope=row]{font-size:14px;color:var(--ink)}.gp tr:last-child>*{border-bottom:0}
-.gp ol{margin:4px 0 0;padding-left:20px}.gp li{padding:4px 0}.gp li b{font-size:14.5px}.gp li i{font-style:normal;font-size:12px;border:1px solid var(--line);border-radius:5px;padding:0 5px;color:var(--sub);white-space:nowrap}.gp li span{display:block;font-size:14px}#bt .gp li em{display:inline;background:var(--hi)}
+.gp ol{margin:4px 0 0;padding-left:20px}.gp li{padding:4px 0}.gp li b{font-size:14.5px}.gp li i{font-style:normal;font-size:12px;border:1px solid var(--line);border-radius:5px;padding:0 5px;color:var(--sub);white-space:nowrap}.gp li span{display:block;font-size:14px}:is(#bt,#mk) .gp li em{display:inline;font-style:normal;padding:0 5px;border-radius:5px;background:var(--hi)}
 #bt select{font:inherit;font-size:14px;width:100%;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px}
 #ps button:not([data-c="전체"])::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);border:1px solid #fff;margin-right:6px}
 #ps button[aria-pressed=true]:not([data-c="전체"]){background:light-dark(var(--c),color-mix(in srgb,var(--c) 20%,#252526));color:light-dark(#fff,color-mix(in srgb,var(--c) 65%,#fff))}
@@ -295,6 +296,7 @@ document.addEventListener('DOMContentLoaded',()=>{f();document.getElementById('t
 <p>교역품과 만드는 법 참고: <a href="https://mabi-life.com/barter/" target="_blank" rel="noopener">mabi-life</a>, <a href="https://namu.wiki/w/%EB%A7%88%EB%B9%84%EB%85%B8%EA%B8%B0/%EA%B5%90%EC%97%AD" target="_blank" rel="noopener">나무위키</a>, <a href="https://wiki.mabinogiworld.com/view/Bartering/Commodity_List" target="_blank" rel="noopener">Mabinogi World Wiki</a> (2026년 12월 27일 확인)</p>
 <p>만드는 곳, 도구, 나오는 개수 참고: <a href="https://mabinogi.shimplace.com/infocenter/recipe/list.php?skill=11" target="_blank" rel="noopener">쉼플레이스 제작법</a>, <a href="https://namu.wiki/w/%EB%B0%A9%EC%A7%81" target="_blank" rel="noopener">나무위키 스킬 문서</a>, <a href="https://wiki.mabinogiworld.com/view/Synthesis_Fixed_Recipes_List" target="_blank" rel="noopener">합성 목록</a>, <a href="https://wiki.mabinogiworld.com/view/Handicraft_List" target="_blank" rel="noopener">핸디크래프트 목록</a>, <a href="https://gamejay.net/1085" target="_blank" rel="noopener">조련 미끼</a>, <a href="https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893212" target="_blank" rel="noopener">탈틴 농장 솥(공식)</a> (2027년 1월 1일 확인)</p></div>
 <div data-t="5"><p>만들었으면 빈 칸을 누르세요. 2인분을 누르면 비어 있는 1인분 칸까지 한 번에 표시돼요. 누른 사람 이름과 시각이 적히고, 웹후크로 연결된 상대가 이 탭을 열어 두면 5초쯤 뒤에 보여요. 둘이 같은 칸을 거의 동시에 누르면 한 사람 것만 남고, 다른 사람 화면에는 빨간 글씨로 알려 줘요. 잘못 눌렀으면 이름이 적힌 칸을 다시 누르면 지워져요. 상대가 표시한 칸은 두 번 눌러야 지워져요.</p>
+<p>재료 이름을 누르면 필요한 재료와 값, 만드는 곳과 순서가 펼쳐져요. 이미 표시한 몫은 빼고 남은 인분만큼 계산해요. 값은 물물교역 탭에서 새로고침한 시세를 써요.</p>
 <p>재료는 그걸로 바꾸는 교역품끼리 묶었고, 교역품은 비싼 것부터 나와요. 개수는 주간 한도만큼 바꿀 때 한 사람에게 필요한 양에 인원수를 곱한 거예요. 두 교역소에서 같이 쓰는 재료는 교역품마다 따로 표시해요. 물물교역 탭에서 뺀 교역품은 여기서도 빠지고, 6티어도 거기서 고른 품목을 따라요. 이 두 가지는 컴퓨터마다 따로 저장돼요.</p>
 <p>교역을 끝내고 다시 만들기 시작할 때 "모두 비우기"를 누르세요. 저절로 지워지지는 않아요. 현황은 디스코드에도 글 하나로 남고, 표시가 바뀌면 그 글만 고쳐져요.</p></div>
 <div data-t="6"><p>교역소의 교역 상인에게 두카트로 산 물건을 경매장에 팔 때를 계산해요. 이득은 경매장 시세에서 수수료를 빼고, 거기서 쓴 두카트를 뺀 값이에요. 두카트 1개를 1골드로 치는 건 교역품을 팔 때 두카트와 골드를 보통 같은 액수로 받기 때문이에요. 다르게 치고 싶으면 숫자를 바꾸세요.</p>
@@ -828,11 +830,12 @@ let pk=null;
 const picks=(g,c)=>c.map(([n,q])=>{const on=pk?.[0]===g&&pk[1]===n;return`<button class="m" data-g="${g}" data-m="${n}" aria-expanded="${on}"${on?' aria-controls="gp"':''}>${n} <b>${q.toLocaleString()}</b></button>`}).join(' ');
 // n을 q개 만들 때 거치는 순서: [만들 것, 개수]. 먼저 만들어야 하는 것이 앞에 온다
 const steps=(n,q)=>{const A={},O=[];(function go(n,q){if(!REC[n])return;A[n]=(A[n]||0)+q;takes(n,q).forEach(x=>go(...x));if(!O.includes(n))O.push(n)})(n,q);return O.map(x=>[x,A[x]])};
-function panel(g,lim,n,k){const Q=k*lim,o=cost(n),r=REC[n],L=x=>x.toLocaleString(),no=b=>b===0?'매물 없음':'시세 없음',d=o.b&&o.c?(o.b-o.c)*Q:0;
- const box=(t,v,hi,x='')=>`<div class="${hi?'hi':''}"><span>${t}</span><b>${v?`한 주 ${won(v*Q)}${x}`:no(t==='사기'?o.b:undefined)}</b><small>${v?`1개 ${won(v)}${x}`:'&nbsp;'}</small></div>`;
- let h=`<div class="gp" id="gp" role="region" aria-label="${n} 준비하는 법"><h3>${n}<small>${g} 1개에 ${L(k)}개, 한 주 ${lim}개 바꾸면 ${L(Q)}개</small><button data-x="1" aria-label="${n} 닫기">닫기</button></h3>
+// 재료 n을 Q개 준비하는 법. per: 값을 묶는 단위(한 주, 2인분), id: 탭마다 다른 이름
+function panel(n,Q,note,per,id){const o=cost(n),r=REC[n],L=x=>x.toLocaleString(),no=b=>b===0?'매물 없음':'시세 없음',d=o.b&&o.c?(o.b-o.c)*Q:0;
+ const box=(t,v,hi,x='')=>`<div class="${hi?'hi':''}"><span>${t}</span><b>${v?`${per} ${won(v*Q)}${x}`:no(t==='사기'?o.b:undefined)}</b><small>${v?`1개 ${won(v)}${x}`:'&nbsp;'}</small></div>`;
+ let h=`<div class="gp" id="${id}" role="region" aria-label="${n} 준비하는 법"><h3>${n}<small>${note}</small><button data-x="1" aria-label="${n} 닫기">닫기</button></h3>
 <div class="gb">${box('사기',o.b,d<0)}${r?box('만들기',o.m,d>0||o.b===0&&o.c,o.lack.length?'+':''):''}</div>`;
- if(d)h+=`<p><b>${d>0?'만드는 게':'사는 게'} 한 주에 ${won(Math.abs(d))} 골드 싸요.</b></p>`;
+ if(d)h+=`<p><b>${d>0?'만드는 게':'사는 게'} ${per}에 ${won(Math.abs(d))} 골드 싸요.</b></p>`;
  if(r){const big=r.y>1,T=Math.ceil(Q/r.y);h+=`<h4>필요한 재료 <span>${L(Q)}개 만들 때${big?` (한 번에 ${r.y}개씩 ${L(T)}번)`:''}</span></h4><table><tr><th scope="col">재료</th><th scope="col">개수</th><th scope="col">1개 값</th><th scope="col">모두</th></tr>${r.c.map(([a,c])=>{const z=cost(a),q=c*T;return`<tr><th scope="row">${a}<small>${big?'한 번':'1개'} 만들 때 ${L(c)}개${REC[a]&&z.b&&z.c?` · 사면 ${won(z.b)}, 만들면 ${won(z.c)}`:''}</small></th><td>${L(q)}</td><td>${z.v?won(z.v):no(z.b)}</td><td>${z.v?won(z.v*q):'-'}</td></tr>`}).join('')}</table>`;
   if(o.m&&o.lack.length)h+=`<p class="lk">+는 값을 모르는 재료가 빠졌다는 뜻이에요: ${o.lack.join(', ')}</p>`;
   // 사는 게 더 싼 중간 재료. 그 재료에 들어가는 것까지는 따로 적지 않는다
@@ -840,7 +843,7 @@ function panel(g,lim,n,k){const Q=k*lim,o=cost(n),r=REC[n],L=x=>x.toLocaleString
   h+=`<h4>만드는 법</h4><ol>${steps(n,Q).map(([a,q])=>{const w=spot(a),sb=steps(a,1).slice(0,-1).map(x=>x[0]),tip=[seen.has(w)?'':SK[w],TIP[a]].filter(Boolean).join(' ');seen.add(w);return`<li><b>${list(takes(a,q))}개로 ${a} ${L(q)}개 만들기</b> <i>${REC[a].k}</i>${tip?`<span>${tip}</span>`:''}${cut.has(a)?`<span><em>이건 사는 게 더 싸요.</em> 사면 건너뛰세요.${sb.length?` ${sb.join(', ')}도 안 만들어도 돼요.`:''}</span>`:''}</li>`}).join('')}</ol><p class="lk">실패하면 재료가 더 들어요. 넉넉히 준비하세요.</p>`}
  else if(DROP[n])h+=`<h4>구하는 법</h4><p>만드는 물건이 아니에요. ${DROP[n]==='낚시'?'낚시로 얻어요.':`구하는 곳: ${DROP[n]}`}</p>`;
  else{const t=potOf(n);h+=`<h4>만드는 법</h4><p>탈틴 농장의 ${t?`<b>${t} 마법의 솥</b>`:'마법의 솥'}에 농작물을 넣어 만들어요. 농작물 품질은 상관없어요. 어떤 농작물이 몇 개 드는지는 확인하지 못했어요.</p>`}
- if([n,...(r?r.c.map(x=>x[0]):[])].some(x=>bp(x)===undefined))h+='<p class="lk">시세 없음은 위의 시세 새로고침을 누르면 채워져요.</p>';
+ if([n,...(r?r.c.map(x=>x[0]):[])].some(x=>bp(x)===undefined))h+=`<p class="lk">시세 없음은 ${id==='gp'?'위의':'물물교역 탭의'} 시세 새로고침을 누르면 채워져요.</p>`;
  return h+'</div>'}
 const total1=p=>goods(p).filter(x=>!S.off.includes(x[1])).reduce((a,x)=>{const u=unit(x[3]);return{v:a.v+u.v*x[2],ok:a.ok&&u.ok}},{v:0,ok:true});
 const plus=n=>(n<0?'-':'+')+won(Math.abs(n));
@@ -897,7 +900,7 @@ function drawB(){memo={};let h='';const act=document.activeElement,av=act?.value
  if(!S.view)for(const p of shown()){h+=`<section class="card ${pc(p)}"><h2>${p}<span>한 주 재료값 ${gold(total1(p))}</span></h2>`;
   let i=0;for(const x of ranked(p)){i++;const [t,n,q,c]=x,u=unit(c),off=S.off.includes(n),v=sell(t,n);
    h+=`<div class="r q${off?' off':''}"><i>${i}</i><b>${t===6?`<select data-p="${p}" aria-label="${p} 6티어 교역품">${G[p].filter(y=>y[0]===6).map(y=>`<option${y===x?' selected':''}>${y[1]}</option>`).join('')}</select>`:n}<small>${tier(t)}주 ${q}개</small><small>${v?`판매 ${v>=1e4?'약 '+won(v):v.toLocaleString()} 두카트`:'판매가 모름'}</small></b><span>${picks(n,c)}</span><span class="g">${gold(u,q)}<small>${u.v?`개당 ${gold(u)}`:'시세 없음'}</small></span><button data-n="${n}" aria-label="${n} ${off?'넣기':'빼기'}">${off?'넣기':'빼기'}</button></div>`;
-   const m=pk?.[0]===n&&c.find(x=>x[0]===pk[1]);if(m)h+=panel(n,q,...m)}
+   const m=pk?.[0]===n&&c.find(x=>x[0]===pk[1]);if(m)h+=panel(m[0],m[1]*q,`${n} 1개에 ${m[1]}개, 한 주 ${q}개 바꾸면 ${(m[1]*q).toLocaleString()}개`,'한 주','gp')}
   h+='</section>'}
  else if(S.view===2)h+=drawP();
  else{const from={};for(const p of shown())for(const x of goods(p))if(!S.off.includes(x[1]))for(const [n] of x[3])(from[n]??=new Set()).add(p);
@@ -1123,6 +1126,8 @@ function unpackM(u){const a=(u||'').split('#')[1]?.split('_');if(a?.[0]!=='m1'||
 const jobs=P=>P.map(p=>[p,ranked(p).filter(x=>!S.off.includes(x[1])).map(([t,g,k,c])=>({t,g,k,m:c.map(([n,a])=>[keyOf(p,n),n,a*k])}))]).filter(x=>x[1].length);
 const how=(n,k)=>REC[n]?`${REC[n].k}: ${list(takes(n,k))}`:DROP[n]?`구하는 곳: ${DROP[n]}`:n.startsWith('탈틴 농장')?'탈틴 농장에서 만들기':'';
 const has=(v,k)=>(v.x[k]||[]).filter(Boolean).length,full=(v,j)=>j.m.every(([k])=>has(v,k)>=v.p),cnt=(v,L)=>L.filter(j=>full(v,j)).length;
+// 펼쳐 둔 재료(표시 이름)
+let mp='';
 function drawM(){memo={};const v=made(),J=jobs(shown()),all=J.flatMap(x=>x[1]),old=marks(v).filter(s=>week(s[1])<week(Date.now())).length,f=document.activeElement?.dataset?.f;let h=`<div class="mt"><span class="set">${[1,2,3,4].map(k=>`<button data-f="p${k}" aria-pressed="${v.p===k}">${k}인분</button>`).join('')}</span><button data-f="rest" aria-pressed="${S.rest}">남은 것만 보기</button><button data-f="reset"${ask==='reset'?' class="ask"':''}>${ask==='reset'?'한 번 더 누르면 모두 비워요':'모두 비우기'}</button></div>`;
  if(old)h+=`<p class="no" style="margin-bottom:12px">목요일 오전 7시 초기화 전에 표시한 게 ${old}칸 있어요. 교역을 끝냈으면 "모두 비우기"를 눌러 새로 시작하세요.</p>`;
  h+='<div class="mg">';let any=false;
@@ -1130,9 +1135,11 @@ function drawM(){memo={};const v=made(),J=jobs(shown()),all=J.flatMap(x=>x[1]),o
   h+=`<section class="card ${pc(p)}"><h2>${p}<span>교역품 ${cnt(v,L)} / ${L.length} 준비됨</span></h2>`;
   for(const [j,no,M] of V){const ok=full(v,j),d=j.m.filter(([k])=>has(v,k)>=v.p).length;
    h+=`<div class="gd${ok?' ok':''}"><h3><i>${no}</i><b>${j.g}</b>${tier(j.t)}<small>주 ${j.k}개${v.p>1?` · ${v.p}인분 ${j.k*v.p}개`:''}</small><span>${ok?'준비 끝 ✓':`재료 ${d} / ${j.m.length}`}</span></h3>`;
-   for(const [key,n,k] of M){const s=v.x[key]||[];h+=`<div class="mr${has(v,key)>=v.p?' ok':''}"><div><b>${n}</b><small>${v.p}인분 <strong>${(k*v.p).toLocaleString()}개</strong>${v.p>1?` (1인분 ${k.toLocaleString()}개)`:''}</small><small>${how(n,k*v.p)}</small>${note.k===key&&Date.now()<note.t?`<em role="status">${esc(note.m)}</em>`:''}</div><div class="ms">`+
+   for(const [key,n,k] of M){const s=v.x[key]||[];h+=`<div class="mr${has(v,key)>=v.p?' ok':''}"><div><button class="m" data-f="?${key}" aria-expanded="${mp===key}"${mp===key?' aria-controls="gm"':''}><b>${n}</b></button><small>${v.p}인분 <strong>${(k*v.p).toLocaleString()}개</strong>${v.p>1?` (1인분 ${k.toLocaleString()}개)`:''}</small><small>${how(n,k*v.p)}</small>${note.k===key&&Date.now()<note.t?`<em role="status">${esc(note.m)}</em>`:''}</div><div class="ms">`+
     Array.from({length:Math.max(v.p,s.length)},(_,i)=>{const id=`${key}|${i}`;if(!s[i])return i<v.p?`<button data-f="${id}" aria-label="${n} ${i+1}인분${i?'까지':''} 만들었어요">${i+1}인분</button>`:'';const [w,t]=s[i];
-     return`<button class="on${ask===id?' ask':''}" data-f="${id}" data-w="${esc(w)}" aria-label="${n} ${i+1}인분, ${esc(w)} 표시함, 누르면 지우기">${ask===id?'지울까요?':esc(w)}<small>${ago(t)}</small></button>`}).join('')+'</div></div>'}
+     return`<button class="on${ask===id?' ask':''}" data-f="${id}" data-w="${esc(w)}" aria-label="${n} ${i+1}인분, ${esc(w)} 표시함, 누르면 지우기">${ask===id?'지울까요?':esc(w)}<small>${ago(t)}</small></button>`}).join('')+'</div></div>';
+    // 이미 만든 몫은 빼고 남은 만큼만 계산한다
+    if(mp===key){const a=v.p-has(v,key),r=a>0?a:v.p,Q=(k*r).toLocaleString();h+=panel(n,k*r,r<v.p?`${v.p}인분 중 남은 ${r}인분 ${Q}개`:`${j.g} ${v.p}인분에 ${Q}개`,r+'인분','gm')}}
    h+='</div>'}
   h+='</section>'}
  h+='</div>'+(any?'':`<p>${all.length?'다 만들었어요.':'만들 재료가 없어요. 물물교역 탭에서 뺀 교역품이 있는지 보세요.'}</p>`);
@@ -1161,7 +1168,9 @@ async function flush(){if(fl||!hook)return;fl=true;let bad='';
  catch(e){bad=why(e);rest=Date.now()+2e4}
  fl=false;if(bad&&S.tab===5)say('표시를 아직 상대에게 못 보냈어요. 잠시 뒤 다시 보낼게요. '+bad)}
 const syncM=()=>flush();
-$('mk').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=b.dataset.f,sure=()=>{if(ask===f){ask='';clearTimeout(askT);return true}ask=f;clearTimeout(askT);askT=setTimeout(()=>{ask='';if(S.tab===5)draw()},4000);draw();return false};
+$('mk').onclick=e=>{const b=e.target.closest('[data-f],[data-x]');if(!b)return;
+ if(b.dataset.x||b.dataset.f[0]==='?'){const k=b.dataset.x?mp:b.dataset.f.slice(1);mp=b.dataset.x||mp===k?'':k;draw();[...$('mk').querySelectorAll('[data-f]')].find(x=>x.dataset.f==='?'+k)?.focus({preventScroll:true});if(mp)$('gm')?.scrollIntoView({block:'nearest'});return}
+ const f=b.dataset.f,sure=()=>{if(ask===f){ask='';clearTimeout(askT);return true}ask=f;clearTimeout(askT);askT=setTimeout(()=>{ask='';if(S.tab===5)draw()},4000);draw();return false};
  if(/^p\d$/.test(f)){if(+f[1]!==made().p)add({k:'p',n:+f[1]})}
  else if(f==='rest'){S.rest=!S.rest;keep.clear();draw()}
  else if(f==='reset'){if(!sure())return;keep.clear();add({k:'r'})}
