@@ -181,3 +181,19 @@ test('pre-existing barter plan, manual prices and queued craft marks survive upg
   const reloaded = makeApp(storage);
   assert.deepEqual(JSON.parse(JSON.stringify(reloaded.app.progress().off)), p.off);
 });
+
+test('the inline browser helper is present, current and usable without a network request', () => {
+  const root = path.join(__dirname, '..');
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const source = fs.readFileSync(path.join(root, 'mabi-utils.js'), 'utf8');
+  const embedded = html.match(/<script id="mabi-utils-inline">\n([\s\S]*?)<\/script>/);
+  assert.ok(embedded, 'inline helper exists');
+  assert.equal(embedded[1], source, 'regenerate the inline helper after editing its source');
+  const browser = vm.createContext({});
+  browser.window = browser;
+  // A page can also have a CommonJS shim; the browser global must still exist.
+  browser.module = { exports: {} };
+  vm.runInContext(embedded[1], browser);
+  assert.equal(typeof browser.MabiUtils.lifeWeek, 'function');
+  assert.equal(browser.MabiUtils.lifeWeek(Date.parse('2027-01-07T07:00:00+09:00')).key, '2027-01-07');
+});
