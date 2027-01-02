@@ -90,6 +90,7 @@ function makeApp(storage = new Map()) {
     'exclude(name){$(\'bt\').onclick({target:{dataset:{n:name},closest:()=>null}})},' +
     'life(person,delta){$(\'life\').onclick({target:{closest:()=>({dataset:{person,delta}})}})},' +
     'firstMaterial(){return jobs(shown())[0][1][0].m[0][0]},' +
+    'progress(){return {off:S.off,pn:S.pn,mk,q,SV,made:made()}},' +
     'setHook(){me=\'테스트\';hook=\'https://discord.com/api/webhooks/123456789012345678/TEST_TOKEN\'},push};\n}';
   vm.runInContext(script, context, { filename: 'index.html' });
   return { app: context.appTest, storage, calls, discord, discordCalls, element, fail: value => { fail = value; } };
@@ -155,4 +156,28 @@ test('existing Discord price payload remains readable and is updated in place', 
   await a.app.push();
   assert.equal(a.discord.messages.size, 1);
   assert.ok(a.discordCalls.some(x => x.method === 'PATCH' && x.path.includes('/messages/')));
+});
+
+test('pre-existing barter plan, manual prices and queued craft marks survive upgrade', async () => {
+  const t = Date.now();
+  const saved = {
+    'alba.k': JSON.stringify('offline-test-key'),
+    'alba.s': JSON.stringify({ tab: 1, off: ['화산 머드팩'], pn: { '페라': { '마그마 스톤': 2 } } }),
+    'alba.m': JSON.stringify({ t, e: 0, p: 2, l: [], x: { '동판': [['나', t], null] } }),
+    'alba.q': JSON.stringify([{ i: 'abcde', t: t + 1, k: '+', n: '동판', z: 1, w: '누나' }]),
+    'alba.v': JSON.stringify({ '호박 보석 조각': [123456, Math.floor(t / 1000), '누나'] })
+  };
+  const storage = new Map(Object.entries(saved));
+  const a = makeApp(storage);
+  a.app.open(5);
+  const p = JSON.parse(JSON.stringify(a.app.progress()));
+  assert.deepEqual(p.off, ['화산 머드팩']);
+  assert.deepEqual(p.pn, { '페라': { '마그마 스톤': 2 } });
+  assert.equal(p.made.x['동판'][1][0], '누나');
+  assert.deepEqual(p.SV['호박 보석 조각'], [123456, Math.floor(t / 1000), '누나']);
+  a.app.open(0);
+  await a.app.refresh(false);
+  for (const k of ['alba.m', 'alba.q', 'alba.v']) assert.equal(storage.get(k), saved[k]);
+  const reloaded = makeApp(storage);
+  assert.deepEqual(JSON.parse(JSON.stringify(reloaded.app.progress().off)), p.off);
 });
