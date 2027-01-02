@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>희귀 채집물 지도 · 마비노기</title>
+<style>
+:root{color-scheme:dark;--bg:#171a1c;--panel:#242727;--panel2:#2d3030;--ink:#f0e9d9;--muted:#b9b3a5;--line:#514b3e;--gold:#e5c780;--sea:#263d43;--land:#60583e;--active:#376b58;--focus:#f5d578}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#30312a 0,#171a1c 65%);color:var(--ink);font:15px/1.5 "Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif}
+a{color:var(--gold)}button,input{font:inherit}button{cursor:pointer;color:inherit;background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:7px 12px}
+button:hover,a:hover{filter:brightness(1.17)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+button[aria-pressed=true]{border-color:var(--gold);background:#51442b;color:#fff1c9}
+[hidden]{display:none!important}
+.wrap{max-width:1450px;margin:auto;padding:18px clamp(12px,3vw,38px) 36px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px}
+.back{text-decoration:none;font-size:14px;border:1px solid var(--line);padding:6px 11px;border-radius:7px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,3vw,34px);letter-spacing:-.04em}h2{font-size:19px}h3{font-size:17px}
+.sub,.muted{color:var(--muted);font-size:13px}.top .sub{margin-top:2px}
+.clock{display:flex;align-items:center;gap:9px;border:1px solid #756342;background:#332e23;border-radius:9px;padding:7px 12px;white-space:nowrap}
+.clock b{font-size:22px;letter-spacing:.05em;font-variant-numeric:tabular-nums;color:var(--gold)}
+.panel{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(150deg,var(--panel2),var(--panel));padding:14px;box-shadow:0 4px 14px #0002}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tag{color:#d3eadd;background:#2e5143;border:1px solid #49775e;border-radius:20px;font-size:12px;padding:2px 9px}
+.now-list{display:flex;gap:7px;flex-wrap:wrap}
+.now-item{display:flex;align-items:center;gap:7px;text-align:left;background:#293c33;border-color:#496353;padding:7px 10px}
+.now-item small{display:block;color:#c4d3c6;font-size:11px;line-height:1.2}.now-item b{display:block;font-size:14px}
+.ico{width:23px;height:23px;flex:none;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.ico-wrap{color:var(--gold);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.map-layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(245px,.8fr);gap:13px;align-items:start}
+.toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.toolbar button{font-size:13px;padding:5px 10px}
+.mapbox{position:relative;aspect-ratio:720/440;overflow:hidden;border:1px solid #82704f;border-radius:9px;background:var(--sea)}
+.mapbox>svg{position:absolute;inset:0;width:100%;height:100%}
+.mapbox .coast{fill:#62583e;stroke:#b3a078;stroke-width:2.5}
+.mapbox .contour{fill:none;stroke:#a39768;stroke-width:1.3;opacity:.45}
+.mapbox .river{fill:none;stroke:#6b9a9b;stroke-width:4;opacity:.7}
+.mapbox .map-label{fill:#e0d1a7;font-size:15px;letter-spacing:2px;opacity:.72;font-weight:700}
+.mapbox .map-water{fill:#a8c2bf;font-size:12px;letter-spacing:3px;opacity:.7}
+.pin{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;padding:0;display:grid;place-items:center;background:#3c3b32;border:2px solid #b2a078;color:#f7e9c9;font-size:11px;font-weight:800;box-shadow:0 2px 5px #0008;z-index:2}
+.pin.live{background:#2f6952;border-color:#a2d1a7;color:#fff}.pin[aria-pressed=true]{background:#e4c77a;color:#282015;border-color:#fff1b7;z-index:4;box-shadow:0 0 0 3px #e4c77a66}
+.map-note{font-size:12px;color:var(--muted);margin-top:6px}
+.detail{border:1px solid var(--line);border-radius:9px;padding:11px;background:#222523;margin-bottom:10px}
+.detail h3{color:var(--gold);display:flex;align-items:center;gap:7px}.detail dl{display:grid;grid-template-columns:55px minmax(0,1fr);gap:3px 7px;font-size:13px;margin:8px 0}
+.detail dt{color:var(--muted)}.detail dd{margin:0;word-break:keep-all}.detail a{font-size:13px}
+.locations{display:grid;gap:4px;max-height:325px;overflow:auto}
+.location{display:flex;gap:8px;align-items:center;text-align:left;width:100%;padding:6px 8px;font-size:13px}
+.location small{display:block;color:var(--muted);font-size:11px}.location .number{color:var(--gold);font-size:11px;min-width:21px}
+.empty{color:var(--muted);font-size:13px;padding:8px}
+.scroll{overflow-x:auto;scrollbar-color:#756342 #282a27;border:1px solid var(--line);border-radius:8px;background:#1d201f}
+.timeline{position:relative;min-width:900px;padding:0 10px 8px}
+.axis{height:33px;position:relative;border-bottom:1px solid var(--line);margin:0 2px}
+.tick{position:absolute;bottom:4px;transform:translateX(-50%);font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tick:first-child{transform:none}.tick:last-child{transform:translateX(-100%)}
+.lanes{position:relative;margin:0 2px;background:repeating-linear-gradient(to right,transparent 0,transparent calc(100% / 24 - 1px),#575043 calc(100% / 24 - 1px),#575043 calc(100% / 24))}
+.slot{position:absolute;height:34px;border:1px solid #756c59;border-radius:3px;padding:2px 4px;display:flex;align-items:center;justify-content:center;gap:4px;background:#4c4940;color:#e9dfc9;overflow:hidden;white-space:nowrap;font-size:12px;z-index:2}
+.slot.live{background:#536044;border-color:#9eab76}.slot[aria-pressed=true]{border:2px solid #f2d286;background:#655339}
+.slot .ico{width:19px;height:19px}.slot .slot-name{overflow:hidden;text-overflow:ellipsis}.slot.short .slot-name{display:none}
+.now-line{position:absolute;top:0;bottom:0;width:2px;background:#ffdc85;box-shadow:0 0 5px #ffdc85aa;z-index:5;pointer-events:none;transform:translateX(-1px)}
+.now-line:before{content:"";position:absolute;top:0;left:-3px;width:8px;height:8px;border-radius:50%;background:#ffdc85}
+.legend{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:7px}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
+footer{margin-top:16px;color:var(--muted);font-size:12px}footer p+p{margin-top:5px}
+@media(max-width:850px){.map-layout{grid-template-columns:1fr}.locations{max-height:230px}.wrap{padding-top:12px}}
+@media(max-width:480px){.panel{padding:10px}.pin{width:24px;height:24px;font-size:10px}.clock b{font-size:19px}.now-item{padding:5px 8px}.mapbox .map-label{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div><a class="back" href="./index.html">← 마비노기 페이지</a><h1>희귀 채집물 지도</h1><p class="sub">지역별 위치와 에린 시간표</p></div>
+ <div class="clock"><span>에린 시간</span><b id="erin-clock">--:--</b></div>
+</header>
+<section class="panel" aria-labelledby="now-title">
+ <div class="panel-head"><h2 id="now-title">지금 채집 가능</h2><span class="tag" id="now-count"></span></div>
+ <div class="now-list" id="now-list"></div>
+</section>
+<section class="panel" id="map-section" aria-labelledby="map-title">
+ <div class="panel-head">
+  <h2 id="map-title">지역 지도</h2>
+  <div class="toolbar" id="filters" aria-label="지도 표시 범위">
+   <button type="button" data-filter="now" aria-pressed="true">지금만</button>
+   <button type="button" data-filter="all" aria-pressed="false">전체</button>
+  </div>
+ </div>
+ <div class="toolbar" id="worlds" aria-label="대륙 선택" style="margin-bottom:9px">
+  <button type="button" data-world="울라">울라</button>
+  <button type="button" data-world="이리아">이리아</button>
+  <button type="button" data-world="아발론">아발론</button>
+ </div>
+ <div class="map-layout">
+  <div><div class="mapbox" id="map"></div><p class="map-note">지역 안내용 개략도입니다. 표식은 정확한 채집 좌표가 아니며, 게임의 퀵뷰 → 생활가이드에서 서식지를 확인할 수 있어요.</p></div>
+  <aside><div id="detail" class="detail"></div><div id="locations" class="locations"></div></aside>
+ </div>
+</section>
+<section class="panel" aria-labelledby="time-title">
+ <div class="panel-head"><div><h2 id="time-title">24시간 채집 시간표</h2><p class="sub">막대를 누르면 지도에서 해당 지역을 볼 수 있어요.</p></div><button type="button" id="jump-now">지금 시간으로</button></div>
+ <div class="scroll" id="scroll"><div class="timeline" id="timeline"><div class="axis" id="axis"></div><div class="lanes" id="lanes"></div></div></div>
+ <div class="legend"><span><i style="background:#536044"></i>지금 채집 가능</span><span><i style="background:#4c4940"></i>등장 시간</span><span><i style="background:#ffdc85"></i>현재 에린 시간</span></div>
+</section>
+<footer>
+ <p>채집에는 해당 특화 전문 효과가 필요합니다. 시간은 게임 내 에린 시간이며, PC 시계가 틀리면 표시도 달라질 수 있어요.</p>
+ <p>시간·지역 참고: <a href="https://mabi.spkuma.com/gathering" target="_blank" rel="noopener noreferrer">마비쿠마 시간표</a> · 위치 참고: <a href="https://begchi.com/23138" target="_blank" rel="noopener noreferrer">비공식센터</a> · <a href="https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893212" target="_blank" rel="noopener noreferrer">넥슨 공식 안내</a> (2027.01.02 확인)</p>
+</footer>
+</div>
+<script id="rare-core">
+const RareCore=(()=>{
+// name, specialization, icon, start, end, continent, area, travel point, detail, map x/y, guide
+const rows=[
+ ['노랑망태버섯','버섯 채집','mush',0,6,'울라','아브네아 호수','음유시인 캠프 또는 아브네아 문게이트','호수 주변의 버섯',62,43,23145],
+ ['밀키쿼츠','야금술','gem',1,7,'이리아','레네스 해변','레네스 문게이트','해변에서 야금술 사용',29,7,23154],
+ ['설련화','약초학','herb',2,8,'이리아','바르바 분지','바르바 분지 마나터널','분지의 설련화',36,34,23147],
+ ['남동석','채광','ore',4,10,'울라','소용돌이 언덕','두갈드 아일 · 소용돌이 언덕 문게이트','언덕의 광석',85,31,23151],
+ ['브리움 우유','우유 짜기','drop',5,6,'이리아','필리아','필리아 마나터널','필리아 남동쪽의 브라움 젖소',80,57,23139],
+ ['악마의 손가락','버섯 채집','mush',6,12,'울라','탈틴 묘지','탈틴 묘지 문게이트','묘지의 버섯',41,22,23146],
+ ['카넬리안','야금술','gem',7,13,'이리아','자르딘 해변','페라 화산 · 자르딘 마나터널','해변에서 야금술 사용',17,20,23155],
+ ['산딸기','약초학','herb',8,14,'이리아','카루 숲 중앙','카루 숲 남쪽 마나터널','숲 중앙의 산딸기',38,88,23148],
+ ['여울 이삭','추수','wheat',9,15,'울라','블라고 평원','엘리네드 양조장 문게이트','평원의 밭',35,60,23143],
+ ['적철석','채광','ore',10,16,'울라','라인알트','가이레흐 언덕 · 라인알트 문게이트','라인알트의 광석',89,72,23152],
+ ['아벤츄린','야금술','gem',13,19,'아발론','잊혀진 해변','잊혀진 해변 문게이트','해변에서 야금술 사용',23,76,23156],
+ ['신비한 깃털','달걀 채집','feather',13,14,'이리아','발레스','발레스 마나터널','잡화점 뒤쪽의 피오라 암탉',25,27,23141],
+ ['루멘 플랜트','약초학','herb',14,20,'울라','센 마이 평원','센 마이 평원 문게이트','평원의 루멘 플랜트',73,70,23149],
+ ['힐웬 광정','희귀 광물학','ore',16,17,'이리아','힐웬 광산 3층','힐웬 광산 마나터널','광산 3층에서 희귀 광물학 사용',43,23,23157],
+ ['백연석','채광','ore',16,22,'아발론','아발론 세계수','세계수 문게이트','세계수 지역의 광석',67,34,23153],
+ ['마력 심재핵','목공','tree',18,24,'이리아','헤르바 밀림','헤르바 밀림 나무 문양 마나터널','마나 담긴 나무',48,49,23158],
+ ['실리엔 응축핵','실리엔 생태학','orb',20,21,'이리아','실리엔 외곽 2지구','실리엔 생태 보호 지구 마나터널','외곽 2지구',68,68,23150],
+ ['빛나는 양털','양털 깎기','wool',21,22,'울라','티르코네일 목축지','키아 던전 문게이트','글린트 양',86,17,23142],
+ ['월광 당근','호미질','carrot',23,5,'울라','코리브 계곡','탈틴 서쪽 또는 타라 문게이트','계곡의 월광 당근',17,38,23144]
+];
+const items=rows.map((r,id)=>({id,name:r[0],skill:r[1],kind:r[2],start:r[3],end:r[4],world:r[5],area:r[6],gate:r[7],spot:r[8],x:r[9],y:r[10],guide:r[11]}));
+const cycle=2160000;
+const phase=now=>((now%cycle)+cycle)%cycle;
+const minute=now=>Math.floor(phase(now)/1500);
+const active=(d,m)=>{const h=m/60;return d.start<d.end?h>=d.start&&h<d.end:h>=d.start||h<d.end};
+const ranges=d=>d.start<d.end?[[d.start,d.end]]:[[0,d.end],[d.start,24]];
+const until=(hour,now)=>((hour*90000-phase(now))%cycle+cycle)%cycle;
+const remaining=(d,now)=>active(d,minute(now))?until(d.end%24,now):until(d.start,now);
+const overlaps=(a,b)=>a.some(x=>b.some(y=>x[0]<y[1]&&y[0]<x[1]));
+function lanes(list){
+ const used=[],placed=[];
+ for(const d of list){
+  const r=ranges(d);let lane=used.findIndex(u=>!overlaps(u,r));
+  if(lane<0){lane=used.length;used.push([])}
+  used[lane].push(...r);placed.push({id:d.id,lane,ranges:r});
+ }
+ return {count:used.length,placed};
+}
+return {items,cycle,phase,minute,active,ranges,until,remaining,lanes};
+})();
+</script>
+<script id="rare-app">
+(()=>{
+const C=RareCore,items=C.items,$=id=>document.getElementById(id);
+const icons={
+ mush:'<path d="M3 12c0-5 4-8 9-8s9 3 9 8H3zM9 12l-1 7c2 2 6 2 8 0l-1-7"/><path d="M8 8h.1M15 7h.1M17 10h.1"/>',
+ gem:'<path d="M4 9l4-5h8l4 5-8 12L4 9zM4 9h16M8 4l4 17 4-17"/>',
+ herb:'<path d="M5 19c3-8 7-11 15-15-1 9-5 15-15 15zM5 19l11-10"/>',
+ drop:'<path d="M12 3c-2 4-7 8-7 13a7 7 0 0 0 14 0c0-5-5-9-7-13zM8 16c0 2 1 3 3 4"/>',
+ ore:'<path d="M3 17l3-9 6-5 6 4 3 11-7 3-9-1-2-3zM6 8l6 4 6-5M12 12l2 9"/>',
+ feather:'<path d="M4 21C8 12 10 5 20 3c0 8-5 14-14 15M7 16l5-2M10 10l5-2"/>',
+ wheat:'<path d="M12 22V5M12 10C5 9 5 5 5 3c5 1 7 4 7 7zM12 15c7-1 7-5 7-7-5 1-7 4-7 7zM12 18c-6-1-8-4-8-6 5 0 8 2 8 6z"/>',
+ tree:'<path d="M12 22v-7M5 16c-3-2-2-6 1-7 0-4 4-6 7-5 3-2 7 1 7 5 4 2 3 7-1 8-3 2-11 2-14-1z"/>',
+ orb:'<circle cx="12" cy="11" r="7"/><path d="M6 19l-2 2h16l-2-2M8 11l4-5 4 5-4 5-4-5z"/>',
+ wool:'<path d="M6 17a4 4 0 0 1-2-7 4 4 0 0 1 5-4 4 4 0 0 1 7 0 4 4 0 0 1 5 4 4 4 0 0 1-2 7H6zM8 17v4M16 17v4"/>',
+ carrot:'<path d="M7 9l8 3-9 9 1-12zM12 8l3-5M15 10l6-3M11 7l-2-4"/>'
+};
+const ico=k=>'<span class="ico-wrap" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24">'+(icons[k]||icons.orb)+'</svg></span>';
+const hour=h=>String(h%24).padStart(2,'0')+':00';
+const span=d=>hour(d.start)+'~'+(d.end===24?'24:00':hour(d.end));
+const duration=ms=>{const sec=Math.ceil(ms/1000);return Math.floor(sec/60)+'분 '+String(sec%60).padStart(2,'0')+'초'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mapArt={
+ '울라':{
+  land:'M26 45 Q120 8 226 30 L367 20 511 32 677 18 705 70 694 152 710 220 691 286 700 342 655 415 563 429 468 413 385 427 295 403 213 409 128 369 75 337 43 271 55 207 24 135Z',
+  rivers:['M204 30 Q232 95 199 144 T157 224 Q193 264 270 260 T369 320','M430 29 Q397 93 417 150 T369 229 Q348 265 369 320'],
+  labels:[[160,78,'탈틴'],[466,95,'두갈드'],[84,207,'코리브'],[341,222,'아브네아'],[238,306,'블라고'],[503,368,'센 마이'],[626,344,'가이레흐'],[583,58,'티르코네일']]
+ },
+ '이리아':{
+  land:'M105 82 Q125 52 177 44 L204 18 282 26 321 65 307 105 349 141 391 153 437 179 486 165 565 178 626 153 702 175 708 240 671 285 623 303 611 354 560 403 479 418 415 407 361 427 303 402 251 415 186 380 142 335 99 286 70 232 96 179Z',
+  rivers:['M225 38 Q247 96 229 145 T280 214 Q307 248 350 262 T449 278','M361 205 Q351 262 327 306 T286 382'],
+  labels:[[188,55,'레네스'],[103,118,'자르딘'],[194,153,'피시스'],[322,247,'헤르바'],[537,232,'콘누스'],[476,331,'론가'],[273,396,'카루']]
+ },
+ '아발론':{
+  land:'M81 86 Q153 40 235 60 L325 29 433 45 526 24 625 72 679 130 663 190 694 258 643 331 579 387 480 406 391 389 298 417 201 395 117 352 63 288 43 200Z',
+  rivers:['M470 51 Q429 125 452 169 T394 257 Q335 282 301 367'],
+  labels:[[482,117,'세계수'],[161,330,'잊혀진 해변'],[285,188,'아발론']]
+ }
+};
+function art(world){
+ const a=mapArt[world];
+ return '<svg viewBox="0 0 720 440" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#b3c9c0" stroke-opacity=".14"/></pattern></defs>'+
+ '<rect width="720" height="440" fill="#263d43"/><path class="coast" d="'+a.land+'"/>'+
+ '<g class="contour"><path d="M80 112 Q150 60 246 103 T410 102 T635 108M75 161 Q165 102 246 147 T411 152 T659 147M89 214 Q176 165 270 203 T447 209 T665 201M112 274 Q188 230 282 267 T465 265 T646 254M149 333 Q230 283 321 320 T483 321 T610 310M206 377 Q306 345 407 366 T559 360"/></g>'+
+ a.rivers.map(p=>'<path class="river" d="'+p+'"/>').join('')+
+ '<rect width="720" height="440" fill="url(#grid)"/>'+
+ a.labels.map(v=>'<text class="map-label" x="'+v[0]+'" y="'+v[1]+'">'+v[2]+'</text>').join('')+
+ '<g transform="translate(682 34)" fill="none" stroke="#d7c79a"><path d="M0-16L5 0 0 16-5 0Z M-13 0H13"/><text x="0" y="-20" text-anchor="middle" fill="#d7c79a" stroke="none" font-size="11">N</text></g></svg>';
+}
+let filter='now',world='울라',selected=null,lastKey='',lastHour=-1;
+const isLive=(d,now)=>C.active(d,C.minute(now));
+const liveItems=now=>items.filter(d=>isLive(d,now)).sort((a,b)=>C.remaining(a,now)-C.remaining(b,now));
+const chosen=()=>items.find(d=>d.id===selected);
+function syncSelection(now){
+ const d=chosen();
+ if(!d||(filter==='now'&&!isLive(d,now))){
+  const list=liveItems(now);const n=list.find(x=>x.world===world)||list[0];
+  selected=n?n.id:null;if(n)world=n.world;
+ }
+}
+function renderNow(now){
+ const list=liveItems(now);
+ $('now-count').textContent=list.length+'곳';
+ $('now-list').innerHTML=list.length?list.map(d=>'<button class="now-item" type="button" data-select="'+d.id+'">'+ico(d.kind)+'<span><b>'+esc(d.name)+'</b><small>'+esc(d.area)+' · <span data-countdown="'+d.id+'"></span></small></span></button>').join(''):'<p class="empty">현재 채집 가능한 항목이 없습니다.</p>';
+}
+function renderMap(now){
+ for(const b of $('filters').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.filter===filter));
+ for(const b of $('worlds').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.world===world));
+ const list=items.filter(d=>d.world===world&&(filter==='all'||isLive(d,now)));
+ $('map').innerHTML=art(world)+list.map(d=>'<button class="pin '+(isLive(d,now)?'live':'')+'" type="button" data-select="'+d.id+'" aria-pressed="'+(selected===d.id)+'" title="'+esc(d.name+' · '+d.area)+'" aria-label="'+esc(d.name+' · '+d.area)+'" style="left:'+d.x+'%;top:'+d.y+'%">'+String(d.id+1).padStart(2,'0')+'</button>').join('');
+ $('locations').innerHTML=list.length?list.map(d=>'<button class="location" type="button" data-select="'+d.id+'" aria-pressed="'+(selected===d.id)+'"><span class="number">'+String(d.id+1).padStart(2,'0')+'</span>'+ico(d.kind)+'<span><b>'+esc(d.name)+'</b><small>'+esc(d.area)+' · '+span(d)+'</small></span></button>').join(''):'<p class="empty">이 대륙에는 지금 채집 가능한 항목이 없어요. 전체를 눌러 보세요.</p>';
+ const d=chosen();
+ $('detail').innerHTML=d&&d.world===world&&(filter==='all'||isLive(d,now))?
+ '<h3>'+ico(d.kind)+esc(d.name)+'</h3><dl><dt>지역</dt><dd>'+esc(d.area)+'</dd><dt>위치</dt><dd>'+esc(d.spot)+'</dd><dt>이동</dt><dd>'+esc(d.gate)+'</dd><dt>특화</dt><dd>'+esc(d.skill)+'</dd><dt>시간</dt><dd>'+span(d)+'</dd><dt>상태</dt><dd data-countdown="'+d.id+'"></dd></dl>'+
+ '<a href="https://begchi.com/'+d.guide+'" target="_blank" rel="noopener noreferrer">위치 참고 글 ↗</a>':'<p class="empty">지도 표식이나 목록을 선택하세요.</p>';
+ updateMarks(now);
+}
+function renderTimeline(){
+ $('axis').innerHTML=Array.from({length:25},(_,h)=>'<span class="tick" style="left:'+h/24*100+'%">'+h+'</span>').join('');
+ const layout=C.lanes(items);
+ $('lanes').style.height=(layout.count*40+4)+'px';
+ $('lanes').innerHTML=layout.placed.map(p=>{
+  const d=items[p.id];
+  return p.ranges.filter(r=>r[1]>r[0]).map(r=>'<button type="button" class="slot '+(r[1]-r[0]<=2?'short':'')+'" data-select="'+d.id+'" aria-label="'+esc(d.name+' '+span(d)+' '+d.area)+'" title="'+esc(d.name+' · '+span(d))+'" style="left:'+r[0]/24*100+'%;width:'+(r[1]-r[0])/24*100+'%;top:'+(p.lane*40+4)+'px">'+ico(d.kind)+'<span class="slot-name">'+esc(d.name)+'</span></button>').join('');
+ }).join('')+'<div class="now-line" id="now-line"></div>';
+}
+function updateMarks(now){
+ const m=C.minute(now);
+ for(const b of document.querySelectorAll('.slot')){
+  const d=items[+b.dataset.select];b.classList.toggle('live',C.active(d,m));b.setAttribute('aria-pressed',String(selected===d.id));
+ }
+}
+function tick(){
+ const now=Date.now(),m=C.minute(now),h=Math.floor(m/60);
+ $('erin-clock').textContent=String(h).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+ $('now-line').style.left=(C.phase(now)/C.cycle*100)+'%';
+ const key=liveItems(now).map(d=>d.id).join(',');
+ if(key!==lastKey||lastHour===-1){
+  lastKey=key;lastHour=h;syncSelection(now);renderNow(now);renderMap(now);
+ }
+ for(const e of document.querySelectorAll('[data-countdown]')){
+  const d=items[+e.dataset.countdown],on=C.active(d,m);
+  e.textContent=(on?'종료까지 ':'다음까지 ')+duration(C.remaining(d,now));
+ }
+}
+function refreshUI(){const now=Date.now();renderMap(now);tick()}
+function selectItem(id,fromTimeline){
+ const d=items[id];if(!d)return;
+ selected=id;world=d.world;if(!isLive(d,Date.now()))filter='all';
+ refreshUI();
+ if(fromTimeline)$('map-section').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('now-list').addEventListener('click',e=>{const b=e.target.closest('[data-select]');if(b){selectItem(+b.dataset.select,false);$('map-section').scrollIntoView({behavior:'smooth',block:'nearest'})}});
+$('map').addEventListener('click',e=>{const b=e.target.closest('[data-select]');if(b){selectItem(+b.dataset.select,false);$('map').querySelector('[data-select="'+b.dataset.select+'"]')?.focus({preventScroll:true})}});
+$('locations').addEventListener('click',e=>{const b=e.target.closest('[data-select]');if(b){selectItem(+b.dataset.select,false);$('locations').querySelector('[data-select="'+b.dataset.select+'"]')?.focus({preventScroll:true})}});
+$('lanes').addEventListener('click',e=>{const b=e.target.closest('[data-select]');if(b)selectItem(+b.dataset.select,true)});
+$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=b.dataset.filter;selected=null;
+ if(filter==='all'){const d=items.find(x=>x.world===world);selected=d?d.id:null}else{syncSelection(Date.now())}refreshUI();
+});
+$('worlds').addEventListener('click',e=>{const b=e.target.closest('[data-world]');if(!b)return;world=b.dataset.world;
+ const d=items.find(x=>x.world===world&&(filter==='all'||isLive(x,Date.now())));selected=d?d.id:null;refreshUI();
+});
+function scrollNow(){const box=$('scroll'),inner=$('timeline');box.scrollLeft=Math.max(0,C.phase(Date.now())/C.cycle*inner.clientWidth-box.clientWidth/2)}
+$('jump-now').addEventListener('click',()=>{filter='now';selected=null;syncSelection(Date.now());refreshUI();scrollNow()});
+renderTimeline();
+const requested=new URLSearchParams(location.search).get('item');
+if(requested!==null&&/^\d+$/.test(requested)&&items[+requested]){
+ const d=items[+requested];selected=d.id;world=d.world;if(!isLive(d,Date.now()))filter='all';
+}else{syncSelection(Date.now())}
+tick();scrollNow();setInterval(tick,1000);
+})();
+</script>
+</body>
+</html>
+
