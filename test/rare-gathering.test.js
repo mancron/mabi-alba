@@ -63,3 +63,16 @@ test('regional backgrounds are the official Nexon game maps, not generated terra
  assert.match(app,/<img src=/);
  assert.doesNotMatch(app,/const mapArt=/);
 });
+
+test('map labels default to Korean with an original-language toggle',()=>{
+ const app=script('rare-app'),part=app.slice(app.indexOf('const mapImages='),app.indexOf("let filter='now'"));
+ const {mapNames,mapImages,placeLabels}=vm.runInNewContext(part+';({mapNames,mapImages,placeLabels})');
+ for(const world of ['울라','이리아','아발론']){
+  const labels=placeLabels(mapNames[world],mapImages[world].height);
+  for(const p of labels){assert.match(p.name,/[가-힣]/);assert.doesNotMatch(p.name,/[\u3040-\u30ff]/);assert.ok(p.x-p.w/2>=0&&p.x+p.w/2<=471);assert.ok(p.y>=7&&p.y<=mapImages[world].height-7)}
+  for(let i=0;i<labels.length;i++)for(let j=i+1;j<labels.length;j++){
+   const a=labels[i],b=labels[j];assert.ok(Math.abs(a.x-b.x)>=(a.w+b.w)/2||Math.abs(a.y-b.y)>=14,'overlapping '+a.name+' / '+b.name);
+  }
+ }
+ assert.match(page,/id="map-lang"/);assert.match(app,/show-original/);
+});
