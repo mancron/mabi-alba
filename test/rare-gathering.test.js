@@ -51,3 +51,15 @@ test('all page scripts compile and navigation/search point to the same resources
  assert.deepEqual(entries.map(r=>r[5]),Array.from(C.items,d=>d.area));
 });
 
+
+test('regional backgrounds are the official Nexon game maps, not generated terrain',()=>{
+ const app=script('rare-app');
+ const urls=[...app.matchAll(/url:'(https:\/\/static\.nexon\.co\.jp\/[^']+)'/g)].map(x=>x[1]);
+ assert.equal(urls.length,3);
+ assert.ok(urls.some(x=>x.endsWith('img_uladh_map.jpg')));
+ assert.ok(urls.some(x=>x.endsWith('img_iria_map.jpg')));
+ assert.ok(urls.some(x=>x.endsWith('img_belfast_map_200122.jpg')));
+ assert.match(page,/img-src data: https:\/\/static\.nexon\.co\.jp/);
+ assert.match(app,/<img src=/);
+ assert.doesNotMatch(app,/const mapArt=/);
+});
