@@ -1,7 +1,7 @@
 (function (root, factory) {
   const api = factory();
+  if (typeof window === 'object') root.MabiUtils = api;
   if (typeof module === 'object' && module.exports) module.exports = api;
-  else root.MabiUtils = api;
 })(globalThis, function () {
   'use strict';
 
