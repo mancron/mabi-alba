@@ -34,6 +34,13 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,3vw,34px);letter-spacing:-.04em}h2{f
 .toolbar button{font-size:13px;padding:5px 10px}
 .mapbox{position:relative;overflow:hidden;border:1px solid #82704f;border-radius:9px;background:var(--sea)}
 .mapbox>img{display:block;width:100%;height:auto}
+.mapbox>.map-names{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.mapbox.show-original>.map-names,.mapbox.map-failed>.map-names{display:none}
+.map-names .mask{fill:#705437;stroke:none}
+.map-names .tag{fill:#6d5336;stroke:#aa8c5c;stroke-width:.6}
+.map-names line{stroke:#e3c184;stroke-width:1;opacity:.9}
+.map-names text{fill:#ffebbc;stroke:#523b23;stroke-width:.7;paint-order:stroke;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;font-weight:700}
+.map-tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 9px}
 .mapbox.map-failed{min-height:160px;display:grid;place-items:center}
 .map-fallback{padding:18px;text-align:center;color:var(--ink)}
 .map-failed .pin,.map-failed>img{display:none}
@@ -85,13 +92,13 @@ footer{margin-top:16px;color:var(--muted);font-size:12px}footer p+p{margin-top:5
    <button type="button" data-filter="all" aria-pressed="false">전체</button>
   </div>
  </div>
- <div class="toolbar" id="worlds" aria-label="대륙 선택" style="margin-bottom:9px">
+ <div class="map-tools"><div class="toolbar" id="worlds" aria-label="대륙 선택">
   <button type="button" data-world="울라">울라</button>
   <button type="button" data-world="이리아">이리아</button>
   <button type="button" data-world="아발론">아발론</button>
- </div>
+ </div><button type="button" id="map-lang" aria-pressed="false">원본 지명 보기</button></div>
  <div class="map-layout">
-  <div><div class="mapbox" id="map"></div><p class="map-note">배경은 넥슨 일본 공식 가이드의 게임 지도(일본어)입니다. 번호는 지역을 가리키며 정확한 채집 좌표가 아니에요. 세부 위치는 게임 내 퀵뷰 → 생활가이드를 확인하세요.</p></div>
+  <div><div class="mapbox" id="map"></div><p class="map-note">게임 지도 원본은 일본 공식 가이드이며, 한글 지명을 덧표시했습니다. 번호는 지역 표식이지 정확한 채집 좌표가 아니에요. 세부 위치는 게임 내 퀵뷰 → 생활가이드에서 확인하세요.</p></div>
   <aside><div id="detail" class="detail"></div><div id="locations" class="locations"></div></aside>
  </div>
 </section>
@@ -177,9 +184,69 @@ const mapImages={
  '이리아':{url:'https://static.nexon.co.jp/mabinogi/6th_img/guide/world/img_iria_map.jpg',height:406},
  '아발론':{url:'https://static.nexon.co.jp/mabinogi/6th_img/guide/world/img_belfast_map_200122.jpg',height:406}
 };
+// Korean labels are a separate overlay; the official map image stays unmodified.
+const mapNames={
+ '울라':[
+ [78,38,100,'울라'],[385,31,68,'시드 스넷타'],[366,65,65,'티르 코네일'],
+ [269,56,65,'퀼린 성터'],[275,87,67,'퀼린 거주지'],[425,96,70,'두갈드 성터'],
+ [304,117,72,'슬리아브 퀼린'],[380,129,59,'두갈드 아일'],[426,123,70,'두갈드 거주지'],
+ [184,129,57,'탈틴'],[50,151,48,'코리브 계곡'],[212,160,68,'아브 네아 성터'],
+ [269,164,43,'아브 네아'],[223,190,72,'아브 네아 거주지'],[345,195,57,'던바튼'],
+ [389,208,37,'카브 항구'],[276,214,59,'오스나 사일'],[70,218,23,'타라'],
+ [130,244,55,'블라고 평원'],[220,241,48,'이멘 마하'],[340,265,59,'센 마이 평원'],
+ [398,264,65,'가이레흐 언덕'],[329,305,70,'센 마이 거주지'],[287,341,61,'센 마이 성터'],
+ [399,316,44,'반호르'],[400,340,52,'모르바 아일'],[390,378,39,'케안 항구']
+ ],
+ '이리아':[
+ [72,42,81,'이리아'],[236,23,31,'레네스'],[132,32,45,'페라 화산'],[220,54,48,'칼리다 호수'],
+ [132,65,48,'라스파 화산'],[171,109,35,'발레스'],[222,108,32,'바르바'],
+ [119,137,50,'셀라 해안'],[209,140,49,'루나이 계곡'],[160,159,43,'실바 숲'],
+ [194,186,76,'라테르 고산지'],[112,205,33,'솔레아'],[235,203,55,'헤르바 밀림'],
+ [268,205,31,'코르'],[328,197,57,'케나이 사바나'],[368,216,59,'에란스 협곡'],
+ [404,233,36,'필리아'],[172,233,26,'라노'],[168,252,44,'에르케 폭포'],
+ [215,260,66,'판타이 늪지대'],[310,272,53,'루페스 사막'],[375,281,53,'론가 사막'],
+ [146,293,51,'메이즈 평원'],[272,293,34,'메투스'],[87,322,54,'누베스 산맥'],
+ [137,338,49,'카이피 협곡'],[167,353,44,'무유 사막'],[271,320,50,'나레스 고원'],
+ [130,346,82,'켈라 베이스 캠프'],[87,367,41,'켈라 항구'],[244,354,35,'카루 숲']
+ ],
+ '아발론':[
+ [78,22,95,'벨바스트'],[101,149,41,'베그 절벽'],[158,143,25,'성소'],[153,160,36,'아발론'],
+ [216,125,73,'아발론 경계지'],[282,132,70,'아발론 게이트'],[337,141,31,'수원지'],
+ [383,133,63,'스카하 해변'],[403,108,50,'마녀의 동굴'],[224,167,38,'세계수'],
+ [125,169,69,'잊혀진 해변'],[103,190,68,'주거지의 흔적'],[138,203,76,'버려진 야영지'],
+ [392,173,42,'영혹의 숲'],[417,190,31,'흑사장'],[181,241,67,'두흐카의 제단'],
+ [171,291,49,'토리 협곡'],[224,275,39,'쇠락의 늪'],[159,316,62,'검은 자갈 해안'],
+ [311,273,79,'벨바스트 자치령'],[307,307,53,'미키네스 절벽']
+ ]
+};
+function placeLabels(list,height){
+ const placed=[],h=14;
+ const intersects=(a,b)=>Math.abs(a.x-b.x)<(a.w+b.w)/2+1&&Math.abs(a.y-b.y)<h+1;
+ for(const [ox,oy,sourceW,name] of list){
+  const size=name.length>6?8.6:9.3,w=Math.min(465,Math.max(sourceW,name.length*size+5));
+  const clamp=(x,y)=>({x:Math.max(w/2+1,Math.min(470-w/2,x)),y:Math.max(8,Math.min(height-8,y)),w});
+  let p=clamp(ox,oy),found=!placed.some(q=>intersects(p,q));
+  for(let r=1;!found&&r<=5;r++){
+   for(const [dx,dy] of [[0,-15*r],[0,15*r],[-14*r,0],[14*r,0],[-14*r,-15*r],[14*r,-15*r],[-14*r,15*r],[14*r,15*r]]){
+    const q=clamp(ox+dx,oy+dy);if(!placed.some(t=>intersects(q,t))){p=q;found=true;break}
+   }
+  }
+  placed.push({...p,ox,oy,sourceW,name,size});
+ }
+ return placed;
+}
 function art(world){
- const m=mapImages[world];
- return '<img src="'+m.url+'" width="471" height="'+m.height+'" alt="'+esc(world==='아발론'?'벨바스트 게임 지도':world+' 게임 지도')+'" referrerpolicy="no-referrer">';
+ const m=mapImages[world],labels=placeLabels(mapNames[world],m.height);
+ const masks=labels.map(p=>{
+  const x=Math.max(0,p.ox-(p.sourceW+4)/2);
+  return '<rect class="mask" x="'+x+'" y="'+(p.oy-7.5)+'" width="'+(p.sourceW+4)+'" height="15"/>';
+ }).join('');
+ const lines=labels.filter(p=>Math.abs(p.x-p.ox)+Math.abs(p.y-p.oy)>8).map(p=>
+  '<line x1="'+p.ox+'" y1="'+p.oy+'" x2="'+p.x+'" y2="'+p.y+'"/>').join('');
+ const tags=labels.map(p=>'<g><rect class="tag" x="'+(p.x-p.w/2)+'" y="'+(p.y-7)+'" width="'+p.w+'" height="14" rx="2"/>'+
+  '<text x="'+p.x+'" y="'+(p.y+.3)+'" text-anchor="middle" dominant-baseline="middle" font-size="'+p.size+'">'+esc(p.name)+'</text></g>').join('');
+ return '<img src="'+m.url+'" width="471" height="'+m.height+'" alt="'+esc(world==='아발론'?'벨바스트 게임 지도':world+' 게임 지도')+'" referrerpolicy="no-referrer">'+
+ '<svg class="map-names" viewBox="0 0 471 '+m.height+'" preserveAspectRatio="none" aria-hidden="true">'+masks+lines+tags+'</svg>';
 }
 let filter='now',world='울라',selected=null,lastKey='',lastHour=-1;
 const isLive=(d,now)=>C.active(d,C.minute(now));
@@ -256,6 +323,11 @@ $('locations').addEventListener('click',e=>{const b=e.target.closest('[data-sele
 $('lanes').addEventListener('click',e=>{const b=e.target.closest('[data-select]');if(b)selectItem(+b.dataset.select,true)});
 $('filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=b.dataset.filter;selected=null;
  if(filter==='all'){const d=items.find(x=>x.world===world);selected=d?d.id:null}else{syncSelection(Date.now())}refreshUI();
+});
+$('map-lang').addEventListener('click',()=>{
+ const on=$('map').classList.toggle('show-original');
+ $('map-lang').setAttribute('aria-pressed',String(on));
+ $('map-lang').textContent=on?'한글 지명 보기':'원본 지명 보기';
 });
 $('worlds').addEventListener('click',e=>{const b=e.target.closest('[data-world]');if(!b)return;world=b.dataset.world;
  const d=items.find(x=>x.world===world&&(filter==='all'||isLive(x,Date.now())));selected=d?d.id:null;refreshUI();
