@@ -1159,8 +1159,9 @@ function find1(path,max,on,force=false){
   for(let p=0;p<max;p++){
    const j=await api.get('auction/'+path+(c?'&cursor='+encodeURIComponent(c):''));
    const field=path.startsWith('history?')?'auction_history':'auction_item';
-   if(!Array.isArray(j[field]))throw new MabiUtils.ApiError('API 응답 형식을 확인할 수 없어요.',200,'INVALID_RESPONSE');
-   L.push(...j[field]);on?.(L.length);c=j.next_cursor;if(!c)break;
+   const part=j[field]??j[field==='auction_history'?'auction_item':'auction_history'];
+   if(!Array.isArray(part))throw new MabiUtils.ApiError('API 응답 형식을 확인할 수 없어요.',200,'INVALID_RESPONSE');
+   L.push(...part);on?.(L.length);c=j.next_cursor;if(!c)break;
   }
   L.more=!!c;L.fetchedAt=at;return L;
  },force);
