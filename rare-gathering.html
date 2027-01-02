@@ -36,10 +36,8 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,3vw,34px);letter-spacing:-.04em}h2{f
 .mapbox>img{display:block;width:100%;height:auto}
 .mapbox>.map-names{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 .mapbox.show-original>.map-names,.mapbox.map-failed>.map-names{display:none}
-.map-names .mask{fill:#705437;stroke:none}
-.map-names .tag{fill:#6d5336;stroke:#aa8c5c;stroke-width:.6}
-.map-names line{stroke:#e3c184;stroke-width:1;opacity:.9}
-.map-names text{fill:#ffebbc;stroke:#523b23;stroke-width:.7;paint-order:stroke;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;font-weight:700}
+.map-names .tag{stroke:none}
+.map-names text{fill:#ffebbc;stroke:#523b23;stroke-width:1.1;paint-order:stroke;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;font-weight:700}
 .map-tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 9px}
 .mapbox.map-failed{min-height:160px;display:grid;place-items:center}
 .map-fallback{padding:18px;text-align:center;color:var(--ink)}
@@ -185,35 +183,21 @@ const mapImages={
  '아발론':{url:'https://static.nexon.co.jp/mabinogi/6th_img/guide/world/img_belfast_map_200122.jpg',height:406}
 };
 // Korean labels are a separate overlay; the official map image stays unmodified.
-const mapNames={"울라":[[78,38,100,"울라"],[350,20,57,"시드 스넷타"],[360,65,65,"티르 코네일"],[263,55,54,"퀼린 성터"],[296,87,55,"퀼린 거주지"],[408,93,62,"두갈드 성터"],[291,117,71,"슬리아브 퀼린"],[347,135,59,"두갈드 아일"],[402,120,61,"두갈드 거주지"],[183,100,52,"탈틴"],[68,150,46,"코리브 계곡"],[174,157,60,"아브 네아 성터"],[267,163,40,"아브 네아"],[209,195,65,"아브 네아 거주지"],[337,199,55,"던바튼"],[384,207,34,"카브 항구"],[276,211,55,"오스나 사일"],[73,215,22,"타라"],[137,241,51,"블라고 평원"],[218,240,46,"이멘 마하"],[299,268,54,"센 마이 평원"],[362,274,61,"가이레흐 언덕"],[279,310,65,"센 마이 거주지"],[247,337,58,"센 마이 성터"],[366,318,41,"반호르"],[365,341,48,"모르바 아일"],[359,375,35,"케안 항구"]],"이리아":[[92,43,81,"이리아"],[202,20,30,"레네스"],[139,38,43,"페라 화산"],[224,46,46,"칼리다 호수"],[154,65,47,"라스파 화산"],[170,110,32,"발레스"],[212,103,30,"바르바"],[118,134,48,"셀라 해안"],[198,138,46,"루나이 계곡"],[171,151,41,"실바 숲"],[207,180,74,"라테르 고산지"],[139,197,31,"솔레아"],[234,205,52,"헤르바 밀림"],[269,205,30,"코르"],[314,200,55,"케나이 사바나"],[364,213,56,"에란스 협곡"],[399,226,34,"필리아"],[180,209,25,"라노"],[173,223,41,"에르케 폭포"],[217,240,63,"판타이 늪지대"],[293,272,50,"루페스 사막"],[361,268,51,"론가 사막"],[172,278,48,"메이즈 평원"],[267,283,32,"메투스"],[115,292,51,"누베스 산맥"],[178,316,46,"카이피 협곡"],[199,333,42,"무유 사막"],[276,316,48,"나레스 고원"],[140,340,78,"켈라 베이스 캠프"],[104,356,38,"켈라 항구"],[238,352,33,"카루 숲"]],"아발론":[[145,20,95,"벨바스트"],[94,150,39,"베그 절벽"],[151,145,23,"성소"],[146,165,34,"아발론"],[208,125,69,"아발론 경계지"],[275,135,66,"아발론 게이트"],[325,141,29,"수원지"],[372,132,59,"스카하 해변"],[391,112,48,"마녀의 동굴"],[223,190,36,"세계수"],[122,180,65,"잊혀진 해변"],[109,208,64,"주거지의 흔적"],[147,222,72,"버려진 야영지"],[383,165,39,"영혹의 숲"],[423,186,29,"흑사장"],[178,264,63,"두흐카의 제단"],[145,288,46,"토리 협곡"],[193,300,36,"쇠락의 늪"],[142,317,58,"검은 자갈 해안"],[293,288,75,"벨바스트 자치령"],[269,317,49,"미키네스 절벽"]]};
-function placeLabels(list,height){
- const placed=[],h=14;
- const intersects=(a,b)=>Math.abs(a.x-b.x)<(a.w+b.w)/2+1&&Math.abs(a.y-b.y)<h+1;
- for(const [ox,oy,sourceW,name] of list){
-  const size=name.length>6?8.6:9.3,w=Math.min(465,Math.max(sourceW,name.length*size+5));
-  const clamp=(x,y)=>({x:Math.max(w/2+1,Math.min(470-w/2,x)),y:Math.max(8,Math.min(height-8,y)),w});
-  let p=clamp(ox,oy),found=!placed.some(q=>intersects(p,q));
-  for(let r=1;!found&&r<=5;r++){
-   for(const [dx,dy] of [[0,-15*r],[0,15*r],[-14*r,0],[14*r,0],[-14*r,-15*r],[14*r,-15*r],[-14*r,15*r],[14*r,15*r]]){
-    const q=clamp(ox+dx,oy+dy);if(!placed.some(t=>intersects(q,t))){p=q;found=true;break}
-   }
-  }
-  placed.push({...p,ox,oy,sourceW,name,size});
- }
- return placed;
+const mapNames={"울라":[[78,38,100,"울라"],[350,20,57,"시드 스넷타"],[360,65,65,"티르 코네일"],[263,55,54,"퀼린 성터"],[296,87,55,"퀼린 거주지"],[408,93,62,"두갈드 성터"],[291,117,71,"슬리아브 퀼린"],[347,135,59,"두갈드 아일"],[402,120,61,"두갈드 거주지"],[183,100,52,"탈틴"],[68,150,46,"코리브 계곡"],[174,157,60,"아브 네아 성터"],[267,163,40,"아브 네아"],[209,195,65,"아브 네아 거주지"],[337,199,55,"던바튼"],[384,207,34,"카브 항구"],[276,211,55,"오스나 사일"],[73,215,22,"타라"],[137,241,51,"블라고 평원"],[218,240,46,"이멘 마하"],[299,268,54,"센 마이 평원"],[362,274,61,"가이레흐 언덕"],[279,310,65,"센 마이 거주지"],[247,337,58,"센 마이 성터"],[366,318,41,"반호르"],[365,341,48,"모르바 아일"],[359,375,35,"케안 항구"]],"이리아":[[62,44,72,"이리아"],[202,20,30,"레네스"],[139,38,43,"페라 화산"],[224,46,46,"칼리다 호수"],[154,65,47,"라스파 화산"],[170,110,32,"발레스"],[212,103,30,"바르바"],[118,134,48,"셀라 해안"],[198,138,46,"루나이 계곡"],[171,151,41,"실바 숲"],[207,180,74,"라테르 고산지"],[139,197,31,"솔레아"],[234,205,52,"헤르바 밀림"],[269,205,30,"코르"],[314,200,55,"케나이 사바나"],[364,213,56,"에란스 협곡"],[399,226,34,"필리아"],[180,209,25,"라노"],[173,223,41,"에르케 폭포"],[217,240,63,"판타이 늪지대"],[293,272,50,"루페스 사막"],[361,268,51,"론가 사막"],[172,278,48,"메이즈 평원"],[267,283,32,"메투스"],[115,292,51,"누베스 산맥"],[178,316,46,"카이피 협곡"],[199,333,42,"무유 사막"],[276,316,48,"나레스 고원"],[140,340,78,"켈라 베이스 캠프"],[104,356,38,"켈라 항구"],[238,352,33,"카루 숲"]],"아발론":[[78,20,140,"벨바스트"],[94,150,39,"베그 절벽"],[151,145,23,"성소"],[146,165,34,"아발론"],[208,125,69,"아발론 경계지"],[275,135,66,"아발론 게이트"],[325,141,29,"수원지"],[372,132,59,"스카하 해변"],[391,112,48,"마녀의 동굴"],[223,190,36,"세계수"],[122,180,65,"잊혀진 해변"],[109,208,64,"주거지의 흔적"],[147,222,72,"버려진 야영지"],[383,165,39,"영혹의 숲"],[423,186,29,"흑사장"],[178,264,63,"두흐카의 제단"],[145,288,46,"토리 협곡"],[193,300,36,"쇠락의 늪"],[142,317,58,"검은 자갈 해안"],[293,288,75,"벨바스트 자치령"],[269,317,49,"미키네스 절벽"]]};
+const mapColors={"울라":["#aa915b","#9f7a56","#93744d","#a58958","#ac905d","#75674a","#ae8f58","#a6895d","#7f7757","#c4a676","#ad8e58","#a38553","#ac8a54","#b0945c","#b08c5e","#7f755a","#b69c64","#c1a470","#a1884d","#9d875a","#b9935d","#9d7548","#9d7349","#a1774e","#9e6e3f","#9d7043","#78633f"],"이리아":["#9cb191","#7a765e","#808b71","#7c7d65","#8f7f72","#c4af91","#bba28a","#947e5e","#b3a07b","#9d8860","#a48e61","#947748","#a3925a","#a7905a","#9a8654","#c6a578","#bd865b","#a18667","#978057","#a88a59","#c39d6e","#bf8a5c","#b29660","#bf9c70","#a5814e","#ac8e5a","#aa8753","#aa845b","#a27e4c","#746a50","#ae9a5e"],"아발론":["#acb594","#8b865d","#c4bc99","#c7be9e","#99946a","#8e7749","#9c814e","#a2825e","#9e7d57","#ac8e5e","#989564","#a48b5a","#9a8a5a","#aa7f5a","#815e3e","#b28e5e","#947e54","#b29768","#967852","#b5925d","#aa8354"]};
+function placeLabels(list,colors,height){
+ return list.map(([x,y,sourceW,name],i)=>{
+  const title=i===0,h=title?24:13,sz=title?17:Math.min(9.4,(Math.max(sourceW+4,name.length*8.1+4)-3)/(name.length*.91));
+  const w=Math.min(467,Math.max(sourceW+4,name.length*8.1+4));
+  return {x:Math.max(w/2+1,Math.min(470-w/2,x)),y:Math.max(h/2,Math.min(height-h/2,y)),w,h,name,size:sz,color:colors[i]};
+ });
 }
 function art(world){
- const m=mapImages[world],labels=placeLabels(mapNames[world],m.height);
- const masks=labels.map(p=>{
-  const x=Math.max(0,p.ox-(p.sourceW+4)/2);
-  return '<rect class="mask" x="'+x+'" y="'+(p.oy-7.5)+'" width="'+(p.sourceW+4)+'" height="15"/>';
- }).join('');
- const lines=labels.filter(p=>Math.abs(p.x-p.ox)+Math.abs(p.y-p.oy)>8).map(p=>
-  '<line x1="'+p.ox+'" y1="'+p.oy+'" x2="'+p.x+'" y2="'+p.y+'"/>').join('');
- const tags=labels.map(p=>'<g><rect class="tag" x="'+(p.x-p.w/2)+'" y="'+(p.y-7)+'" width="'+p.w+'" height="14" rx="2"/>'+
+ const m=mapImages[world],labels=placeLabels(mapNames[world],mapColors[world],m.height);
+ const tags=labels.map(p=>'<g><rect class="tag" fill="'+p.color+'" x="'+(p.x-p.w/2)+'" y="'+(p.y-p.h/2)+'" width="'+p.w+'" height="'+p.h+'" rx="1"/>'+
   '<text x="'+p.x+'" y="'+(p.y+.3)+'" text-anchor="middle" dominant-baseline="middle" font-size="'+p.size+'">'+esc(p.name)+'</text></g>').join('');
  return '<img src="'+m.url+'" width="471" height="'+m.height+'" alt="'+esc(world==='아발론'?'벨바스트 게임 지도':world+' 게임 지도')+'" referrerpolicy="no-referrer">'+
- '<svg class="map-names" viewBox="0 0 471 '+m.height+'" preserveAspectRatio="none" aria-hidden="true">'+masks+lines+tags+'</svg>';
+ '<svg class="map-names" viewBox="0 0 471 '+m.height+'" preserveAspectRatio="none" aria-hidden="true">'+tags+'</svg>';
 }
 let filter='now',world='울라',selected=null,lastKey='',lastHour=-1;
 const isLive=(d,now)=>C.active(d,C.minute(now));
